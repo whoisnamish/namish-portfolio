@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUp, X } from 'lucide-react';
 import { useApp } from './AppProvider';
+import { showGuide } from '@/lib/guide';
 import { goTo, type SectionId } from '@/lib/nav';
 import { useCoarsePointer } from '@/lib/hooks';
 import { HandoffBeam, createSimulatedVoice, type BeamPhase } from './ui/handoff-beam';
@@ -138,7 +139,7 @@ export default function Terminal() {
     window.clearTimeout(pendingNav.current);
     pendingNav.current = 0;
   };
-  const navAndClose = (id: SectionId, msg: string) => {
+  const navAndClose = (id: SectionId, msg: string, then?: () => void) => {
     say(mk('ok', msg));
     sfx('shift');
     cancelPendingNav();
@@ -146,6 +147,8 @@ export default function Terminal() {
       pendingNav.current = 0;
       close();
       window.setTimeout(() => goTo(id), 60);
+      // give the smooth scroll time to settle before anything points at the page
+      if (then) window.setTimeout(then, 60 + 900);
     }, THINK_MS + 600);
   };
 
@@ -167,7 +170,10 @@ export default function Terminal() {
         break;
       case 'contact':
       case 'hire namish':
-        navAndClose('socials', cmd === 'hire namish' ? 'Smart move. Here is how to reach me.' : 'Here is how to reach me.');
+        navAndClose('socials', cmd === 'hire namish' ? 'Smart move. Here is how to reach me.' : 'Here is how to reach me.', () => {
+          const link = document.querySelector<HTMLElement>('#socials a');
+          if (link) showGuide({ target: link, text: 'This is my contact page. Click here to reach me.', at: [0.5, 0.42] });
+        });
         break;
       case 'theme':
         app.toggleTheme();

@@ -13,6 +13,7 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useApp } from "../AppProvider";
 import { projects, RARITY, type Project } from "@/content/projects";
 import TradingCard, { RarityMark } from "./TradingCard";
+import { hideGuide, showGuide } from "@/lib/guide";
 import s from "./Cards.module.css";
 
 const total = projects.length;
@@ -174,6 +175,9 @@ export default function Cards() {
   const [open, setOpen] = useState<number | null>(null);
   const [origin, setOrigin] = useState<number | null>(null);
   const [lifted, setLifted] = useState<number | null>(null);
+  // A card hovered with the mouse for five steady seconds gets the guide cursor, once per card.
+  const byMouse = useRef(false);
+  const hinted = useRef(new Set<number>());
   // As the section scrolls up, the heading sinks and the cards slide over it.
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -194,6 +198,25 @@ export default function Cards() {
     mq.addEventListener("change", sync);
     return () => mq.removeEventListener("change", sync);
   }, []);
+
+  useEffect(() => {
+    if (lifted === null || open !== null || !byMouse.current || hinted.current.has(lifted)) return;
+    const i = lifted;
+    const card = () =>
+      document.querySelector<HTMLElement>(`[data-card="${projects[i].id}"]`);
+    const timer = window.setTimeout(() => {
+      const el = card();
+      if (!el) return;
+      hinted.current.add(i);
+      showGuide({ target: el, text: "Like this one? Click here to know more." });
+    }, 5000);
+    return () => {
+      window.clearTimeout(timer);
+      // moving off the card takes the hint with it
+      const el = card();
+      if (el) hideGuide(el);
+    };
+  }, [lifted, open]);
 
   const close = useCallback(() => {
     const i = origin;
@@ -273,8 +296,15 @@ export default function Cards() {
             data-card={p.id}
             data-up={up || undefined}
             style={{ "--o": o } as React.CSSProperties}
-            onPointerEnter={(e) => e.pointerType === "mouse" && setLifted(i)}
-            onFocus={() => setLifted(i)}
+            onPointerEnter={(e) => {
+              if (e.pointerType !== "mouse") return;
+              byMouse.current = true;
+              setLifted(i);
+            }}
+            onFocus={() => {
+              byMouse.current = false;
+              setLifted(i);
+            }}
             onBlur={() => setLifted((l) => (l === i ? null : l))}
           >
             {origin !== i ? (
