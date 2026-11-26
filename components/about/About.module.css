@@ -1,0 +1,228 @@
+/* ---------- the /about page ---------- */
+.page {
+  width: min(1120px, 100% - 32px);
+  margin: 0 auto;
+  padding: clamp(110px, 16vh, 160px) 0 clamp(64px, 10vh, 120px);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(32px, 6vw, 88px);
+}
+.copy {
+  display: grid;
+  gap: 24px;
+  padding-bottom: clamp(0px, 4vh, 40px);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-d);
+  font-size: clamp(3rem, 9vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.lede {
+  max-width: 30rem;
+  margin: 0;
+  font-family: var(--font-d);
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+/* the summit photo in two layers, so it has a little depth on scroll */
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 28px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--surface-2);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.55);
+}
+.back,
+.front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  will-change: transform;
+}
+.front {
+  z-index: 1;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: clamp(40px, 7vh, 72px) 0 0;
+}
+.fact {
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+.fact dt {
+  font-family: var(--font-m);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.fact dd {
+  margin: 6px 0 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.story {
+  display: grid;
+  gap: 20px;
+  max-width: 40rem;
+  margin: clamp(56px, 10vh, 112px) auto 0;
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+  line-height: 1.6;
+}
+.story p {
+  margin: 0;
+}
+.storyLinks,
+.helloLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+.pill,
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.pill {
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+}
+.pill:hover {
+  border-color: var(--accent);
+}
+.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.pill:focus-visible,
+.primary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.h2 {
+  margin: 0;
+  font-family: var(--font-d);
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.now {
+  margin-top: clamp(72px, 12vh, 136px);
+  padding-top: clamp(32px, 5vh, 48px);
+  border-top: 1px solid var(--line);
+}
+.nowHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-bottom: clamp(24px, 4vh, 40px);
+}
+.updated {
+  margin: 0;
+  font-family: var(--font-m);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.nowList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nowList li {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 20px 22px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+.nowLabel {
+  font-family: var(--font-m);
+  font-size: 0.8125rem;
+  color: var(--accent);
+}
+.nowText {
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.hello {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  margin-top: clamp(72px, 12vh, 136px);
+  padding: clamp(40px, 7vh, 72px) clamp(20px, 4vw, 48px);
+  border-radius: 28px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(80% 120% at 50% 0%, var(--accent-soft), transparent 70%),
+    color-mix(in srgb, var(--surface) 70%, transparent);
+  text-align: center;
+}
+.helloText {
+  max-width: 34rem;
+  margin: 0;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--muted);
+}
+.helloLinks {
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .copy {
+    padding-bottom: 0;
+  }
+  .photo {
+    aspect-ratio: 4 / 4.4;
+  }
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nowList {
+    grid-template-columns: 1fr;
+  }
+}

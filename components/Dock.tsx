@@ -11,7 +11,7 @@ import {
   useTransform,
   type MotionValue,
 } from 'motion/react';
-import { BriefcaseBusiness, House, LayoutGrid, type LucideIcon } from 'lucide-react';
+import { BriefcaseBusiness, House, LayoutGrid, UserRound, type LucideIcon } from 'lucide-react';
 import { goTo, PAGES } from '@/lib/nav';
 import { useMediaQuery } from '@/lib/hooks';
 import s from './Dock.module.css';
@@ -29,6 +29,7 @@ const ITEMS: Item[] = [
   { label: 'Home', href: PAGES.home, icon: House },
   { label: 'Projects', href: '/#cards', icon: LayoutGrid, section: 'cards' },
   { label: 'Experience', href: PAGES.experience, icon: BriefcaseBusiness },
+  { label: 'About', href: PAGES.about, icon: UserRound },
 ];
 
 const BASE = 44;

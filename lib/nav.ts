@@ -23,6 +23,7 @@ export function goTo(id: SectionId): boolean {
 export const PAGES = {
   home: '/',
   experience: '/experience/',
+  about: '/about/',
   projects: '/projects/',
 } as const;
 

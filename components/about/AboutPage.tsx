@@ -1,0 +1,143 @@
+'use client';
+
+import { useRef } from 'react';
+import Link from 'next/link';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react';
+import { about } from '@/content/about';
+import { now } from '@/content/now';
+import { site } from '@/content/site';
+import { PAGES } from '@/lib/nav';
+import SplitTitle from '@/components/ui/SplitTitle';
+import s from './About.module.css';
+
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
+const FACTS = [
+  { label: 'Studying', value: 'Global BBA, Finance at NUCB' },
+  { label: 'Based in', value: site.location },
+  { label: 'From', value: site.origin },
+  { label: 'Heading for', value: 'Consulting and data' },
+];
+
+const updated = new Date(`${now.updated}T00:00:00`).toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+
+/** Who I am: the summit photo, quick facts, the story, what I'm up to right now, and how to say hi. */
+export default function AboutPage() {
+  const reduce = useReducedMotion();
+  const photoRef = useRef<HTMLDivElement>(null);
+  // The photo has depth: the mountains drift slower than me as you scroll.
+  const { scrollYProgress } = useScroll({ target: photoRef, offset: ['start end', 'end start'] });
+  const backY = useTransform(scrollYProgress, [0, 1], ['-4%', '4%']);
+  const backScale = useTransform(scrollYProgress, [0, 1], [1.12, 1.04]);
+  const frontY = useTransform(scrollYProgress, [0, 1], ['3%', '-3%']);
+
+  const { email, socials } = site.contact;
+  const linkedin = socials.find((x) => x.label === 'LinkedIn' && x.href);
+  const rise = (delay = 0) => ({
+    initial: reduce ? { opacity: 0 } : { opacity: 0, y: 24 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.3 },
+    transition: { type: 'spring' as const, bounce: 0, duration: 0.7, delay: reduce ? 0 : delay },
+  });
+
+  return (
+    <article className={s.page}>
+      <div className={s.hero}>
+        <div className={s.copy}>
+          <h1 className={s.title}>
+            <SplitTitle text="About" />
+          </h1>
+          <motion.p className={s.lede} {...rise(0.2)}>
+            {about.paragraphs[0]}
+          </motion.p>
+        </div>
+
+        <motion.div ref={photoRef} className={s.photo} {...rise(0.1)}>
+          <motion.img
+            className={s.back}
+            src={`${basePath}/hero/summit.webp`}
+            alt=""
+            style={reduce ? undefined : { y: backY, scale: backScale }}
+          />
+          <motion.img
+            className={s.front}
+            src={`${basePath}/hero/summit-person.png`}
+            alt="Namish standing on a mountain summit in a down jacket and ski goggles"
+            style={reduce ? undefined : { y: frontY }}
+          />
+        </motion.div>
+      </div>
+
+      <motion.dl className={s.facts} {...rise()}>
+        {FACTS.map((f) => (
+          <div key={f.label} className={s.fact}>
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
+      </motion.dl>
+
+      <section className={s.story} aria-label="My story">
+        {about.paragraphs.slice(1).map((para) => (
+          <motion.p key={para} {...rise()}>
+            {para}
+          </motion.p>
+        ))}
+        <motion.p {...rise()}>{site.intro}</motion.p>
+        <motion.div className={s.storyLinks} {...rise()}>
+          <Link className={s.pill} href={PAGES.experience}>
+            My experience <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+          <Link className={s.pill} href={PAGES.projects}>
+            My projects <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </motion.div>
+      </section>
+
+      <section className={s.now} aria-labelledby="now-title">
+        <div className={s.nowHead}>
+          <h2 id="now-title" className={s.h2}>
+            Right now
+          </h2>
+          <p className={s.updated}>
+            {now.location} · updated {updated}
+          </p>
+        </div>
+        <ul className={s.nowList}>
+          {now.items.map((it, i) => (
+            <motion.li key={it.label} {...rise(reduce ? 0 : (i % 3) * 0.06)}>
+              <span className={s.nowLabel}>{it.label}</span>
+              <span className={s.nowText}>{it.text}</span>
+            </motion.li>
+          ))}
+        </ul>
+      </section>
+
+      <motion.section className={s.hello} aria-labelledby="hello-title" {...rise()}>
+        <h2 id="hello-title" className={s.h2}>
+          Say hi
+        </h2>
+        <p className={s.helloText}>
+          Peers, founders, recruiters. If you want to collaborate, talk about a case or just compare ramen spots, I'm in.
+        </p>
+        <div className={s.helloLinks}>
+          {email && (
+            <a className={s.primary} href={`mailto:${email}`}>
+              <Mail size={18} aria-hidden="true" /> Email me
+            </a>
+          )}
+          {linkedin && (
+            <a className={s.pill} href={linkedin.href} target="_blank" rel="noopener noreferrer">
+              LinkedIn <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      </motion.section>
+    </article>
+  );
+}
