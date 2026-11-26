@@ -23,4 +23,8 @@ export function goTo(id: SectionId): boolean {
 export const PAGES = {
   home: '/',
   experience: '/experience/',
+  projects: '/projects/',
 } as const;
+
+/** The page for one project card. */
+export const projectHref = (id: string) => `/projects/${id}/`;

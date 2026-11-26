@@ -83,7 +83,11 @@ export default function Dock() {
   const magnify = fine && !reduce;
 
   const isActive = (item: Item) =>
-    item.section ? false : item.href === '/' ? pathname === '/' : pathname.startsWith(item.href.replace(/\/$/, ''));
+    item.section
+      ? pathname.startsWith('/projects')
+      : item.href === '/'
+        ? pathname === '/'
+        : pathname.startsWith(item.href.replace(/\/$/, ''));
 
   return (
     <nav className={s.wrap} aria-label="Pages">

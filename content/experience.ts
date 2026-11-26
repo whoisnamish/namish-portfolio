@@ -114,6 +114,7 @@ export const chapters: Chapter[] = [
         title: 'Started writing about money',
         org: 'Personal blog',
         when: '2026',
+        project: 'fin-lit',
         points: [
           'Blog posts on financial literacy and practical economics tips.',
           'Writing makes me actually understand something before I explain it.',

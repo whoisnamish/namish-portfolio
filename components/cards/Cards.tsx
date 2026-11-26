@@ -9,11 +9,13 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
-import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useApp } from "../AppProvider";
 import { projects, RARITY, type Project } from "@/content/projects";
 import TradingCard, { RarityMark } from "./TradingCard";
 import { hideGuide, showGuide } from "@/lib/guide";
+import { projectHref } from "@/lib/nav";
 import SplitTitle from "@/components/ui/SplitTitle";
 import s from "./Cards.module.css";
 
@@ -144,6 +146,10 @@ function Preview({
               <li key={t}>{t}</li>
             ))}
           </ul>
+          <div className={s.actions}>
+            <Link className={s.story} href={projectHref(p.id)}>
+              Read the full story <ArrowRight size={16} aria-hidden="true" />
+            </Link>
           {p.link && (
             <a
               className={s.open}
@@ -154,6 +160,7 @@ function Preview({
               Open it <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           )}
+          </div>
         </motion.div>
 
         <button
