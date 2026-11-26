@@ -1,154 +1,64 @@
-.grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(32px, 6vw, 96px);
-  align-items: start;
-}
-
-.media {
-  position: sticky;
-  top: calc(var(--hud-h) + 24px);
-}
-.frame {
+.about {
   position: relative;
-  border-radius: 22px;
-  border: 1px solid var(--line);
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(96px, 14vh, 160px) 16px;
   overflow: hidden;
-  box-shadow: var(--shadow);
-}
-.avatar {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 480 / 560;
-  object-fit: cover;
-  transition: transform 0.8s var(--ease-out);
-}
-@media (hover: hover) {
-  .frame:hover .avatar {
-    transform: scale(1.02);
-  }
-}
-.corner {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  padding: 4px 8px;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--bg) 70%, transparent);
-  backdrop-filter: blur(6px);
-  font-family: var(--font-m);
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  color: var(--text);
+  isolation: isolate;
 }
 
-.spec {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin: 16px 0 0;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--surface);
+/* Taller than the section so it can slide down without leaving a gap. */
+.ascii {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -30%;
+  height: 130%;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 42% 30% at 50% 50%, transparent 25%, #000 85%),
+    linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  mask-image: radial-gradient(ellipse 42% 30% at 50% 50%, transparent 25%, #000 85%),
+    linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
-.spec div {
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--line);
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.22;
 }
-.spec div:nth-child(odd) {
-  border-right: 1px solid var(--line);
-}
-.spec div:nth-last-child(-n + 2) {
-  border-bottom: 0;
-}
-.spec dt {
-  font-family: var(--font-b);
-  font-size: 0.8125rem;
-  letter-spacing: -0.005em;
-  color: var(--muted);
-  font-weight: 600;
-}
-.spec dd {
-  margin: 2px 0 0;
-  font-size: 0.875rem;
-  font-weight: 500;
+:global([data-theme='light']) .canvas {
+  opacity: 0.16;
 }
 
 .copy {
-  display: grid;
-  gap: 22px;
-  font-size: clamp(1.0625rem, 1.45vw, 1.25rem);
-  line-height: 1.65;
+  max-width: 40rem;
+  text-align: center;
 }
-.copy > p:first-child {
-  font-size: clamp(1.25rem, 1.9vw, 1.625rem);
-  line-height: 1.45;
-  font-weight: 500;
-}
-
-.next {
-  margin-top: 10px;
-  padding: 20px 22px;
-  border-left: 3px solid var(--purple);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  background: color-mix(in srgb, var(--purple) 8%, transparent);
-}
-.nextLabel {
-  font-family: var(--font-b);
-  font-size: 0.8125rem;
-  letter-spacing: -0.005em;
-  color: var(--purple);
-  font-weight: 600;
-}
-.nextText {
-  margin-top: 6px;
-  font-weight: 500;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin: 18px 0 0;
-  border-top: 1px solid var(--line);
-}
-.stat {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  padding: 18px 14px 0 0;
-}
-.statNum {
-  margin: 0;
+.title {
   font-family: var(--font-d);
-  font-weight: 800;
-  font-size: clamp(2.75rem, 5vw, 4rem);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
 }
-.statLabel {
-  margin-top: 6px;
-  font-family: var(--font-m);
-  font-size: 0.75rem;
-  line-height: 1.4;
+.text {
+  margin-top: 22px;
+  font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+  line-height: 1.5;
+  letter-spacing: -0.018em;
   color: var(--muted);
+  text-wrap: pretty;
 }
-
-@media (max-width: 900px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-  .media {
-    position: static;
-    max-width: 440px;
-  }
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.title + .text {
+  margin-top: 28px;
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .corner {
-    background: var(--bg);
-    backdrop-filter: none;
+  .canvas {
+    opacity: 0.12;
   }
 }

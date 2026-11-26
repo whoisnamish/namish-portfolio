@@ -47,11 +47,11 @@ export const site = {
      * (the part after /f/). Leave empty to use mailto links only.
      */
     formspreeId: '',
+    /** The floating dock under the hero and the Contact list. Empty href = shown greyed out. */
     socials: [
       { label: 'LinkedIn', href: '', handle: 'PLACEHOLDER' },
-      { label: 'GitHub', href: '', handle: 'PLACEHOLDER' },
-      { label: 'Instagram', href: '', handle: 'PLACEHOLDER' },
-      { label: 'X', href: '', handle: 'PLACEHOLDER' },
+      { label: 'GitHub', href: 'https://github.com/whoisnamish', handle: 'whoisnamish' },
+      { label: 'Linktree', href: '', handle: 'PLACEHOLDER' },
     ] satisfies Social[],
   },
 };

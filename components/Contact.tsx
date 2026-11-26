@@ -81,7 +81,6 @@ export default function Contact() {
 
         <div className={s.grid}>
           <div className={s.console} data-reveal>
-            <p className={s.label}>Primary channel</p>
             <a className={s.email} href={`mailto:${email}`}>
               {email}
             </a>

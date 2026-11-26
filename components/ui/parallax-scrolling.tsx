@@ -32,7 +32,10 @@ type Props = {
  * Each moves down by its depth (in % of its own height) while the root scrolls out of view.
  * Also turns on Lenis smooth scrolling while mounted. Does nothing under reduced motion.
  */
-export function useParallax(rootRef: React.RefObject<HTMLElement | null>) {
+export function useParallax(
+  rootRef: React.RefObject<HTMLElement | null>,
+  { smooth = false, start = '0% 0%', end = '100% 0%' }: { smooth?: boolean; start?: string; end?: string } = {},
+) {
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -42,14 +45,16 @@ export function useParallax(rootRef: React.RefObject<HTMLElement | null>) {
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: root, start: '0% 0%', end: '100% 0%', scrub: 0 },
+        scrollTrigger: { trigger: root, start, end, scrub: 0 },
       });
       root.querySelectorAll<HTMLElement>('[data-parallax-depth]').forEach((el, i) => {
         tl.to(el, { yPercent: Number(el.dataset.parallaxDepth) || 0, ease: 'none' }, i === 0 ? undefined : '<');
       });
     }, root);
 
-    // Smooth wheel scrolling, kept out of dialogs so the terminal and game scroll natively.
+    if (!smooth) return () => ctx.revert();
+
+    // Smooth wheel scrolling (one owner per page), kept out of dialogs so the terminal and game scroll natively.
     const lenis = new Lenis({ prevent: (node) => !!node.closest?.('dialog') });
     lenis.on('scroll', ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
@@ -61,14 +66,14 @@ export function useParallax(rootRef: React.RefObject<HTMLElement | null>) {
       lenis.destroy();
       ctx.revert();
     };
-  }, [rootRef]);
+  }, [rootRef, smooth, start, end]);
 }
 
 export function ParallaxComponent({ title, eyebrow, layers, className, children }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const img = { ...DEFAULT_LAYERS, ...layers };
 
-  useParallax(rootRef);
+  useParallax(rootRef, { smooth: true });
 
   const layerImg = 'pointer-events-none absolute left-0 top-[-17.5%] h-[117.5%] w-full max-w-none object-cover';
 

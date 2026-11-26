@@ -71,7 +71,7 @@ export default function Hero() {
   const [size, setSize] = useState('');
   const active = useRef(true);
 
-  useParallax(stageRef);
+  useParallax(stageRef, { smooth: true });
 
   const x0 = useMotionValue(-200), y0 = useMotionValue(-200);
   const x1 = useMotionValue(-200), y1 = useMotionValue(-200);
