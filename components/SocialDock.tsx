@@ -2,44 +2,45 @@ import { site } from '@/content/site';
 import { GitHubIcon, LinkedInIcon, LinktreeIcon, MailIcon } from './icons';
 import s from './SocialDock.module.css';
 
+const SIZE = 34;
 const ICONS: Record<string, () => React.ReactElement> = {
-  LinkedIn: () => <LinkedInIcon />,
-  GitHub: () => <GitHubIcon />,
-  Linktree: () => <LinktreeIcon />,
+  LinkedIn: () => <LinkedInIcon size={SIZE} />,
+  GitHub: () => <GitHubIcon size={SIZE} />,
+  Linktree: () => <LinktreeIcon size={SIZE} />,
 };
 
-/** A small floating dock of liquid glass, right under the hero. */
+/** A row of big social icons between the hero and About, spread left to right. */
 export default function SocialDock() {
   const { email, socials } = site.contact;
   const hasEmail = !!email && !email.endsWith('@example.com');
   const items = [
-    ...socials.map((so) => ({ label: so.label, href: so.href, icon: ICONS[so.label] ?? (() => <MailIcon size={20} />) })),
-    { label: 'Email', href: hasEmail ? `mailto:${email}` : '', icon: () => <MailIcon size={20} /> },
+    ...socials.map((so) => ({ label: so.label, href: so.href, icon: ICONS[so.label] ?? (() => <MailIcon size={SIZE} />) })),
+    { label: 'Email', href: hasEmail ? `mailto:${email}` : '', icon: () => <MailIcon size={SIZE} /> },
   ];
 
   return (
     <nav className={s.wrap} aria-label="Find me elsewhere">
-      <ul className={s.dock}>
+      <ul className={s.row} data-reveal>
         {items.map(({ label, href, icon: Icon }) => (
           <li key={label}>
             {href ? (
               <a
                 className={s.item}
                 href={href}
-                aria-label={label}
                 {...(href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
               >
-                <Icon />
-                <span className={s.tip} aria-hidden="true">
-                  {label}
+                <span className={s.glass}>
+                  <Icon />
                 </span>
+                <span className={s.label}>{label}</span>
               </a>
             ) : (
-              <span className={s.item} data-soon="true" aria-label={`${label}, link coming soon`} role="img">
-                <Icon />
-                <span className={s.tip} aria-hidden="true">
-                  {label} soon
+              <span className={s.item} data-soon="true">
+                <span className={s.glass}>
+                  <Icon />
                 </span>
+                <span className={s.label}>{label}</span>
+                <span className="sr-only">, link coming soon</span>
               </span>
             )}
           </li>
