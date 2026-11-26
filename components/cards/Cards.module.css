@@ -18,10 +18,6 @@
   z-index: 0;
   will-change: transform;
 }
-.letter {
-  display: inline-block;
-  will-change: transform, filter;
-}
 .fan {
   position: relative;
   z-index: 1;

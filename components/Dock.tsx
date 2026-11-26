@@ -1,0 +1,103 @@
+'use client';
+
+import { useRef } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from 'motion/react';
+import { BriefcaseBusiness, House, LayoutGrid, type LucideIcon } from 'lucide-react';
+import { goTo, PAGES } from '@/lib/nav';
+import { useMediaQuery } from '@/lib/hooks';
+import s from './Dock.module.css';
+
+interface Item {
+  label: string;
+  href: string;
+  icon: LucideIcon;
+  /** A section of the home page instead of a page of its own. */
+  section?: 'cards';
+}
+
+// Add a page here and it shows up in the dock.
+const ITEMS: Item[] = [
+  { label: 'Home', href: PAGES.home, icon: House },
+  { label: 'Projects', href: '/#cards', icon: LayoutGrid, section: 'cards' },
+  { label: 'Experience', href: PAGES.experience, icon: BriefcaseBusiness },
+];
+
+const BASE = 44;
+const PEAK = 62;
+
+function DockIcon({
+  item,
+  active,
+  mouseX,
+  magnify,
+}: {
+  item: Item;
+  active: boolean;
+  mouseX: MotionValue<number>;
+  magnify: boolean;
+}) {
+  const ref = useRef<HTMLAnchorElement>(null);
+  // Icons swell as the pointer gets close, like the macOS Dock.
+  const distance = useTransform(mouseX, (x) => {
+    const r = ref.current?.getBoundingClientRect();
+    return r ? x - (r.left + r.width / 2) : Infinity;
+  });
+  const target = useTransform(distance, [-130, 0, 130], [BASE, PEAK, BASE], { clamp: true });
+  const size = useSpring(target, { stiffness: 380, damping: 30, mass: 0.4 });
+  const Icon = item.icon;
+
+  return (
+    <Link
+      ref={ref}
+      href={item.href}
+      className={s.item}
+      aria-current={active ? 'page' : undefined}
+      onClick={(e) => {
+        // already on the home page: just glide down to the section
+        if (item.section && goTo(item.section)) e.preventDefault();
+      }}
+    >
+      <motion.span className={s.tile} style={magnify ? { width: size, height: size } : undefined}>
+        <Icon className={s.icon} aria-hidden="true" strokeWidth={1.75} />
+      </motion.span>
+      <span className={s.label}>{item.label}</span>
+    </Link>
+  );
+}
+
+/** A small glass dock floating at the bottom of every page, one icon per page. */
+export default function Dock() {
+  const pathname = usePathname();
+  const reduce = useReducedMotion();
+  const fine = useMediaQuery('(hover: hover) and (pointer: fine)');
+  const mouseX = useMotionValue(Infinity);
+  const magnify = fine && !reduce;
+
+  const isActive = (item: Item) =>
+    item.section ? false : item.href === '/' ? pathname === '/' : pathname.startsWith(item.href.replace(/\/$/, ''));
+
+  return (
+    <nav className={s.wrap} aria-label="Pages">
+      <motion.ul
+        className={s.dock}
+        onPointerMove={(e) => magnify && mouseX.set(e.clientX)}
+        onPointerLeave={() => mouseX.set(Infinity)}
+      >
+        {ITEMS.map((item) => (
+          <li key={item.label}>
+            <DockIcon item={item} active={isActive(item)} mouseX={mouseX} magnify={magnify} />
+          </li>
+        ))}
+      </motion.ul>
+    </nav>
+  );
+}

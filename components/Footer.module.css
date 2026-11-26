@@ -1,6 +1,7 @@
 .footer {
   border-top: 1px solid var(--line);
-  padding-block: clamp(40px, 7vh, 72px) calc(32px + env(safe-area-inset-bottom));
+  /* the bottom leaves room for the floating dock */
+  padding-block: clamp(40px, 7vh, 72px) calc(104px + env(safe-area-inset-bottom));
   font-family: var(--font-b);
   color: var(--muted);
 }

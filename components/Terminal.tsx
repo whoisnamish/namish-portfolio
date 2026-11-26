@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUp, X } from 'lucide-react';
 import { useApp } from './AppProvider';
 import { showGuide } from '@/lib/guide';
-import { goTo, type SectionId } from '@/lib/nav';
+import { useRouter } from 'next/navigation';
+import { goTo, PAGES, type SectionId } from '@/lib/nav';
 import { useCoarsePointer } from '@/lib/hooks';
 import { HandoffBeam, createSimulatedVoice, type BeamPhase } from './ui/handoff-beam';
 import s from './Terminal.module.css';
@@ -20,6 +21,7 @@ interface Line {
 
 const HELP: [string, string][] = [
   ['projects', "what I'm working on"],
+  ['experience', 'where I have been so far'],
   ['contact', 'get in touch'],
   ['trade', 'a 30 second trading game'],
   ['lights', 'replay the start lights'],
@@ -29,8 +31,8 @@ const HELP: [string, string][] = [
   ['exit', 'close this'],
 ];
 
-const SUGGEST = ['help', 'projects', 'contact', 'trade'];
-const ALL = [...HELP.map(([c]) => c), 'help', 'whoami', 'ls', 'hire namish'];
+const SUGGEST = ['help', 'projects', 'experience', 'contact'];
+const ALL = [...HELP.map(([c]) => c), 'help', 'whoami', 'ls', 'hire namish', 'cv'];
 
 let uid = 0;
 const mk = (kind: Kind, text: string, note?: string): Line => ({ id: ++uid, kind, text, note });
@@ -44,6 +46,7 @@ const LINE_MS = 70;
 export default function Terminal() {
   const app = useApp();
   const { terminalOpen, setTerminalOpen, entered, gameOpen, sfx } = app;
+  const router = useRouter();
   const coarse = useCoarsePointer();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -139,6 +142,16 @@ export default function Terminal() {
     window.clearTimeout(pendingNav.current);
     pendingNav.current = 0;
   };
+  const openPage = (href: string, msg: string) => {
+    say(mk('ok', msg));
+    sfx('shift');
+    cancelPendingNav();
+    pendingNav.current = later(() => {
+      pendingNav.current = 0;
+      close();
+      router.push(href);
+    }, THINK_MS + 600);
+  };
   const navAndClose = (id: SectionId, msg: string, then?: () => void) => {
     say(mk('ok', msg));
     sfx('shift');
@@ -146,9 +159,12 @@ export default function Terminal() {
     pendingNav.current = later(() => {
       pendingNav.current = 0;
       close();
-      window.setTimeout(() => goTo(id), 60);
-      // give the smooth scroll time to settle before anything points at the page
-      if (then) window.setTimeout(then, 60 + 900);
+      window.setTimeout(() => {
+        // the section lives on the home page: go there first if we're somewhere else
+        if (!goTo(id)) router.push(`/#${id}`);
+      }, 60);
+      // give the scroll (or the page change) time to settle before anything points at the page
+      if (then) window.setTimeout(then, 60 + 1100);
     }, THINK_MS + 600);
   };
 
@@ -167,6 +183,10 @@ export default function Terminal() {
       case 'projects':
       case 'cards':
         navAndClose('cards', 'Taking you to the cards.');
+        break;
+      case 'experience':
+      case 'cv':
+        openPage(PAGES.experience, 'Opening my experience.');
         break;
       case 'contact':
       case 'hire namish':
@@ -204,7 +224,7 @@ export default function Terminal() {
         say(mk('out', 'A guest. Probably a recruiter. Hi, welcome.'));
         break;
       case 'ls':
-        say(mk('out', 'projects  contact  secrets.txt'));
+        say(mk('out', 'projects  experience  contact  secrets.txt'));
         break;
       case 'cat secrets.txt':
         say(mk('err', 'Nice try.'));

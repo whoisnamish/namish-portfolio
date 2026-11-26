@@ -1,15 +1,16 @@
-import AppShell from '@/components/AppShell';
 import Hero from '@/components/Hero';
 import SocialDock from '@/components/SocialDock';
 import Cards from '@/components/cards/Cards';
+import ExperienceStrip from '@/components/experience/ExperienceStrip';
 
-// The hero, the socials, then every project as a big card.
+// The highlight reel: hero, socials, every project as a big card, then the latest experience.
 export default function Page() {
   return (
-    <AppShell>
+    <>
       <Hero />
       <SocialDock />
       <Cards />
-    </AppShell>
+      <ExperienceStrip />
+    </>
   );
 }

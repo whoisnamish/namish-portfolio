@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useApp } from './AppProvider';
 import { goTo } from '@/lib/nav';
 import { MoonIcon, SoundOffIcon, SoundOnIcon, SunIcon, TerminalIcon } from './icons';
@@ -10,6 +12,7 @@ import s from './Hud.module.css';
 /** Top bar: your name on the left, sound, theme and the terminal on the right. */
 export default function Hud() {
   const { theme, toggleTheme, soundOn, toggleSound, setTerminalOpen } = useApp();
+  const onHome = usePathname() === '/';
   const [scrolled, setScrolled] = useState(false);
   // On small screens the header tucks away while you scroll down and comes back the moment you scroll up.
   const [tucked, setTucked] = useState(false);
@@ -44,20 +47,22 @@ export default function Hud() {
       ref={headerRef}
       className={`${s.hud} ${scrolled ? s.scrolled : ''}`}
       data-tucked={tucked}
+      data-over-photo={onHome || undefined}
       onFocus={() => setTucked(false)}
     >
       <div className={s.inner}>
-        <a
-          href="#top"
+        <Link
+          href="/"
           className={s.logo}
           onClick={(e) => {
+            if (!onHome) return;
             e.preventDefault();
             goTo('top');
           }}
-          aria-label="Back to top"
+          aria-label={onHome ? 'Back to top' : 'Home'}
         >
           <span className={s.sym}>{site.name}</span>
-        </a>
+        </Link>
 
         <div className={s.tools}>
           <button

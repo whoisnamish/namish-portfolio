@@ -10,8 +10,8 @@
     backdrop-filter 0.3s,
     transform var(--dur) var(--ease-out);
 }
-/* At the very top the bar sits on the hero photo, so it reads light in both themes. */
-.hud:not(.scrolled) {
+/* At the very top of the home page the bar sits on the hero photo, so it reads light in both themes. */
+.hud[data-over-photo]:not(.scrolled) {
   color-scheme: dark;
   --text: #f5f6f8;
   --muted: rgb(255 255 255 / 0.78);

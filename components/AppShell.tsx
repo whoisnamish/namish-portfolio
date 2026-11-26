@@ -9,6 +9,7 @@ import Terminal from './Terminal';
 import RevealObserver from './RevealObserver';
 import Footer from './Footer';
 import GuideCursor from './GuideCursor';
+import Dock from './Dock';
 
 // The mini-game is only downloaded when someone actually opens it.
 const TradingGame = dynamic(() => import('./game/TradingGame'), { ssr: false });
@@ -33,6 +34,7 @@ function Inner({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
+      <Dock />
       <Terminal />
       <GuideCursor />
       {gameOpen && <TradingGame onClose={() => setGameOpen(false)} />}

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import { site } from '@/content/site';
+import AppShell from '@/components/AppShell';
 import './globals.css';
 
 // SF Pro / SF Mono come from the system on Apple devices. These two are fallbacks for everyone else,
@@ -17,7 +18,7 @@ const body = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap
 const title = `${site.name} | Finance student, NUCB Japan`;
 
 export const metadata: Metadata = {
-  title,
+  title: { default: title, template: `%s | ${site.name}` },
   description: site.description,
   openGraph: { title, description: site.description, type: 'website' },
 };
@@ -42,7 +43,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <style>{'.loader-root{display:none!important}'}</style>
         </noscript>
       </head>
-      <body>{children}</body>
+      <body>
+        <AppShell>{children}</AppShell>
+      </body>
     </html>
   );
 }

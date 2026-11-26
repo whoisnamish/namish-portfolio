@@ -39,9 +39,14 @@ export const site = {
    */
   avatar: null as string | null,
 
+  /**
+   * Your CV as a PDF in /public (e.g. '/namish-oberoi-cv.pdf').
+   * Leave null and the Download CV buttons stay hidden.
+   */
+  cv: null as string | null,
+
   contact: {
-    /** PLACEHOLDER: your real email */
-    email: 'hello@example.com',
+    email: 'namishoberoi2008@gmail.com',
     /**
      * Optional. Create a free form at formspree.io and paste the form id
      * (the part after /f/). Leave empty to use mailto links only.
@@ -49,7 +54,7 @@ export const site = {
     formspreeId: '',
     /** The floating dock under the hero and the Contact list. Empty href = shown greyed out. */
     socials: [
-      { label: 'LinkedIn', href: '', handle: 'PLACEHOLDER' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/namishoberoi/', handle: 'namishoberoi' },
       { label: 'GitHub', href: 'https://github.com/whoisnamish', handle: 'whoisnamish' },
       { label: 'Linktree', href: '', handle: 'PLACEHOLDER' },
     ] satisfies Social[],

@@ -14,6 +14,7 @@ import { useApp } from "../AppProvider";
 import { projects, RARITY, type Project } from "@/content/projects";
 import TradingCard, { RarityMark } from "./TradingCard";
 import { hideGuide, showGuide } from "@/lib/guide";
+import SplitTitle from "@/components/ui/SplitTitle";
 import s from "./Cards.module.css";
 
 const total = projects.length;
@@ -253,26 +254,9 @@ export default function Cards() {
       <motion.h2
         id="projects-title"
         className={s.heading}
-        aria-label="Projects"
         style={reduce ? undefined : { y: headY, scale: headScale, opacity: headFade }}
       >
-        {"Projects".split("").map((ch, i) => (
-          <motion.span
-            key={i}
-            aria-hidden="true"
-            className={s.letter}
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: "0.6em", filter: "blur(10px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, amount: 0.6 }}
-            transition={
-              reduce
-                ? { duration: 0.3 }
-                : { type: "spring", bounce: 0, duration: 0.8, delay: i * 0.045 }
-            }
-          >
-            {ch}
-          </motion.span>
-        ))}
+        <SplitTitle text="Projects" />
       </motion.h2>
       <ol
         className={s.fan}
