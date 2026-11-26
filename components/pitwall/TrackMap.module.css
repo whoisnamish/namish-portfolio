@@ -1,0 +1,139 @@
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  --s-win: var(--green);
+  --s-lesson: var(--red);
+  --s-live: var(--purple);
+  --s-upcoming: var(--faint);
+}
+.map path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.asphalt {
+  stroke: var(--surface-2);
+  stroke-width: 22;
+}
+.cut {
+  stroke: var(--bg);
+  stroke-width: 34;
+  stroke-linecap: butt !important;
+}
+.glow {
+  stroke: var(--accent);
+  stroke-width: 6;
+  opacity: 0.35;
+}
+.line {
+  stroke: color-mix(in srgb, var(--accent) 55%, transparent);
+  stroke-width: 2;
+}
+.driven {
+  stroke: var(--accent);
+  stroke-width: 4;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 70%, transparent));
+}
+.finish {
+  fill: var(--text);
+  stroke: var(--bg);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.corner {
+  --c: var(--s-win);
+  cursor: pointer;
+}
+.corner[data-state='lesson'] {
+  --c: var(--s-lesson);
+}
+.corner[data-state='live'] {
+  --c: var(--s-live);
+}
+.corner[data-state='upcoming'] {
+  --c: var(--s-upcoming);
+}
+.dot {
+  fill: var(--bg);
+  stroke: var(--c);
+  stroke-width: 3;
+  transition:
+    fill var(--dur) var(--ease-out),
+    r var(--dur) var(--ease-out);
+}
+.corner[data-passed] .dot {
+  fill: var(--c);
+}
+.corner[data-state='upcoming'] .dot {
+  stroke-dasharray: 3 3;
+  fill: var(--bg);
+}
+.ring {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2;
+  opacity: 0.6;
+  animation: ring 1.6s var(--ease-out) infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+@keyframes ring {
+  from {
+    transform: scale(0.7);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.label {
+  font-family: var(--font-m);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  fill: var(--muted);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.corner[data-active] .label {
+  fill: var(--text);
+}
+.corner:hover .label {
+  fill: var(--text);
+}
+
+.carGlow {
+  fill: var(--accent);
+  opacity: 0.25;
+}
+.carBody {
+  fill: var(--accent);
+  stroke: var(--bg) !important;
+  stroke-width: 1.5;
+}
+
+.compact .asphalt {
+  stroke-width: 26;
+}
+.compact .line {
+  stroke-width: 3;
+}
+.compact .driven {
+  stroke-width: 6;
+}
+.compact .corner {
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    animation: none;
+    opacity: 0.6;
+  }
+}

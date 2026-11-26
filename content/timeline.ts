@@ -1,43 +1,53 @@
-// The candlestick career chart. One entry = one candle, in order (left to right).
+// The race replay. One entry = one corner on the track, in order around the lap.
 //
-// kind:    'win' = green candle, 'lesson' = red candle (honest lessons learned)
-// delta:   how big the candle is (roughly 2 to 20)
-// volume:  1 to 100, the bar under the candle. Use 100 for the biggest moments.
-// tick:    short label under the candle (keep it to ~5 characters)
-// annotation: optional callout above the candle for big moments
-// placeholder: true renders a dashed "pending order" candle. Swap in real content later.
-// learned: optional one-liner shown as "What I learned" in the detail card. Only write real ones.
+// sector:  1 = India, 2 = the move (sits on the crossover of the figure 8), 3 = Japan.
+// kind:    'win' = green sector, 'lesson' = red sector (honest lessons learned).
+// live:    true = still racing it (purple sector, personal best pace).
+// placeholder: true = "to be raced", drawn dashed and grey. Swap in real content later.
+// impact:  1 to 100, shown as the impact rating. Use 100 for the biggest moments.
+// pos:     optional spot on the lap, 0 to 1. Leave it out and corners are spaced evenly in their sector.
+// code:    short label on the track (keep it to ~5 characters).
+// learned: optional one-liner shown as "What I learned". Only write real ones.
 
-export type CandleKind = 'win' | 'lesson';
+export type MilestoneKind = 'win' | 'lesson';
+export type Sector = 1 | 2 | 3;
 
 export interface Milestone {
   id: string;
-  tick: string;
+  code: string;
   title: string;
   org?: string;
   when: string;
-  kind: CandleKind;
-  delta: number;
-  volume: number;
-  annotation?: string;
+  sector: Sector;
+  kind: MilestoneKind;
+  impact: number;
   bullets: string[];
+  live?: boolean;
   learned?: string;
   placeholder?: boolean;
+  pos?: number;
 }
 
-/** Set to false to hide the dashed placeholder candles before you share the site. */
+/** Set to false to hide the dashed "to be raced" corners before you share the site. */
 export const SHOW_PLACEHOLDERS = true;
+
+export const SECTOR_NAMES: Record<Sector, string> = {
+  1: 'India',
+  2: 'The move',
+  3: 'Japan',
+};
 
 export const timeline: Milestone[] = [
   {
     id: 'high-school',
-    tick: 'HS',
+    code: 'HS',
     title: 'Finished high school',
     org: 'India',
     when: '2026',
+    sector: 1,
     kind: 'win',
-    delta: 6,
-    volume: 30,
+    impact: 30,
+    pos: 0,
     bullets: [
       'Wrapped up school in India.',
       'A lot of those years were spent on a tennis court, competing seriously.',
@@ -45,24 +55,24 @@ export const timeline: Milestone[] = [
   },
   {
     id: 'yel',
-    tick: 'YEL',
+    code: 'YEL',
     title: 'Joined Youth Economic Lab',
     org: 'Youth Economic Lab (YEL)',
     when: '2026',
+    sector: 1,
     kind: 'win',
-    delta: 4,
-    volume: 22,
+    impact: 22,
     bullets: ['General member.', 'A room full of people who also think economics is fun.'],
   },
   {
     id: 'blog',
-    tick: 'BLOG',
+    code: 'BLOG',
     title: 'Started writing about money',
     org: 'Personal blog',
     when: '2026',
+    sector: 1,
     kind: 'win',
-    delta: 5,
-    volume: 26,
+    impact: 26,
     bullets: [
       'Blog posts on financial literacy and practical economics tips.',
       'Writing makes me actually understand something before I explain it.',
@@ -70,29 +80,29 @@ export const timeline: Milestone[] = [
   },
   {
     id: 'move-japan',
-    tick: 'JPN',
+    code: 'JPN',
     title: 'Moved from India to Japan',
     org: 'Nisshin, Aichi',
     when: 'Fall 2026',
+    sector: 2,
     kind: 'win',
-    delta: 18,
-    volume: 100,
-    annotation: 'IND → JPN',
+    impact: 100,
     bullets: [
       'Packed up and relocated to Nisshin for university.',
       'New country, new language, new everything.',
-      'Highest volume session on the chart, by a mile.',
+      'The crossover: the lap goes over itself here and never looks the same again.',
     ],
   },
   {
     id: 'gbba',
-    tick: 'GBBA',
+    code: 'GBBA',
     title: 'Started the Global BBA, Finance major',
     org: 'NUCB (Nagoya University of Commerce and Business)',
     when: 'Fall 2026',
+    sector: 3,
     kind: 'win',
-    delta: 10,
-    volume: 72,
+    impact: 72,
+    live: true,
     bullets: [
       'Global BBA, majoring in Finance.',
       'Case method classes: Harvard-style discussions where you defend a call in front of everyone.',
@@ -100,13 +110,14 @@ export const timeline: Milestone[] = [
   },
   {
     id: 'ai-capex',
-    tick: 'CAPEX',
+    code: 'CAPEX',
     title: 'Research: AI capex vs consumer demand',
     org: 'Co-authored with my brothers in the US',
     when: 'Oct 2026 to present',
+    sector: 3,
     kind: 'win',
-    delta: 8,
-    volume: 56,
+    impact: 56,
+    live: true,
     bullets: [
       'How big tech AI spending affects consumer demand.',
       'I run the finance and data side.',
@@ -115,13 +126,14 @@ export const timeline: Milestone[] = [
   },
   {
     id: 'coi',
-    tick: 'COI',
+    code: 'COI',
     title: 'Research: self-certified conflicts in consulting',
     org: 'Independent project',
     when: 'Nov 2026 to present',
+    sector: 3,
     kind: 'win',
-    delta: 6,
-    volume: 40,
+    impact: 40,
+    live: true,
     bullets: [
       'What happens when consulting firms decide for themselves whether they have a conflict.',
       'McKinsey as the main case, Dentsu and Tokyo 2020 as the contrast.',
@@ -130,13 +142,13 @@ export const timeline: Milestone[] = [
   },
   {
     id: 'npsc',
-    tick: 'NPSC',
+    code: 'NPSC',
     title: 'NPSC STEAM conference paper',
     org: 'NPSC National Conference on STEAM Education',
     when: 'Nov 2026',
+    sector: 3,
     kind: 'win',
-    delta: 7,
-    volume: 46,
+    impact: 46,
     bullets: [
       'Research paper and presentation.',
       'Built a STEAM teaching framework out of three Class VIII English lesson plans.',
@@ -144,14 +156,14 @@ export const timeline: Milestone[] = [
   },
   {
     id: 'case-sim',
-    tick: 'CASE',
+    code: 'CASE',
     title: 'Pitched a case sim competition',
     org: 'NUCB',
     when: 'Proposal, targeting Apr to May 2027',
+    sector: 3,
     kind: 'win',
-    delta: 5,
-    volume: 34,
-    annotation: 'PROPOSAL',
+    impact: 34,
+    live: true,
     bullets: [
       'A HackHarvard-style weekend, but for case simulations.',
       'Warm-up sims Friday, group stages Saturday, bracket finals Sunday.',
@@ -159,40 +171,40 @@ export const timeline: Milestone[] = [
     ],
   },
 
-  // ---------- PLACEHOLDERS (dashed "pending order" candles) ----------
+  // ---------- PLACEHOLDERS (dashed "to be raced" corners) ----------
   {
     id: 'cert',
-    tick: 'CERT',
+    code: 'CERT',
     title: 'Certification loading',
     org: 'e.g. Bloomberg Market Concepts',
     when: 'Soon',
+    sector: 3,
     kind: 'win',
-    delta: 4,
-    volume: 18,
+    impact: 18,
     placeholder: true,
-    bullets: ['Order placed, waiting for the fill.'],
+    bullets: ['On the grid, waiting for the lights.'],
   },
   {
     id: 'lesson',
-    tick: 'L',
-    title: 'An honest red candle',
+    code: 'L',
+    title: 'An honest red sector',
     org: 'Lesson learned',
     when: 'TBA',
+    sector: 3,
     kind: 'lesson',
-    delta: 5,
-    volume: 24,
+    impact: 24,
     placeholder: true,
-    bullets: ['Every real chart has a few. This one gets filled in properly soon.'],
+    bullets: ['Every real lap has a few. This one gets filled in properly soon.'],
   },
   {
     id: 'next',
-    tick: 'NEXT',
+    code: 'NEXT',
     title: 'Internships, competitions, scholarships',
     org: 'Results pending',
     when: '2027',
+    sector: 3,
     kind: 'win',
-    delta: 6,
-    volume: 20,
+    impact: 20,
     placeholder: true,
     bullets: ['Applications out. Watch this space.'],
   },

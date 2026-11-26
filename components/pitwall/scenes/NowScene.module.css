@@ -1,0 +1,144 @@
+.scene {
+  width: min(1120px, 100% - 2 * var(--gutter));
+  margin: 0 auto;
+  padding: clamp(32px, 7vh, 80px) 0 80px;
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) 2fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+.side {
+  position: sticky;
+  top: 32px;
+  display: grid;
+  gap: 6px;
+}
+.k {
+  margin: 0;
+  font-family: var(--font-m);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.place {
+  margin: 0 0 18px;
+  font-family: var(--font-d);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.clock {
+  font-family: var(--font-m);
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  text-shadow: var(--accent-glow);
+  line-height: 1;
+}
+.meta {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 4px;
+}
+.meta p:last-child {
+  margin: 0;
+  font-family: var(--font-m);
+  font-size: 0.9375rem;
+}
+
+.log {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 22px;
+  border-left: 1px dashed var(--line-strong);
+  display: grid;
+  gap: 8px;
+}
+.tx {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 6px 12px;
+  align-items: baseline;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  border: 1px solid var(--line);
+  animation: txIn var(--dur-slow) var(--ease-out) both;
+  animation-delay: var(--d);
+}
+.tx::before {
+  content: '';
+  position: absolute;
+  left: -27px;
+  top: 24px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 10px var(--amber);
+}
+.pit::before {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+@keyframes txIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(6px);
+  }
+}
+.lap,
+.from,
+.label {
+  font-family: var(--font-m);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.lap {
+  color: var(--faint);
+}
+.from {
+  font-weight: 700;
+  color: var(--amber);
+}
+.pit .from {
+  color: var(--accent);
+}
+.label {
+  justify-self: end;
+  color: var(--muted);
+}
+.text {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  line-height: 1.4;
+  letter-spacing: -0.018em;
+}
+
+@media (max-width: 760px) {
+  .scene {
+    grid-template-columns: 1fr;
+  }
+  .side {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tx {
+    animation-name: fade;
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+}

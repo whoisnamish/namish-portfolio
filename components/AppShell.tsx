@@ -8,6 +8,7 @@ import Hud from './Hud';
 import Terminal from './Terminal';
 import RevealObserver from './RevealObserver';
 import Footer from './Footer';
+import PanelHost from './pitwall/PanelHost';
 
 // The mini-game is only downloaded when someone actually opens it.
 const TradingGame = dynamic(() => import('./game/TradingGame'), { ssr: false });
@@ -32,6 +33,7 @@ function Inner({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
+      <PanelHost />
       <Terminal />
       {gameOpen && <TradingGame onClose={() => setGameOpen(false)} />}
       <RevealObserver />

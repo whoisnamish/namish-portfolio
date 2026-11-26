@@ -30,8 +30,8 @@ export const viewport: Viewport = {
   ],
 };
 
-// Runs before paint: picks the saved theme or the system one, so there is no flash.
-const bootScript = `(function(){try{var d=document.documentElement;d.classList.add('js');var t=null;try{t=localStorage.getItem('nmsh:theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.dataset.theme=t}catch(e){}})();`;
+// Runs before paint: picks the saved theme, otherwise dark (the night race is the default), so there is no flash.
+const bootScript = `(function(){try{var d=document.documentElement;d.classList.add('js');var t=null;try{t=localStorage.getItem('nmsh:theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}d.dataset.theme=t}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

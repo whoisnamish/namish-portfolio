@@ -1,0 +1,329 @@
+/* An original collectible card. Everything is sized in container units so one card works at any size. */
+.btn {
+  appearance: none;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* The container the card measures itself against (cqi = 1% of the card's width). */
+.shell {
+  container-type: inline-size;
+  width: 100%;
+}
+.card {
+  --tint: #8a94a3;
+  --edge: linear-gradient(160deg, #3a414b, #1b1f25 50%, #3a414b);
+  --sheen-k: 0.25;
+  --foil-k: 0;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 63 / 88;
+  border-radius: 5.5cqi;
+  padding: 2.6cqi;
+  background: var(--edge);
+  color: #eef1f4;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.08) inset,
+    0 18px 40px -18px rgb(0 0 0 / 0.75);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.6s var(--ease-out),
+    box-shadow 0.4s var(--ease-out);
+  isolation: isolate;
+  user-select: none;
+}
+.card[data-hover='true'] {
+  transition:
+    transform 0.08s linear,
+    box-shadow 0.4s var(--ease-out);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.1) inset,
+    0 30px 60px -20px rgb(0 0 0 / 0.8),
+    0 0 40px -12px var(--tint);
+}
+
+.card[data-rarity='uncommon'] {
+  --tint: #7fd3c9;
+  --edge: linear-gradient(160deg, #5d6b75, #232a31 45%, #8796a1 100%);
+  --sheen-k: 0.35;
+}
+.card[data-rarity='rare'] {
+  --tint: #b58cff;
+  --edge: linear-gradient(140deg, #4de1ff, #7a5cff 35%, #ff6fd8 65%, #ffd36b);
+  --sheen-k: 0.5;
+  --foil-k: 0.35;
+}
+.card[data-rarity='legendary'] {
+  --tint: #ffcf5a;
+  --edge: linear-gradient(150deg, #fff1b8, #d39a24 30%, #fff4cc 52%, #b07818 75%, #ffe08a);
+  --sheen-k: 0.7;
+  --foil-k: 0.55;
+}
+
+.frame {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2cqi;
+  padding: 3.4cqi;
+  border-radius: 4cqi;
+  background:
+    radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--tint) 22%, transparent), transparent 70%),
+    linear-gradient(180deg, #161b21, #0d1014);
+  overflow: hidden;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 2.4cqi;
+}
+.type {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 9cqi;
+  height: 9cqi;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tint) 24%, #0d1014);
+  color: var(--tint);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tint) 50%, transparent) inset;
+}
+.type svg {
+  width: 5.4cqi;
+  height: 5.4cqi;
+}
+.name {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-d);
+  font-size: 5.6cqi;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rarity {
+  flex: none;
+  color: var(--tint);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--tint) 70%, transparent));
+}
+.rarity svg {
+  width: 6cqi;
+  height: 6cqi;
+  display: block;
+}
+
+.window {
+  position: relative;
+  flex: none;
+  aspect-ratio: 5 / 3;
+  border-radius: 2.4cqi;
+  overflow: hidden;
+  background: radial-gradient(90% 90% at 70% 20%, color-mix(in srgb, var(--tint) 30%, #0a0d10), #07090b);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--tint) 40%, transparent) inset,
+    0 2cqi 4cqi -2cqi rgb(0 0 0 / 0.6) inset;
+}
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--tint);
+}
+.artGrid line {
+  stroke: rgb(255 255 255 / 0.06);
+  stroke-width: 0.6;
+}
+.artBar {
+  fill: color-mix(in srgb, var(--tint) 28%, transparent);
+}
+.artLine {
+  fill: none;
+  stroke: var(--tint);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.artLineGlow {
+  fill: none;
+  stroke: var(--tint);
+  stroke-width: 7;
+  opacity: 0.25;
+  stroke-linejoin: round;
+}
+.artBlock {
+  fill: color-mix(in srgb, var(--tint) 30%, transparent);
+  stroke: color-mix(in srgb, var(--tint) 60%, transparent);
+  stroke-width: 0.8;
+}
+.artBlockHot {
+  fill: var(--tint);
+}
+.artDot {
+  fill: #0d1014;
+  stroke: var(--tint);
+  stroke-width: 1.5;
+}
+
+.typeLine {
+  margin: 0;
+  font-family: var(--font-m);
+  font-size: 3.3cqi;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--tint) 75%, #fff);
+}
+.move {
+  flex: 1;
+  margin: 0;
+  padding: 2.4cqi 2.8cqi;
+  border-radius: 2cqi;
+  background: rgb(255 255 255 / 0.04);
+  font-size: 4.1cqi;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: #c9ced5;
+}
+.move b {
+  display: block;
+  margin-bottom: 0.6cqi;
+  font-size: 4.6cqi;
+  color: #fff;
+}
+
+.stats {
+  display: grid;
+  gap: 1.3cqi;
+  margin: 0;
+}
+.stats div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqi;
+}
+.stats dt {
+  font-family: var(--font-m);
+  font-size: 3.1cqi;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9aa1ab;
+}
+.stats dd {
+  margin: 0;
+}
+.pips {
+  display: flex;
+  gap: 0.8cqi;
+}
+.pips i {
+  width: 3.2cqi;
+  height: 1.8cqi;
+  border-radius: 1cqi;
+  background: rgb(255 255 255 / 0.1);
+}
+.pips i[data-on] {
+  background: var(--tint);
+  box-shadow: 0 0 1.4cqi color-mix(in srgb, var(--tint) 60%, transparent);
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-m);
+  font-size: 3cqi;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7d8590;
+}
+
+/* ---------- light play ---------- */
+.foil,
+.sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.foil {
+  opacity: var(--foil-k);
+  background: linear-gradient(
+    115deg,
+    transparent 18%,
+    hsl(185 100% 70% / 0.55) 32%,
+    hsl(275 100% 72% / 0.55) 44%,
+    hsl(330 100% 72% / 0.5) 54%,
+    hsl(48 100% 70% / 0.55) 66%,
+    transparent 82%
+  );
+  background-size: 260% 260%;
+  background-position: var(--mx, 30%) var(--my, 30%);
+  mix-blend-mode: color-dodge;
+  transition: opacity 0.4s var(--ease-out);
+}
+.card[data-rarity='legendary'] .foil {
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgb(255 236 170 / 0.7) 38%,
+    rgb(255 255 255 / 0.65) 48%,
+    rgb(240 180 60 / 0.6) 58%,
+    transparent 78%
+  );
+  background-size: 260% 260%;
+  background-position: var(--mx, 30%) var(--my, 30%);
+}
+.sheen {
+  opacity: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.6), transparent 42%);
+  mix-blend-mode: overlay;
+  transition: opacity 0.4s var(--ease-out);
+}
+.card[data-hover='true'] .sheen {
+  opacity: var(--sheen-k);
+}
+.card[data-hover='true'] .foil {
+  opacity: calc(var(--foil-k) + 0.25);
+}
+.card[data-flash='true'] .sheen {
+  animation: flash 0.7s var(--ease-out);
+}
+@keyframes flash {
+  0% {
+    opacity: 0;
+    --mx: 0%;
+  }
+  40% {
+    opacity: var(--sheen-k);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transform: none !important;
+  }
+}

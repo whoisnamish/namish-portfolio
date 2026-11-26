@@ -81,3 +81,20 @@ export function useCountUp(target: number, run: boolean, duration = 1100, decima
   }, [run, target, duration, decimals]);
   return value;
 }
+
+/** Live visibility: true while the element is on screen, false when it leaves. For pausing loops. */
+export function useVisible<T extends Element>(rootMargin = '0px') {
+  const ref = useRef<T | null>(null);
+  const visible = useRef(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !('IntersectionObserver' in window)) {
+      visible.current = true;
+      return;
+    }
+    const io = new IntersectionObserver(([e]) => (visible.current = e.isIntersecting), { rootMargin });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [rootMargin]);
+  return { ref, visible };
+}

@@ -159,6 +159,26 @@
   gap: 6px;
   flex-shrink: 0;
 }
+.tick {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-right: 8px;
+  padding-right: 14px;
+  border-right: 1px solid var(--line);
+  font-family: var(--font-m);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.tick b {
+  color: var(--text);
+  font-weight: 600;
+}
+.up {
+  color: var(--green);
+}
 .lap {
   display: inline-flex;
   align-items: baseline;
@@ -209,7 +229,8 @@
   .sector {
     display: none;
   }
-  .lap {
+  .lap,
+  .tick {
     display: none;
   }
   .nav a {

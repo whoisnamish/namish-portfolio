@@ -23,6 +23,7 @@ const HELP: [string, string][] = [
   ['projects', "what I'm working on"],
   ['now', "what I'm up to"],
   ['contact', 'get in touch'],
+  ['open pack', 'rip open a booster of my projects'],
   ['trade', 'a 30 second trading game'],
   ['lights', 'replay the start lights'],
   ['pitstop', 'box, box'],
@@ -169,8 +170,19 @@ export default function Terminal() {
         navAndClose('about', 'Taking you to About.');
         break;
       case 'cv':
+      case 'career':
       case 'experience':
-        navAndClose('cv', 'Taking you to my story so far.');
+        navAndClose('career', 'Loading the race replay.');
+        break;
+      case 'open pack':
+      case 'pack':
+        say(mk('ok', 'Tearing open a booster. Rarest card comes out last.'));
+        sfx('shift');
+        later(() => {
+          close();
+          app.openPack();
+          window.setTimeout(() => goTo('projects'), 60);
+        }, THINK_MS + 700);
         break;
       case 'projects':
         navAndClose('projects', 'Taking you to Projects.');
@@ -219,7 +231,7 @@ export default function Terminal() {
         say(mk('out', 'A guest. Probably a recruiter. Hi, welcome.'));
         break;
       case 'ls':
-        say(mk('out', 'about  cv  projects  now  contact  secrets.txt'));
+        say(mk('out', 'about  career  projects  now  contact  secrets.txt'));
         break;
       case 'cat secrets.txt':
         say(mk('err', 'Nice try.'));
