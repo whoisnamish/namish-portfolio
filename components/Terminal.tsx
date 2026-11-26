@@ -23,6 +23,7 @@ const HELP: [string, string][] = [
   ['projects', "what I'm working on"],
   ['experience', 'where I have been so far'],
   ['about', 'who I am'],
+  ['writing', 'my posts'],
   ['contact', 'get in touch'],
   ['trade', 'a 30 second trading game'],
   ['lights', 'replay the start lights'],
@@ -33,7 +34,7 @@ const HELP: [string, string][] = [
 ];
 
 const SUGGEST = ['help', 'projects', 'experience', 'contact'];
-const ALL = [...HELP.map(([c]) => c), 'help', 'whoami', 'ls', 'hire namish', 'cv', 'about me'];
+const ALL = [...HELP.map(([c]) => c), 'help', 'whoami', 'ls', 'hire namish', 'cv', 'about me', 'blog'];
 
 let uid = 0;
 const mk = (kind: Kind, text: string, note?: string): Line => ({ id: ++uid, kind, text, note });
@@ -185,6 +186,10 @@ export default function Terminal() {
       case 'cards':
         navAndClose('cards', 'Taking you to the cards.');
         break;
+      case 'writing':
+      case 'blog':
+        openPage(PAGES.writing, 'Opening my writing.');
+        break;
       case 'about':
       case 'about me':
         openPage(PAGES.about, 'Opening the about page.');
@@ -229,7 +234,7 @@ export default function Terminal() {
         say(mk('out', 'A guest. Probably a recruiter. Hi, welcome.'));
         break;
       case 'ls':
-        say(mk('out', 'projects  experience  about  contact  secrets.txt'));
+        say(mk('out', 'projects  experience  about  writing  contact  secrets.txt'));
         break;
       case 'cat secrets.txt':
         say(mk('err', 'Nice try.'));

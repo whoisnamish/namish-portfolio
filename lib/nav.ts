@@ -24,6 +24,7 @@ export const PAGES = {
   home: '/',
   experience: '/experience/',
   about: '/about/',
+  writing: '/writing/',
   projects: '/projects/',
 } as const;
 

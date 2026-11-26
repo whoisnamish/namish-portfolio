@@ -14,7 +14,7 @@ import Dock from './Dock';
 // The mini-game is only downloaded when someone actually opens it.
 const TradingGame = dynamic(() => import('./game/TradingGame'), { ssr: false });
 
-function Inner({ children }: { children: React.ReactNode }) {
+function Inner({ children, hasWriting }: { children: React.ReactNode; hasWriting: boolean }) {
   const { entered, enter, loaderRun, gameOpen, setGameOpen } = useApp();
   const mainRef = useRef<HTMLElement>(null);
 
@@ -34,7 +34,7 @@ function Inner({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
-      <Dock />
+      <Dock hasWriting={hasWriting} />
       <Terminal />
       <GuideCursor />
       {gameOpen && <TradingGame onClose={() => setGameOpen(false)} />}
@@ -43,10 +43,17 @@ function Inner({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function AppShell({ children }: { children: React.ReactNode }) {
+export default function AppShell({
+  children,
+  hasWriting = false,
+}: {
+  children: React.ReactNode;
+  /** Show Writing in the dock (only once a post is published). */
+  hasWriting?: boolean;
+}) {
   return (
     <AppProvider>
-      <Inner>{children}</Inner>
+      <Inner hasWriting={hasWriting}>{children}</Inner>
     </AppProvider>
   );
 }

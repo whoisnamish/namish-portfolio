@@ -11,7 +11,7 @@ import {
   useTransform,
   type MotionValue,
 } from 'motion/react';
-import { BriefcaseBusiness, House, LayoutGrid, UserRound, type LucideIcon } from 'lucide-react';
+import { BriefcaseBusiness, House, LayoutGrid, PenLine, UserRound, type LucideIcon } from 'lucide-react';
 import { goTo, PAGES } from '@/lib/nav';
 import { useMediaQuery } from '@/lib/hooks';
 import s from './Dock.module.css';
@@ -30,6 +30,7 @@ const ITEMS: Item[] = [
   { label: 'Projects', href: '/#cards', icon: LayoutGrid, section: 'cards' },
   { label: 'Experience', href: PAGES.experience, icon: BriefcaseBusiness },
   { label: 'About', href: PAGES.about, icon: UserRound },
+  { label: 'Writing', href: PAGES.writing, icon: PenLine },
 ];
 
 const BASE = 44;
@@ -76,7 +77,7 @@ function DockIcon({
 }
 
 /** A small glass dock floating at the bottom of every page, one icon per page. */
-export default function Dock() {
+export default function Dock({ hasWriting = false }: { hasWriting?: boolean }) {
   const pathname = usePathname();
   const reduce = useReducedMotion();
   const fine = useMediaQuery('(hover: hover) and (pointer: fine)');
@@ -97,7 +98,7 @@ export default function Dock() {
         onPointerMove={(e) => magnify && mouseX.set(e.clientX)}
         onPointerLeave={() => mouseX.set(Infinity)}
       >
-        {ITEMS.map((item) => (
+        {ITEMS.filter((item) => hasWriting || item.href !== PAGES.writing).map((item) => (
           <li key={item.label}>
             <DockIcon item={item} active={isActive(item)} mouseX={mouseX} magnify={magnify} />
           </li>

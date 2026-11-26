@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import { site } from '@/content/site';
 import AppShell from '@/components/AppShell';
+import { getPosts } from '@/lib/posts';
 import './globals.css';
 
 // SF Pro / SF Mono come from the system on Apple devices. These two are fallbacks for everyone else,
@@ -44,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </noscript>
       </head>
       <body>
-        <AppShell>{children}</AppShell>
+        <AppShell hasWriting={getPosts().length > 0}>{children}</AppShell>
       </body>
     </html>
   );
