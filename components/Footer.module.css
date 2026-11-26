@@ -1,0 +1,30 @@
+.footer {
+  border-top: 1px solid var(--line);
+  padding-block: 28px 40px;
+  font-family: var(--font-m);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.term {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.term:hover {
+  color: var(--text);
+}

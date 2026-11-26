@@ -1,0 +1,51 @@
+.head {
+  margin-bottom: clamp(36px, 5vw, 64px);
+}
+/* Apple-style eyebrow: small, semibold, sentence case. The sector tag keeps the F1 thread. */
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  color: var(--muted);
+}
+.sector {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--purple) 18%, transparent);
+  color: var(--purple);
+  font-family: var(--font-m);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.rule {
+  display: none;
+}
+.row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  margin-top: 14px;
+}
+.title {
+  font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  max-width: 18ch;
+}
+.title em {
+  font-style: normal;
+  color: var(--muted);
+}
+.aside {
+  max-width: 40ch;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.47;
+}

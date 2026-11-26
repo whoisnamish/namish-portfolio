@@ -1,0 +1,48 @@
+'use client';
+
+import dynamic from 'next/dynamic';
+import { useEffect, useRef } from 'react';
+import { AppProvider, useApp } from './AppProvider';
+import Loader from './Loader';
+import Hud from './Hud';
+import Terminal from './Terminal';
+import RevealObserver from './RevealObserver';
+import Footer from './Footer';
+
+// The mini-game is only downloaded when someone actually opens it.
+const TradingGame = dynamic(() => import('./game/TradingGame'), { ssr: false });
+
+function Inner({ children }: { children: React.ReactNode }) {
+  const { entered, enter, loaderRun, gameOpen, setGameOpen } = useApp();
+  const mainRef = useRef<HTMLElement>(null);
+
+  // Make the page inert while the loader covers it (set client-side so no-JS visitors are unaffected).
+  useEffect(() => {
+    if (mainRef.current) mainRef.current.inert = !entered;
+  }, [entered]);
+
+  return (
+    <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      {!entered && <Loader key={loaderRun} onDone={enter} />}
+      <Hud />
+      <main id="main" ref={mainRef} tabIndex={-1}>
+        {children}
+      </main>
+      <Footer />
+      <Terminal />
+      {gameOpen && <TradingGame onClose={() => setGameOpen(false)} />}
+      <RevealObserver />
+    </>
+  );
+}
+
+export default function AppShell({ children }: { children: React.ReactNode }) {
+  return (
+    <AppProvider>
+      <Inner>{children}</Inner>
+    </AppProvider>
+  );
+}

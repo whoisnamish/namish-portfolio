@@ -1,0 +1,152 @@
+dialog.term {
+  --origin: 92% 0%; /* grows from the terminal button in the top bar */
+  display: none;
+  flex-direction: column;
+  height: min(560px, calc(100dvh - 32px));
+  background: #0a0c0f;
+  color: #d9dde3;
+  border-color: rgba(255, 255, 255, 0.12);
+  font-family: var(--font-m);
+}
+dialog.term[open] {
+  display: flex;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 10px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #111418;
+}
+.dots {
+  display: inline-flex;
+  gap: 6px;
+}
+.dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.dots i:nth-child(2) {
+  background: #febc2e;
+}
+.dots i:nth-child(3) {
+  background: #28c840;
+}
+.title {
+  flex: 1;
+  font-family: var(--font-m);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: none;
+  text-align: center;
+  color: #8b929c;
+  letter-spacing: 0.02em;
+}
+.close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #8b929c;
+  cursor: pointer;
+}
+.close:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 18px 6px;
+  font-size: 0.8438rem;
+  line-height: 1.65;
+}
+.line {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.line[data-kind='sys'] {
+  color: #7d8590;
+}
+.line[data-kind='ok'] {
+  color: #22e08a;
+}
+.line[data-kind='err'] {
+  color: #ff6b61;
+}
+.line[data-kind='in'] {
+  color: #fff;
+  margin-top: 8px;
+}
+.prompt {
+  color: #b47cff;
+  margin-right: 10px;
+  white-space: nowrap;
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.quick button {
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #15191e;
+  color: #e5e8ec;
+  font-family: var(--font-m);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.quick button {
+  transition:
+    transform var(--dur) var(--spring),
+    background-color 0.15s;
+}
+.quick button:active {
+  background: #22e08a;
+  color: #04130b;
+  transform: scale(0.95);
+  transition-duration: var(--dur-press);
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  padding: 12px 18px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.8438rem;
+}
+.inputRow input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  caret-color: #22e08a;
+}
+.inputRow input:focus {
+  outline: none;
+}
+.inputRow input::placeholder {
+  color: #4f5660;
+}
+
+@media (max-width: 520px) {
+  .inputRow .prompt {
+    display: none;
+  }
+}

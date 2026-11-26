@@ -1,0 +1,478 @@
+/* Tailwind without its global reset (preflight), so the existing styles stay in charge.
+   Only theme tokens and utilities are loaded, for the Aceternity components. */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@source '../components';
+
+/* ============================================================
+   Tokens. Dark = night race / terminal. Light = daytime paddock.
+   ============================================================ */
+:root {
+  /* SF Pro on every Apple device (it can't be self-hosted); Inter is the closest stand-in elsewhere.
+     The system font switches to the Display cut by itself at large sizes. */
+  --font-b: -apple-system, BlinkMacSystemFont, 'SF Pro Text', var(--font-body), 'Segoe UI', sans-serif;
+  --font-d: -apple-system, BlinkMacSystemFont, 'SF Pro Display', var(--font-body), 'Segoe UI', sans-serif;
+  --font-m: ui-monospace, 'SF Mono', SFMono-Regular, var(--font-mono), Menlo, Consolas, monospace;
+
+  /* Motion, Apple style: critically damped springs approximated as curves.
+     --spring: settles with no overshoot (default). --spring-bounce: a touch of overshoot, only after momentum. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 15.5%, 0.938 22%, 1.017 28.6%, 1.035 33.3%, 1.03 39%, 1.003 54%, 0.998 64%, 1);
+  --spring-soft: linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 85.9%, 1);
+  --dur-press: 100ms;
+  --dur-fast: 200ms;
+  --dur: 400ms;
+  --dur-slow: 600ms;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --hud-h: 60px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --max: 1240px;
+
+  /* dark (default) */
+  --bg: #07080a;
+  --bg-2: #0c0e11;
+  --surface: #111418;
+  --surface-2: #161a1f;
+  --surface-3: #1d2229;
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.15);
+  --text: #eceef1;
+  --muted: #9aa1ab;
+  --faint: #7d8590;
+  --red: #ff3b30;
+  /* filled red behind white text: darker than --red so labels pass 4.5:1 */
+  --red-fill: #d92218;
+  --green: #22e08a;
+  --amber: #ffb020;
+  --purple: #b47cff;
+  --blue: #5aa9ff;
+  --on-accent: #07080a;
+  --glow-red: 0 0 24px rgba(255, 59, 48, 0.55), 0 0 64px rgba(255, 59, 48, 0.25);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 60px -30px rgba(0, 0, 0, 0.8);
+  --atmo-1: rgba(255, 59, 48, 0.09);
+  --atmo-2: rgba(90, 169, 255, 0.07);
+  --grid: rgba(255, 255, 255, 0.035);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f3f2ee;
+  --bg-2: #ebe9e3;
+  --surface: #ffffff;
+  --surface-2: #f8f7f4;
+  --surface-3: #efede7;
+  --line: rgba(12, 14, 18, 0.08);
+  --line-strong: rgba(12, 14, 18, 0.18);
+  --text: #0e1013;
+  --muted: #565d67;
+  --faint: #5f6670;
+  --red: #d42019;
+  --red-fill: #d42019;
+  --green: #067a47;
+  --amber: #9a5800;
+  --purple: #6e2bd0;
+  --blue: #1a5fc8;
+  --on-accent: #ffffff;
+  --glow-red: 0 0 18px rgba(212, 32, 25, 0.45);
+  --shadow: 0 1px 2px rgba(12, 14, 18, 0.04), 0 18px 40px -28px rgba(12, 14, 18, 0.35);
+  --atmo-1: rgba(255, 120, 60, 0.1);
+  --atmo-2: rgba(26, 95, 200, 0.06);
+  --grid: rgba(12, 14, 18, 0.045);
+  color-scheme: light;
+}
+
+/* No-JS fallback: follow the system if the boot script did not run. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: #f3f2ee;
+    --bg-2: #ebe9e3;
+    --surface: #ffffff;
+    --surface-2: #f8f7f4;
+    --surface-3: #efede7;
+    --line: rgba(12, 14, 18, 0.08);
+    --line-strong: rgba(12, 14, 18, 0.18);
+    --text: #0e1013;
+    --muted: #565d67;
+    --faint: #5f6670;
+    --red: #d42019;
+    --red-fill: #d42019;
+    --green: #067a47;
+    --amber: #9a5800;
+    --purple: #6e2bd0;
+    --blue: #1a5fc8;
+    --on-accent: #ffffff;
+    --grid: rgba(12, 14, 18, 0.045);
+    color-scheme: light;
+  }
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--hud-h) + 12px);
+}
+
+html.is-loading {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 620px at 85% -8%, var(--atmo-1), transparent 62%),
+    radial-gradient(900px 560px at -5% 30%, var(--atmo-2), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-b);
+  font-size: 1.0625rem; /* 17px, Apple's body size */
+  line-height: 1.47;
+  letter-spacing: -0.022em;
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* faint telemetry grid */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 75%);
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+main:focus,
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+.theme-anim,
+.theme-anim *,
+.theme-anim *::before,
+.theme-anim *::after {
+  transition:
+    background-color 0.4s var(--ease-out),
+    border-color 0.4s var(--ease-out),
+    color 0.4s var(--ease-out),
+    fill 0.4s var(--ease-out),
+    stroke 0.4s var(--ease-out) !important;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-d);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--red-fill);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-150%);
+  transition: transform 0.2s var(--ease-out);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: min(var(--max), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(80px, 11vw, 150px);
+  position: relative;
+}
+
+.mono {
+  font-family: var(--font-m);
+}
+
+kbd {
+  font-family: var(--font-m);
+  font-size: max(0.78em, 0.75rem);
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.up {
+  color: var(--green);
+}
+.down {
+  color: var(--red);
+}
+
+/* ============================================================
+   Scroll reveal (only hides things when JS is running)
+   ============================================================ */
+/* :where() keeps specificity low so components can add their own transitions */
+:where(.js) [data-reveal] {
+  opacity: 0;
+  transform: translateY(20px) scale(0.985);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform 0.9s var(--spring-soft);
+  transition-delay: var(--d, 0ms);
+}
+:where(.js) [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+:where(.js) [data-reveal].is-in:hover {
+  transition-delay: 0ms;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --hud-h: 90px;
+  }
+}
+
+/* Reduced motion keeps feedback, drops movement: things cross-fade instead of sliding or scaling. */
+@media (prefers-reduced-motion: reduce) {
+  /* Nothing slides, scales or loops. Fades and colour changes still happen, so state changes stay visible. */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-property: opacity, color, background-color, border-color, box-shadow, filter !important;
+    scroll-behavior: auto !important;
+  }
+  :where(.js) [data-reveal] {
+    transform: none;
+    transition: opacity 0.3s ease;
+  }
+  .btn:active {
+    transform: none;
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  dialog.modal::backdrop {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(4, 5, 7, 0.82);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --muted: #c4c9d0;
+    --faint: #9aa1ab;
+    --line: rgba(255, 255, 255, 0.22);
+    --line-strong: rgba(255, 255, 255, 0.4);
+  }
+  [data-theme='light'] {
+    --muted: #2f343a;
+    --faint: #565d67;
+    --line: rgba(12, 14, 18, 0.25);
+    --line-strong: rgba(12, 14, 18, 0.45);
+  }
+}
+
+/* ============================================================
+   Shared bits: buttons, chips, dialogs
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-b);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--dur) var(--spring),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) {
+  .btn:hover {
+    border-color: var(--text);
+  }
+}
+/* feedback on press, not release: quick in, springy out */
+.btn:active {
+  transform: scale(0.96);
+  transition-duration: var(--dur-press);
+  transition-timing-function: var(--ease-out);
+}
+.btn-primary {
+  background: var(--red-fill);
+  border-color: var(--red-fill);
+  color: #fff;
+}
+@media (hover: hover) {
+  .btn-primary:hover {
+    border-color: var(--red-fill);
+    filter: brightness(1.08);
+  }
+}
+.btn[aria-disabled='true'] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+dialog.modal {
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 40px 120px -20px rgba(0, 0, 0, 0.6);
+  width: min(760px, calc(100vw - 32px));
+  max-height: min(640px, calc(100dvh - 32px));
+  overflow: hidden;
+}
+dialog.modal::backdrop {
+  background: rgba(4, 5, 7, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+/* Dialogs materialise and leave along the same path (enter and exit are mirrored). */
+dialog.modal {
+  transform-origin: var(--origin, 50% 0%);
+  opacity: 0;
+  transform: translateY(16px) scale(0.96);
+  transition:
+    opacity var(--dur-fast) var(--ease-in),
+    transform var(--dur-fast) var(--ease-in),
+    overlay var(--dur-fast) allow-discrete,
+    display var(--dur-fast) allow-discrete;
+}
+dialog.modal[open] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform 0.55s var(--spring),
+    overlay var(--dur) allow-discrete,
+    display var(--dur) allow-discrete;
+}
+@starting-style {
+  dialog.modal[open] {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}
+dialog.modal::backdrop {
+  transition:
+    opacity var(--dur) var(--ease-out),
+    overlay var(--dur) allow-discrete,
+    display var(--dur) allow-discrete;
+  opacity: 0;
+}
+dialog.modal[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  dialog.modal[open]::backdrop {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.modal,
+  dialog.modal[open] {
+    transform: none;
+  }
+}
