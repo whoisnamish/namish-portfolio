@@ -137,6 +137,9 @@ export const ja: Record<string, string> = {
   Initiative: '企画',
 
   // ---------- home ----------
+  'Global BBA in Finance. Heading for consulting and data, building small tools along the way.':
+    'Global BBA でファイナンスを専攻。コンサルティングとデータの道を目指しながら、小さなツールを作っています。',
+  'See my work': '作品を見る',
   'Start here. My projects are just below.': 'まずはここから。すぐ下にプロジェクトがあります。',
   'See all': 'すべて見る',
 

@@ -6,6 +6,7 @@ import { useApp } from './AppProvider';
 import { site } from '@/content/site';
 import { goTo } from '@/lib/nav';
 import { useReducedMotion } from '@/lib/hooks';
+import { useLang } from '@/lib/i18n';
 import { EncryptedText } from './ui/encrypted-text';
 import { useParallax } from './ui/parallax-scrolling';
 import { ArrowDown } from './icons';
@@ -62,6 +63,7 @@ function Cursor({
 
 export default function Hero() {
   const { entered, sfx } = useApp();
+  const { lang, t } = useLang();
   const reduced = useReducedMotion();
   const stageRef = useRef<HTMLElement>(null);
   const nameRef = useRef<HTMLSpanElement>(null);
@@ -266,8 +268,8 @@ export default function Hero() {
       <div className={s.shade} aria-hidden="true" />
 
       <div className={s.copy}>
-        <p className={s.kicker}>{site.role}</p>
-        <p className={s.intro}>{site.tagline}</p>
+        <p className={s.kicker}>{t(site.role)}</p>
+        <p className={s.intro}>{t(site.tagline)}</p>
         <div className={s.ctas}>
           <a
             href="#cards"
@@ -278,10 +280,18 @@ export default function Hero() {
               goTo('cards');
             }}
           >
-            See my work <ArrowDown />
+            {t('See my work')} <ArrowDown />
           </a>
           <p className={s.hint}>
-            or press <kbd>/</kbd> for the terminal
+            {lang === 'ja' ? (
+              <>
+                <kbd>/</kbd> キーでターミナルも開けます
+              </>
+            ) : (
+              <>
+                or press <kbd>/</kbd> for the terminal
+              </>
+            )}
           </p>
         </div>
       </div>
