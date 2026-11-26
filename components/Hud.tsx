@@ -7,11 +7,13 @@ import { useApp } from './AppProvider';
 import { goTo } from '@/lib/nav';
 import { MoonIcon, SoundOffIcon, SoundOnIcon, SunIcon, TerminalIcon } from './icons';
 import { site } from '@/content/site';
+import { useLang } from '@/lib/i18n';
 import s from './Hud.module.css';
 
 /** Top bar: your name on the left, sound, theme and the terminal on the right. */
 export default function Hud() {
   const { theme, toggleTheme, soundOn, toggleSound, setTerminalOpen } = useApp();
+  const { t } = useLang();
   const onHome = usePathname() === '/';
   const [scrolled, setScrolled] = useState(false);
   // On small screens the header tucks away while you scroll down and comes back the moment you scroll up.
@@ -59,7 +61,7 @@ export default function Hud() {
             e.preventDefault();
             goTo('top');
           }}
-          aria-label={onHome ? 'Back to top' : 'Home'}
+          aria-label={t(onHome ? 'Back to top' : 'Home')}
         >
           <span className={s.sym}>{site.name}</span>
         </Link>
@@ -70,8 +72,8 @@ export default function Hud() {
             className={s.icon}
             onClick={toggleSound}
             aria-pressed={soundOn}
-            aria-label={soundOn ? 'Mute sound effects' : 'Turn on sound effects'}
-            title={soundOn ? 'Sound on' : 'Sound off'}
+            aria-label={t(soundOn ? 'Mute sound effects' : 'Turn on sound effects')}
+            title={t(soundOn ? 'Sound on' : 'Sound off')}
           >
             {soundOn ? <SoundOnIcon /> : <SoundOffIcon />}
           </button>
@@ -79,8 +81,8 @@ export default function Hud() {
             type="button"
             className={s.icon}
             onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
+            aria-label={t(theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme')}
+            title={t(theme === 'dark' ? 'Light theme' : 'Dark theme')}
           >
             {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
           </button>
@@ -88,8 +90,8 @@ export default function Hud() {
             type="button"
             className={`${s.icon} ${s.term}`}
             onClick={() => setTerminalOpen(true)}
-            aria-label="Open terminal"
-            title="Terminal ( / )"
+            aria-label={t('Open terminal')}
+            title={t('Terminal ( / )')}
           >
             <TerminalIcon />
             <kbd aria-hidden="true">/</kbd>

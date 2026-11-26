@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useApp } from '../AppProvider';
 import { KEYS, load, save } from '@/lib/storage';
 import { CloseIcon } from '../icons';
+import { useLang } from '@/lib/i18n';
 import s from './TradingGame.module.css';
 
 const DURATION = 30;
@@ -26,6 +27,7 @@ function verdict(pnl: number): string {
 
 export default function TradingGame({ onClose }: { onClose: () => void }) {
   const { sfx } = useApp();
+  const { lang, t } = useLang();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [status, setStatus] = useState<Status>('ready');
@@ -250,19 +252,19 @@ export default function TradingGame({ onClose }: { onClose: () => void }) {
     <dialog ref={dialogRef} className={`modal ${s.game}`} aria-labelledby="game-title" onClose={onClose}>
       <div className={s.head}>
         <div>
-          <p className={s.kicker}>Hidden level unlocked</p>
+          <p className={s.kicker}>{t('Hidden level unlocked')}</p>
           <h2 id="game-title" className={s.title}>
-            Buy low, sell high
+            {t('Buy low, sell high')}
           </h2>
         </div>
-        <button type="button" className={s.close} onClick={() => dialogRef.current?.close()} aria-label="Close game">
+        <button type="button" className={s.close} onClick={() => dialogRef.current?.close()} aria-label={t('Close game')}>
           <CloseIcon />
         </button>
       </div>
 
       <dl className={s.hud}>
         <div>
-          <dt>Time</dt>
+          <dt>{t('Time')}</dt>
           <dd>{timeLeft.toFixed(1)}s</dd>
         </div>
         <div>
@@ -273,27 +275,36 @@ export default function TradingGame({ onClose }: { onClose: () => void }) {
           </dd>
         </div>
         <div>
-          <dt>Trades</dt>
+          <dt>{t('Trades')}</dt>
           <dd>{trades}</dd>
         </div>
         <div>
-          <dt>Best</dt>
+          <dt>{t('Best')}</dt>
           <dd>{best === null ? '--' : `${best >= 0 ? '+' : ''}${best.toFixed(2)}%`}</dd>
         </div>
       </dl>
 
       <div className={s.chart}>
-        <canvas ref={canvasRef} className={s.canvas} aria-label="Live price chart" role="img" />
+        <canvas ref={canvasRef} className={s.canvas} aria-label={t('Live price chart')} role="img" />
         {status !== 'running' && (
           <div className={s.overlay}>
             {status === 'ready' ? (
               <>
                 <p className={s.rules}>
-                  30 seconds. One position at a time. <b>Buy</b> when it&apos;s cheap, <b>sell</b> when it&apos;s not. Open
-                  positions close at the bell.
+                  {lang === 'ja' ? (
+                    <>
+                      {t('30 seconds. One position at a time.')}{' '}
+                      {t('Buy when it’s cheap, sell when it’s not. Open positions close at the bell.')}
+                    </>
+                  ) : (
+                    <>
+                      30 seconds. One position at a time. <b>Buy</b> when it&apos;s cheap, <b>sell</b> when it&apos;s
+                      not. Open positions close at the bell.
+                    </>
+                  )}
                 </p>
                 <p className={s.keys}>
-                  <kbd>B</kbd> buy · <kbd>S</kbd> sell · <kbd>Space</kbd> toggle
+                  <kbd>B</kbd> {t('buy')} · <kbd>S</kbd> {t('sell')} · <kbd>Space</kbd> {t('toggle')}
                 </p>
               </>
             ) : (
@@ -302,12 +313,12 @@ export default function TradingGame({ onClose }: { onClose: () => void }) {
                   {pnl >= 0 ? '+' : ''}
                   {pnl.toFixed(2)}%
                 </p>
-                <p>{verdict(pnl)}</p>
-                {newBest && <p className={s.pb}>New personal best, saved.</p>}
+                <p>{t(verdict(pnl))}</p>
+                {newBest && <p className={s.pb}>{t('New personal best, saved.')}</p>}
               </div>
             )}
             <button type="button" className="btn btn-primary" onClick={start} data-start>
-              {status === 'ready' ? 'Ring the bell' : 'Run it back'}
+              {t(status === 'ready' ? 'Ring the bell' : 'Run it back')}
             </button>
           </div>
         )}
@@ -315,10 +326,10 @@ export default function TradingGame({ onClose }: { onClose: () => void }) {
 
       <div className={s.controls}>
         <button type="button" className={s.buy} onClick={buy} disabled={status !== 'running' || entry !== null}>
-          Buy
+          {t('Buy')}
         </button>
         <button type="button" className={s.sell} onClick={sell} disabled={status !== 'running' || entry === null}>
-          Sell
+          {t('Sell')}
         </button>
       </div>
     </dialog>

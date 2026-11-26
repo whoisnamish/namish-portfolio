@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
-import { formatDate, getPost, getPosts } from '@/lib/posts';
+import { getPost, getPosts } from '@/lib/posts';
+import { LocalDate, T } from '@/lib/i18n';
 import Markdown from '@/components/writing/Markdown';
 import s from '@/components/writing/Writing.module.css';
 
@@ -28,11 +29,14 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   return (
     <article className={s.post}>
       <Link className={s.back} href="/writing/">
-        <ArrowLeft size={16} aria-hidden="true" /> All writing
+        <ArrowLeft size={16} aria-hidden="true" /> <T>All writing</T>
       </Link>
       <header className={s.postHead}>
         <p className={s.meta}>
-          <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.minutes} min read
+          <time dateTime={post.date}>
+            <LocalDate iso={post.date} />
+          </time>{' '}
+          · <T vars={{ n: post.minutes }}>{'{n} min read'}</T>
         </p>
         <h1 className={s.postTitle}>{post.title}</h1>
         {post.summary && <p className={s.lede}>{post.summary}</p>}

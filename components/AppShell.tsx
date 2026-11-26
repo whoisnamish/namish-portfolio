@@ -10,12 +10,14 @@ import RevealObserver from './RevealObserver';
 import Footer from './Footer';
 import GuideCursor from './GuideCursor';
 import Dock from './Dock';
+import { LangProvider, useLang } from '@/lib/i18n';
 
 // The mini-game is only downloaded when someone actually opens it.
 const TradingGame = dynamic(() => import('./game/TradingGame'), { ssr: false });
 
 function Inner({ children, hasWriting }: { children: React.ReactNode; hasWriting: boolean }) {
   const { entered, enter, loaderRun, gameOpen, setGameOpen } = useApp();
+  const { t } = useLang();
   const mainRef = useRef<HTMLElement>(null);
 
   // Make the page inert while the loader covers it (set client-side so no-JS visitors are unaffected).
@@ -26,7 +28,7 @@ function Inner({ children, hasWriting }: { children: React.ReactNode; hasWriting
   return (
     <>
       <a href="#main" className="skip-link">
-        Skip to content
+        {t('Skip to content')}
       </a>
       {!entered && <Loader key={loaderRun} onDone={enter} />}
       <Hud />
@@ -52,8 +54,10 @@ export default function AppShell({
   hasWriting?: boolean;
 }) {
   return (
-    <AppProvider>
-      <Inner hasWriting={hasWriting}>{children}</Inner>
-    </AppProvider>
+    <LangProvider>
+      <AppProvider>
+        <Inner hasWriting={hasWriting}>{children}</Inner>
+      </AppProvider>
+    </LangProvider>
   );
 }

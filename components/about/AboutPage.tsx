@@ -9,6 +9,7 @@ import { now } from '@/content/now';
 import { site } from '@/content/site';
 import { PAGES } from '@/lib/nav';
 import SplitTitle from '@/components/ui/SplitTitle';
+import { formatDate, useLang } from '@/lib/i18n';
 import s from './About.module.css';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -20,15 +21,11 @@ const FACTS = [
   { label: 'Heading for', value: 'Consulting and data' },
 ];
 
-const updated = new Date(`${now.updated}T00:00:00`).toLocaleDateString('en-GB', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-});
 
 /** Who I am: the summit photo, quick facts, the story, what I'm up to right now, and how to say hi. */
 export default function AboutPage() {
   const reduce = useReducedMotion();
+  const { lang, t } = useLang();
   const photoRef = useRef<HTMLDivElement>(null);
   // The photo has depth: the mountains drift slower than me as you scroll.
   const { scrollYProgress } = useScroll({ target: photoRef, offset: ['start end', 'end start'] });
@@ -50,10 +47,10 @@ export default function AboutPage() {
       <div className={s.hero}>
         <div className={s.copy}>
           <h1 className={s.title}>
-            <SplitTitle text="About" />
+            <SplitTitle text={t('About')} />
           </h1>
           <motion.p className={s.lede} {...rise(0.2)}>
-            {about.paragraphs[0]}
+            {t(about.paragraphs[0])}
           </motion.p>
         </div>
 
@@ -67,7 +64,7 @@ export default function AboutPage() {
           <motion.img
             className={s.front}
             src={`${basePath}/hero/summit-person.png`}
-            alt="Namish standing on a mountain summit in a down jacket and ski goggles"
+            alt={t('Namish standing on a mountain summit in a down jacket and ski goggles')}
             style={reduce ? undefined : { y: frontY }}
           />
         </motion.div>
@@ -76,25 +73,25 @@ export default function AboutPage() {
       <motion.dl className={s.facts} {...rise()}>
         {FACTS.map((f) => (
           <div key={f.label} className={s.fact}>
-            <dt>{f.label}</dt>
-            <dd>{f.value}</dd>
+            <dt>{t(f.label)}</dt>
+            <dd>{t(f.value)}</dd>
           </div>
         ))}
       </motion.dl>
 
-      <section className={s.story} aria-label="My story">
+      <section className={s.story} aria-label={t('My story')}>
         {about.paragraphs.slice(1).map((para) => (
           <motion.p key={para} {...rise()}>
-            {para}
+            {t(para)}
           </motion.p>
         ))}
-        <motion.p {...rise()}>{site.intro}</motion.p>
+        <motion.p {...rise()}>{t(site.intro)}</motion.p>
         <motion.div className={s.storyLinks} {...rise()}>
           <Link className={s.pill} href={PAGES.experience}>
-            My experience <ArrowRight size={16} aria-hidden="true" />
+            {t('My experience')} <ArrowRight size={16} aria-hidden="true" />
           </Link>
           <Link className={s.pill} href={PAGES.projects}>
-            My projects <ArrowRight size={16} aria-hidden="true" />
+            {t('My projects')} <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </motion.div>
       </section>
@@ -102,17 +99,17 @@ export default function AboutPage() {
       <section className={s.now} aria-labelledby="now-title">
         <div className={s.nowHead}>
           <h2 id="now-title" className={s.h2}>
-            Right now
+            {t('Right now')}
           </h2>
           <p className={s.updated}>
-            {now.location} · updated {updated}
+            {t('{place} · updated {date}', { place: t(now.location), date: formatDate(now.updated, lang) })}
           </p>
         </div>
         <ul className={s.nowList}>
           {now.items.map((it, i) => (
             <motion.li key={it.label} {...rise(reduce ? 0 : (i % 3) * 0.06)}>
-              <span className={s.nowLabel}>{it.label}</span>
-              <span className={s.nowText}>{it.text}</span>
+              <span className={s.nowLabel}>{t(it.label)}</span>
+              <span className={s.nowText}>{t(it.text)}</span>
             </motion.li>
           ))}
         </ul>
@@ -120,15 +117,15 @@ export default function AboutPage() {
 
       <motion.section className={s.hello} aria-labelledby="hello-title" {...rise()}>
         <h2 id="hello-title" className={s.h2}>
-          Say hi
+          {t('Say hi')}
         </h2>
         <p className={s.helloText}>
-          Peers, founders, recruiters. If you want to collaborate, talk about a case or just compare ramen spots, I'm in.
+          {t("Peers, founders, recruiters. If you want to collaborate, talk about a case or just compare ramen spots, I'm in.")}
         </p>
         <div className={s.helloLinks}>
           {email && (
             <a className={s.primary} href={`mailto:${email}`}>
-              <Mail size={18} aria-hidden="true" /> Email me
+              <Mail size={18} aria-hidden="true" /> {t('Email me')}
             </a>
           )}
           {linkedin && (

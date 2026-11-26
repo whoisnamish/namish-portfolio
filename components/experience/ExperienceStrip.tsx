@@ -6,21 +6,23 @@ import { ArrowRight } from 'lucide-react';
 import { allEntries } from '@/content/experience';
 import { PAGES } from '@/lib/nav';
 import SplitTitle from '@/components/ui/SplitTitle';
+import { useLang } from '@/lib/i18n';
 import s from './Experience.module.css';
 
 /** The three latest entries on the home page, each linking to its place on the experience page. */
 export default function ExperienceStrip() {
   const reduce = useReducedMotion();
+  const { t } = useLang();
   const latest = allEntries.slice(0, 3);
 
   return (
     <section id="experience" className={s.strip} aria-labelledby="experience-title">
       <div className={s.stripHead}>
         <h2 id="experience-title" className={s.stripTitle}>
-          <SplitTitle text="Experience" />
+          <SplitTitle text={t('Experience')} />
         </h2>
         <Link className={s.all} href={PAGES.experience}>
-          See all <ArrowRight size={16} aria-hidden="true" />
+          {t('See all')} <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </div>
 
@@ -35,11 +37,11 @@ export default function ExperienceStrip() {
           >
             <Link className={s.tile} href={`${PAGES.experience}#${e.id}`}>
               <p className={s.when}>
-                {e.when}
-                {e.current && <span className={s.now}>Now</span>}
+                {t(e.when)}
+                {e.current && <span className={s.now}>{t('Now')}</span>}
               </p>
-              <h3 className={s.entryTitle}>{e.title}</h3>
-              <p className={s.org}>{e.org}</p>
+              <h3 className={s.entryTitle}>{t(e.title)}</h3>
+              <p className={s.org}>{t(e.org)}</p>
             </Link>
           </motion.li>
         ))}

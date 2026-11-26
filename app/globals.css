@@ -492,3 +492,65 @@ dialog.modal[open]::backdrop {
     transform: none;
   }
 }
+
+/* ---------- Japanese ---------- */
+/* SF Pro has no Japanese, so name the Japanese system fonts right after it. */
+html:lang(ja) {
+  --font-b: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
+    'Noto Sans JP', 'Yu Gothic UI', Meiryo, var(--font-body), sans-serif;
+  --font-d: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
+    'Noto Sans JP', 'Yu Gothic UI', Meiryo, var(--font-body), sans-serif;
+}
+/* Japanese reads cramped with Latin's tight tracking, wants a little more air between lines,
+   and should break between phrases instead of mid-word. */
+html:lang(ja) body {
+  letter-spacing: 0.01em;
+  line-height: 1.7;
+  line-break: strict;
+  word-break: auto-phrase;
+}
+html:lang(ja) :is(h1, h2, h3) {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+/* ---------- switching language ---------- */
+/* The old page sinks into a blur while the new one sharpens into place. */
+html.lang-switch::view-transition-old(root) {
+  animation: lang-out 0.32s var(--ease-out) both;
+}
+html.lang-switch::view-transition-new(root) {
+  animation: lang-in 0.5s var(--ease-out) both;
+}
+@keyframes lang-out {
+  to {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(-6px) scale(0.995);
+  }
+}
+@keyframes lang-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(8px) scale(1.005);
+  }
+}
+/* browsers without view transitions: the new language fades in */
+html.lang-in :is(#main, body > header, body > footer) {
+  animation: lang-in 0.45s var(--ease-out) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.lang-switch::view-transition-new(root),
+  html.lang-in :is(#main, body > header, body > footer) {
+    animation: lang-fade 0.2s ease both;
+  }
+  html.lang-switch::view-transition-old(root) {
+    animation: lang-fade 0.2s ease reverse both;
+  }
+  @keyframes lang-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}

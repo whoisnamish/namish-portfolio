@@ -5,24 +5,26 @@ import { ArrowDownToLine } from 'lucide-react';
 import { chapters } from '@/content/experience';
 import { site } from '@/content/site';
 import SplitTitle from '@/components/ui/SplitTitle';
+import { useLang } from '@/lib/i18n';
 import s from './Experience.module.css';
 
 /** The full experience page: one chapter per place, a rail of entries, newest first. */
 export default function ExperiencePage() {
   const reduce = useReducedMotion();
+  const { t } = useLang();
 
   return (
     <article className={s.page}>
       <header className={s.head}>
         <h1 className={s.title}>
-          <SplitTitle text="Experience" />
+          <SplitTitle text={t('Experience')} />
         </h1>
         <p className={s.lede}>
-          Finance student at NUCB in Japan. Everything I have done so far, newest first.
+          {t('Finance student at NUCB in Japan. Everything I have done so far, newest first.')}
         </p>
         {site.cv && (
           <a className={s.cv} href={site.cv} download>
-            <ArrowDownToLine size={18} aria-hidden="true" /> Download CV
+            <ArrowDownToLine size={18} aria-hidden="true" /> {t('Download CV')}
           </a>
         )}
       </header>
@@ -31,9 +33,9 @@ export default function ExperiencePage() {
         <section key={ch.id} className={s.chapter} aria-labelledby={`ch-${ch.id}`}>
           <div className={s.side}>
             <h2 id={`ch-${ch.id}`} className={s.chapterName}>
-              {ch.name}
+              {t(ch.name)}
             </h2>
-            <p className={s.years}>{ch.years}</p>
+            <p className={s.years}>{t(ch.years)}</p>
           </div>
 
           <ol className={s.rail}>
@@ -49,14 +51,14 @@ export default function ExperiencePage() {
                 transition={{ type: 'spring', bounce: 0, duration: 0.6 }}
               >
                 <p className={s.when}>
-                  {e.when}
-                  {e.current && <span className={s.now}>Now</span>}
+                  {t(e.when)}
+                  {e.current && <span className={s.now}>{t('Now')}</span>}
                 </p>
-                <h3 className={s.entryTitle}>{e.title}</h3>
-                <p className={s.org}>{e.org}</p>
+                <h3 className={s.entryTitle}>{t(e.title)}</h3>
+                <p className={s.org}>{t(e.org)}</p>
                 <ul className={s.points}>
                   {e.points.map((pt) => (
-                    <li key={pt}>{pt}</li>
+                    <li key={pt}>{t(pt)}</li>
                   ))}
                 </ul>
               </motion.li>

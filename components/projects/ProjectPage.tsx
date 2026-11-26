@@ -7,6 +7,7 @@ import { projects, RARITY } from '@/content/projects';
 import { allEntries } from '@/content/experience';
 import { PAGES, projectHref } from '@/lib/nav';
 import TradingCard, { RarityMark } from '@/components/cards/TradingCard';
+import { useLang } from '@/lib/i18n';
 import s from './Project.module.css';
 
 const STATS = [
@@ -18,6 +19,7 @@ const STATS = [
 /** One project on its own page: the card, the story, what I did, and the next project. */
 export default function ProjectPage({ id }: { id: string }) {
   const reduce = useReducedMotion();
+  const { t } = useLang();
   const i = projects.findIndex((x) => x.id === id);
   const p = projects[i];
   const total = projects.length;
@@ -33,7 +35,7 @@ export default function ProjectPage({ id }: { id: string }) {
   return (
     <article className={s.page}>
       <Link className={s.back} href="/#cards">
-        <ArrowLeft size={16} aria-hidden="true" /> All projects
+        <ArrowLeft size={16} aria-hidden="true" /> {t('All projects')}
       </Link>
 
       <div className={s.hero}>
@@ -43,21 +45,21 @@ export default function ProjectPage({ id }: { id: string }) {
 
         <motion.div className={s.intro} {...rise(0.12)}>
           <p className={s.rarity} data-rarity={p.rarity}>
-            <RarityMark rarity={p.rarity} /> {RARITY[p.rarity].label} card
+            <RarityMark rarity={p.rarity} /> {t('{rarity} card', { rarity: t(RARITY[p.rarity].label) })}
           </p>
-          <h1 className={s.title}>{p.title}</h1>
+          <h1 className={s.title}>{t(p.title)}</h1>
           <p className={s.status}>
-            {p.category} · {p.statusLabel}
+            {t(p.category)} · {t(p.statusLabel)}
           </p>
-          <p className={s.lede}>{p.blurb}</p>
+          <p className={s.lede}>{t(p.blurb)}</p>
           <ul className={s.tags}>
-            {p.tags.map((t) => (
-              <li key={t}>{t}</li>
+            {p.tags.map((tag) => (
+              <li key={tag}>{t(tag)}</li>
             ))}
           </ul>
           {p.link && (
             <a className={s.open} href={p.link} target="_blank" rel="noopener noreferrer">
-              Open it <ArrowUpRight size={16} aria-hidden="true" />
+              {t('Open it')} <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           )}
         </motion.div>
@@ -67,38 +69,38 @@ export default function ProjectPage({ id }: { id: string }) {
         {entry && (
           <section className={s.block} aria-labelledby="did">
             <h2 id="did" className={s.blockTitle}>
-              What I'm doing
+              {t("What I'm doing")}
             </h2>
             <p className={s.meta}>
-              {entry.org} · {entry.when}
+              {t(entry.org)} · {t(entry.when)}
             </p>
             <ul className={s.points}>
               {entry.points.map((pt) => (
-                <li key={pt}>{pt}</li>
+                <li key={pt}>{t(pt)}</li>
               ))}
             </ul>
             <Link className={s.inline} href={`${PAGES.experience}#${entry.id}`}>
-              See it on my experience <ArrowRight size={15} aria-hidden="true" />
+              {t('See it on my experience')} <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </section>
         )}
 
         <section className={s.block} aria-labelledby="stats">
           <h2 id="stats" className={s.blockTitle}>
-            On the card
+            {t('On the card')}
           </h2>
           <p className={s.meta}>
-            {p.move.name}: {p.move.text}
+            {t(p.move.name)}: {t(p.move.text)}
           </p>
           <dl className={s.stats}>
             {STATS.map(([key, label]) => (
               <div key={key}>
-                <dt>{label}</dt>
+                <dt>{t(label)}</dt>
                 <dd>
                   <span className={s.bar} aria-hidden="true">
                     <i style={{ width: `${p.stats[key] * 10}%` }} data-rarity={p.rarity} />
                   </span>
-                  <span className={s.score}>{p.stats[key]} of 10</span>
+                  <span className={s.score}>{t('{n} of 10', { n: p.stats[key] })}</span>
                 </dd>
               </div>
             ))}
@@ -106,18 +108,18 @@ export default function ProjectPage({ id }: { id: string }) {
         </section>
       </div>
 
-      <nav className={s.pager} aria-label="More projects">
+      <nav className={s.pager} aria-label={t('More projects')}>
         <Link className={s.pagerLink} href={projectHref(prev.id)}>
           <span className={s.pagerHint}>
-            <ArrowLeft size={15} aria-hidden="true" /> Previous
+            <ArrowLeft size={15} aria-hidden="true" /> {t('Previous')}
           </span>
-          <span className={s.pagerTitle}>{prev.title}</span>
+          <span className={s.pagerTitle}>{t(prev.title)}</span>
         </Link>
         <Link className={`${s.pagerLink} ${s.pagerNext}`} href={projectHref(next.id)}>
           <span className={s.pagerHint}>
-            Next <ArrowRight size={15} aria-hidden="true" />
+            {t('Next')} <ArrowRight size={15} aria-hidden="true" />
           </span>
-          <span className={s.pagerTitle}>{next.title}</span>
+          <span className={s.pagerTitle}>{t(next.title)}</span>
         </Link>
       </nav>
     </article>

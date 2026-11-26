@@ -7,6 +7,7 @@ import { showGuide } from '@/lib/guide';
 import { useRouter } from 'next/navigation';
 import { goTo, PAGES, type SectionId } from '@/lib/nav';
 import { useCoarsePointer } from '@/lib/hooks';
+import { useLang, type Lang } from '@/lib/i18n';
 import { HandoffBeam, createSimulatedVoice, type BeamPhase } from './ui/handoff-beam';
 import s from './Terminal.module.css';
 
@@ -17,6 +18,8 @@ interface Line {
   text: string;
   /** For help rows: the description next to the command. */
   note?: string;
+  /** Values for {placeholders} in the text. */
+  vars?: Record<string, string>;
 }
 
 const HELP: [string, string][] = [
@@ -29,15 +32,36 @@ const HELP: [string, string][] = [
   ['lights', 'replay the start lights'],
   ['theme', 'light or dark'],
   ['sound', 'sound effects on or off'],
+  ['language', 'English or 日本語'],
   ['clear', 'clear the screen'],
   ['exit', 'close this'],
 ];
 
 const SUGGEST = ['help', 'projects', 'experience', 'contact'];
-const ALL = [...HELP.map(([c]) => c), 'help', 'whoami', 'ls', 'hire namish', 'cv', 'about me', 'blog'];
+const ALL = [...HELP.map(([c]) => c), 'help', 'whoami', 'ls', 'hire namish', 'cv', 'about me', 'blog', 'japanese', 'english'];
+
+/** Words that switch the language. "language" on its own flips it. */
+const TO_JA = ['japanese', 'ja', 'jp', '日本語', 'nihongo'];
+const TO_EN = ['english', 'en', '英語'];
+function languageTarget(cmd: string, current: Lang): Lang | null {
+  const m = cmd.match(/^(?:language|lang)(?: (.+))?$/);
+  const word = m ? (m[1] ?? '') : cmd;
+  if (TO_JA.includes(word)) return 'ja';
+  if (TO_EN.includes(word)) return 'en';
+  if (m && !word) return current === 'ja' ? 'en' : 'ja';
+  return null;
+}
 
 let uid = 0;
-const mk = (kind: Kind, text: string, note?: string): Line => ({ id: ++uid, kind, text, note });
+// Lines keep their English text and are translated as they're drawn, so switching language
+// rewrites what's already on screen too. What the visitor typed ('in') is left alone.
+const mk = (kind: Kind, text: string, note?: string, vars?: Record<string, string>): Line => ({
+  id: ++uid,
+  kind,
+  text,
+  note,
+  vars,
+});
 
 const welcome = () => [mk('sys', 'Type a command, or try help. Esc closes.')];
 
@@ -49,6 +73,7 @@ export default function Terminal() {
   const app = useApp();
   const { terminalOpen, setTerminalOpen, entered, gameOpen, sfx } = app;
   const router = useRouter();
+  const { lang, setLang, t } = useLang();
   const coarse = useCoarsePointer();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -171,11 +196,30 @@ export default function Terminal() {
   };
 
   const run = (raw: string) => {
-    const cmd = raw.trim().toLowerCase().replace(/\s+/g, ' ');
+    // a leading slash is fine too: "/language" works like "language"
+    const cmd = raw.trim().toLowerCase().replace(/\s+/g, ' ').replace(/^\/+/, '');
     if (!cmd) return;
     setLines((prev) => [...prev, mk('in', raw.trim())].slice(-200));
     history.current = [raw.trim(), ...history.current.filter((h) => h !== raw.trim())].slice(0, 30);
     hIdx.current = -1;
+
+    const target = languageTarget(cmd, lang);
+    if (target) {
+      if (target === lang) {
+        say(mk('ok', target === 'ja' ? 'すでに日本語です。' : 'Already in English.'));
+        return;
+      }
+      say(mk('ok', target === 'ja' ? '日本語に切り替えます。' : 'Switching to English.'));
+      sfx('shift');
+      cancelPendingNav();
+      // close first, so the whole page is in view while it changes language
+      pendingNav.current = later(() => {
+        pendingNav.current = 0;
+        close();
+        window.setTimeout(() => setLang(target), 120);
+      }, THINK_MS + 500);
+      return;
+    }
 
     switch (cmd) {
       case 'help':
@@ -202,7 +246,7 @@ export default function Terminal() {
       case 'hire namish':
         navAndClose('socials', cmd === 'hire namish' ? 'Smart move. Here is how to reach me.' : 'Here is how to reach me.', () => {
           const link = document.querySelector<HTMLElement>('#socials a');
-          if (link) showGuide({ target: link, text: 'This is my contact page. Click here to reach me.', at: [0.5, 0.42] });
+          if (link) showGuide({ target: link, text: t('This is my contact page. Click here to reach me.'), at: [0.5, 0.42] });
         });
         break;
       case 'theme':
@@ -253,7 +297,7 @@ export default function Terminal() {
           say(mk('err', 'Permission denied.'));
         } else {
           sfx('error');
-          say(mk('err', `No command called "${cmd}". Try help.`));
+          say(mk('err', 'No command called "{cmd}". Try help.', undefined, { cmd }));
         }
     }
   };
@@ -297,14 +341,14 @@ export default function Terminal() {
     <dialog
       ref={dialogRef}
       className={s.term}
-      aria-label="Command line"
+      aria-label={t('Command line')}
       onClose={() => setTerminalOpen(false)}
       onClick={(e) => {
         // a click on the faded page (not on text or the input) closes it
         if (e.target === e.currentTarget || e.target === logRef.current) close();
       }}
     >
-      <button type="button" className={s.close} onClick={close} aria-label="Close">
+      <button type="button" className={s.close} onClick={close} aria-label={t('Close')}>
         <X size={18} aria-hidden="true" />
       </button>
 
@@ -317,10 +361,12 @@ export default function Terminal() {
                   <button type="button" className={s.cmd} onClick={() => run(l.text)}>
                     {l.text}
                   </button>
-                  <span className={s.note}>{l.note}</span>
+                  <span className={s.note}>{l.note && t(l.note)}</span>
                 </>
-              ) : (
+              ) : l.kind === 'in' ? (
                 l.text
+              ) : (
+                t(l.text, l.vars)
               )}
             </p>
           ))}
@@ -328,7 +374,7 @@ export default function Terminal() {
       </div>
 
       <div className={s.dock}>
-        <div className={s.suggest} aria-label="Suggestions">
+        <div className={s.suggest} aria-label={t('Suggestions')}>
           {SUGGEST.map((c) => (
             <button key={c} type="button" onClick={() => run(c)}>
               {c}
@@ -356,7 +402,7 @@ export default function Terminal() {
             <input
               ref={inputRef}
               value={value}
-              aria-label="Command"
+              aria-label={t('Command')}
               onChange={(e) => {
                 cancelPendingNav();
                 setValue(e.target.value);
@@ -370,9 +416,9 @@ export default function Terminal() {
               autoCorrect="off"
               spellCheck={false}
               enterKeyHint="go"
-              placeholder="Type a command"
+              placeholder={t('Type a command')}
             />
-            <button type="submit" className={s.send} aria-label="Run" disabled={!value.trim()}>
+            <button type="submit" className={s.send} aria-label={t('Run')} disabled={!value.trim()}>
               <ArrowUp size={18} aria-hidden="true" />
             </button>
           </form>

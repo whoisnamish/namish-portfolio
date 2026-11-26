@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion } from 'motion/react';
 import { GUIDE_EVENTS, type GuideRequest } from '@/lib/guide';
 import s from './GuideCursor.module.css';
@@ -29,6 +29,9 @@ export default function GuideCursor() {
   const [landed, setLanded] = useState(false);
   const [typed, setTyped] = useState(0);
   const [flip, setFlip] = useState(false);
+  // Sideways nudge that keeps the bubble inside the screen on narrow viewports.
+  const [shift, setShift] = useState(0);
+  const bubbleRef = useRef<HTMLDivElement>(null);
   const pointer = useRef<[number, number] | null>(null);
   const count = useRef(0);
 
@@ -74,7 +77,9 @@ export default function GuideCursor() {
     const end = () => setActive((a) => (a?.key === key ? null : a));
 
     const [tx, ty] = point();
-    setFlip(tx > window.innerWidth - BUBBLE_ROOM);
+    // open towards whichever side has more room; the shift below handles the rest
+    setFlip(tx > window.innerWidth - BUBBLE_ROOM && tx > window.innerWidth / 2);
+    setShift(0);
     setLanded(false);
     setTyped(0);
 
@@ -153,6 +158,19 @@ export default function GuideCursor() {
     };
   }, [active, reduce, x, y]);
 
+  // Once the bubble exists (at its final size, thanks to the ghost text), slide it back on screen if it pokes out.
+  useLayoutEffect(() => {
+    const el = bubbleRef.current;
+    if (!landed || !el) return;
+    const EDGE = 8;
+    const left = x.get() + el.offsetLeft;
+    const right = left + el.offsetWidth;
+    let d = 0;
+    if (right > window.innerWidth - EDGE) d = window.innerWidth - EDGE - right;
+    if (left + d < EDGE) d = EDGE - left;
+    setShift(Math.round(d));
+  }, [landed, flip, x]);
+
   const text = active?.text ?? '';
 
   return (
@@ -176,8 +194,9 @@ export default function GuideCursor() {
             <AnimatePresence>
               {landed && (
                 <motion.div
+                  ref={bubbleRef}
                   className={s.bubble}
-                  style={{ background: BLUE }}
+                  style={{ background: BLUE, translate: `${shift}px 0` }}
                   initial={{ opacity: 0, scale: reduce ? 1 : 0.6 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ type: 'spring', bounce: 0, duration: 0.35 }}

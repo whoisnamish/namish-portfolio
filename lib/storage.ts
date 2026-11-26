@@ -6,6 +6,7 @@ export const KEYS = {
   sound: 'nmsh:sound',
   reaction: 'nmsh:best-reaction',
   gameBest: 'nmsh:game-best',
+  lang: 'nmsh:lang',
 } as const;
 
 export function load(key: string): string | null {

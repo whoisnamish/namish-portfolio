@@ -17,12 +17,17 @@ import TradingCard, { RarityMark } from "./TradingCard";
 import { hideGuide, showGuide } from "@/lib/guide";
 import { projectHref } from "@/lib/nav";
 import SplitTitle from "@/components/ui/SplitTitle";
+import { useLang } from "@/lib/i18n";
+import { useCoarsePointer } from "@/lib/hooks";
 import s from "./Cards.module.css";
 
 const total = projects.length;
 // Critically damped: the pick, the return and the hover all settle without wobble.
 const spring = { type: "spring", bounce: 0, duration: 0.55 } as const;
 const lift = { type: "spring", bounce: 0, duration: 0.35 } as const;
+// The arrows get pointed out the first time a preview opens in a visit.
+let pointedAtArrows = false;
+
 const num = (i: number) =>
   `${String(i + 1).padStart(3, "0")}/${String(total).padStart(3, "0")}`;
 
@@ -39,8 +44,31 @@ function Preview({
   onStep: (d: 1 | -1) => void;
 }) {
   const reduce = useReducedMotion();
+  const { t } = useLang();
+  const coarse = useCoarsePointer();
   const p: Project = projects[index];
   const closeRef = useRef<HTMLButtonElement>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
+
+  // Once the card has landed, show how to flip through the rest.
+  useEffect(() => {
+    if (pointedAtArrows) return;
+    const el = nextRef.current;
+    const timer = window.setTimeout(() => {
+      if (!el || pointedAtArrows) return;
+      pointedAtArrows = true;
+      showGuide({
+        target: el,
+        text: t(coarse ? "Use these arrows to flip through." : "Use these or ← → to flip through."),
+        at: [0.5, 0.5],
+      });
+    }, 1400);
+    return () => {
+      window.clearTimeout(timer);
+      if (el) hideGuide(el);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Lock the page behind and keep focus inside while the preview is open.
   useEffect(() => {
@@ -91,7 +119,7 @@ function Preview({
         type="button"
         className={s.close}
         onClick={onClose}
-        aria-label="Close"
+        aria-label={t("Close")}
       >
         <X size={20} aria-hidden="true" />
       </button>
@@ -104,7 +132,7 @@ function Preview({
           type="button"
           className={`${s.step} ${s.prev}`}
           onClick={() => onStep(-1)}
-          aria-label="Previous card"
+          aria-label={t("Previous card")}
         >
           <ChevronLeft size={22} aria-hidden="true" />
         </button>
@@ -131,24 +159,24 @@ function Preview({
           }}
         >
           <p className={s.rarity} data-rarity={p.rarity}>
-            <RarityMark rarity={p.rarity} /> {RARITY[p.rarity].label} ·{" "}
+            <RarityMark rarity={p.rarity} /> {t(RARITY[p.rarity].label)} ·{" "}
             {num(index)}
           </p>
           <h2 id="card-preview-title" className={s.title}>
-            {p.title}
+            {t(p.title)}
           </h2>
           <p className={s.status}>
-            {p.category} · {p.statusLabel}
+            {t(p.category)} · {t(p.statusLabel)}
           </p>
-          <p className={s.blurb}>{p.blurb}</p>
+          <p className={s.blurb}>{t(p.blurb)}</p>
           <ul className={s.tags}>
-            {p.tags.map((t) => (
-              <li key={t}>{t}</li>
+            {p.tags.map((tag) => (
+              <li key={tag}>{t(tag)}</li>
             ))}
           </ul>
           <div className={s.actions}>
             <Link className={s.story} href={projectHref(p.id)}>
-              Read the full story <ArrowRight size={16} aria-hidden="true" />
+              {t("Read the full story")} <ArrowRight size={16} aria-hidden="true" />
             </Link>
           {p.link && (
             <a
@@ -157,17 +185,18 @@ function Preview({
               target="_blank"
               rel="noopener noreferrer"
             >
-              Open it <ArrowUpRight size={16} aria-hidden="true" />
+              {t("Open it")} <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           )}
           </div>
         </motion.div>
 
         <button
+          ref={nextRef}
           type="button"
           className={`${s.step} ${s.next}`}
           onClick={() => onStep(1)}
-          aria-label="Next card"
+          aria-label={t("Next card")}
         >
           <ChevronRight size={22} aria-hidden="true" />
         </button>
@@ -179,6 +208,7 @@ function Preview({
 /** Every project as a big collectible card, fanned out under the hero. Click one to see it full screen. */
 export default function Cards() {
   const { sfx } = useApp();
+  const { t } = useLang();
   const reduce = useReducedMotion();
   const [open, setOpen] = useState<number | null>(null);
   const [origin, setOrigin] = useState<number | null>(null);
@@ -216,7 +246,7 @@ export default function Cards() {
       const el = card();
       if (!el) return;
       hinted.current.add(i);
-      showGuide({ target: el, text: "Like this one? Click here to know more." });
+      showGuide({ target: el, text: t("Like this one? Click here to know more.") });
     }, 5000);
     return () => {
       window.clearTimeout(timer);
@@ -224,7 +254,7 @@ export default function Cards() {
       const el = card();
       if (el) hideGuide(el);
     };
-  }, [lifted, open]);
+  }, [lifted, open, t]);
 
   const close = useCallback(() => {
     const i = origin;
@@ -263,7 +293,7 @@ export default function Cards() {
         className={s.heading}
         style={reduce ? undefined : { y: headY, scale: headScale, opacity: headFade }}
       >
-        <SplitTitle text="Projects" />
+        <SplitTitle text={t("Projects")} />
       </motion.h2>
       <ol
         className={s.fan}

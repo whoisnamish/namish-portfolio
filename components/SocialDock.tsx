@@ -1,4 +1,7 @@
+'use client';
+
 import { site } from '@/content/site';
+import { useLang } from '@/lib/i18n';
 import { GitHubIcon, LinkedInIcon, LinktreeIcon, MailIcon } from './icons';
 import s from './SocialDock.module.css';
 
@@ -11,6 +14,7 @@ const ICONS: Record<string, () => React.ReactElement> = {
 
 /** A row of big social icons between the hero and About, spread left to right. */
 export default function SocialDock() {
+  const { t } = useLang();
   const { email, socials } = site.contact;
   const hasEmail = !!email && !email.endsWith('@example.com');
   const items = [
@@ -19,7 +23,7 @@ export default function SocialDock() {
   ];
 
   return (
-    <nav id="socials" className={s.wrap} aria-label="Find me elsewhere">
+    <nav id="socials" className={s.wrap} aria-label={t('Find me elsewhere')}>
       <ul className={s.row} data-reveal>
         {items.map(({ label, href, icon: Icon }) => (
           <li key={label}>
@@ -32,15 +36,15 @@ export default function SocialDock() {
                 <span className={s.glass}>
                   <Icon />
                 </span>
-                <span className={s.label}>{label}</span>
+                <span className={s.label}>{t(label)}</span>
               </a>
             ) : (
               <span className={s.item} data-soon="true">
                 <span className={s.glass}>
                   <Icon />
                 </span>
-                <span className={s.label}>{label}</span>
-                <span className="sr-only">, link coming soon</span>
+                <span className={s.label}>{t(label)}</span>
+                <span className="sr-only">{t(', link coming soon')}</span>
               </span>
             )}
           </li>

@@ -9,6 +9,7 @@ import {
   type Rarity,
 } from "@/content/projects";
 import { useReducedMotion } from "@/lib/hooks";
+import { useLang } from "@/lib/i18n";
 import s from "./TradingCard.module.css";
 
 const TYPE_ICON: Record<ProjectCategory, typeof Flag> = {
@@ -230,6 +231,7 @@ export default function TradingCard({
   style,
 }: Props) {
   const reduce = useReducedMotion();
+  const { t } = useLang();
   const ref = useRef<HTMLDivElement>(null);
   const Icon = TYPE_ICON[p.category];
   const num = `${String(no).padStart(3, "0")}/${String(total).padStart(3, "0")}`;
@@ -283,11 +285,11 @@ export default function TradingCard({
       >
         <div className={s.frame}>
           <header className={s.head}>
-            <span className={s.type} title={p.category}>
+            <span className={s.type} title={t(p.category)}>
               <Icon aria-hidden="true" />
             </span>
-            <h3 className={s.name}>{p.title}</h3>
-            <span className={s.rarity} title={RARITY[p.rarity].label}>
+            <h3 className={s.name}>{t(p.title)}</h3>
+            <span className={s.rarity} title={t(RARITY[p.rarity].label)}>
               <RarityMark rarity={p.rarity} />
             </span>
           </header>
@@ -295,37 +297,37 @@ export default function TradingCard({
             <CardArt id={p.id} type={p.category} />
           </div>
           <p className={s.typeLine}>
-            {p.category} · {p.statusLabel}
+            {t(p.category)} · {t(p.statusLabel)}
           </p>
           <p className={s.move}>
-            <b>{p.move.name}</b> {p.move.text}
+            <b>{t(p.move.name)}</b> {t(p.move.text)}
           </p>
           <dl className={s.stats}>
             <div>
-              <dt>Difficulty</dt>
+              <dt>{t("Difficulty")}</dt>
               <dd>
                 <Pips value={p.stats.difficulty} />
-                <span className="sr-only">{p.stats.difficulty} of 10</span>
+                <span className="sr-only">{t("{n} of 10", { n: p.stats.difficulty })}</span>
               </dd>
             </div>
             <div>
-              <dt>Impact</dt>
+              <dt>{t("Impact")}</dt>
               <dd>
                 <Pips value={p.stats.impact} />
-                <span className="sr-only">{p.stats.impact} of 10</span>
+                <span className="sr-only">{t("{n} of 10", { n: p.stats.impact })}</span>
               </dd>
             </div>
             <div>
-              <dt>Progress</dt>
+              <dt>{t("Progress")}</dt>
               <dd>
                 <Pips value={p.stats.progress} />
-                <span className="sr-only">{p.stats.progress} of 10</span>
+                <span className="sr-only">{t("{n} of 10", { n: p.stats.progress })}</span>
               </dd>
             </div>
           </dl>
           <footer className={s.foot}>
             <span>{num}</span>
-            <span>{RARITY[p.rarity].label}</span>
+            <span>{t(RARITY[p.rarity].label)}</span>
           </footer>
         </div>
         <span className={s.foil} aria-hidden="true" />
@@ -340,7 +342,7 @@ export default function TradingCard({
       type="button"
       className={s.btn}
       onClick={onOpen}
-      aria-label={`${p.title}. ${RARITY[p.rarity].label} card, ${num}. Open details`}
+      aria-label={t("{title}. {rarity} card, {num}. Open details", { title: t(p.title), rarity: t(RARITY[p.rarity].label), num })}
     >
       {face}
     </button>

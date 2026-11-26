@@ -19,7 +19,7 @@
   left: 16px;
   top: 22px;
   width: max-content;
-  max-width: 260px;
+  max-width: min(260px, calc(100vw - 24px));
   padding: 9px 13px;
   border-radius: 4px 14px 14px 14px;
   color: #fff;

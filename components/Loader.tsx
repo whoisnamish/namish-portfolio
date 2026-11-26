@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useApp } from './AppProvider';
 import { KEYS, load, save } from '@/lib/storage';
 import { prefersReducedMotion } from '@/lib/hooks';
+import { useLang } from '@/lib/i18n';
 import s from './Loader.module.css';
 
 type Phase = 'arming' | 'out' | 'result' | 'exit';
@@ -28,6 +29,7 @@ function windowLoaded(): Promise<void> {
  */
 export default function Loader({ onDone }: { onDone: () => void }) {
   const { sfx } = useApp();
+  const { t } = useLang();
   const [lit, setLit] = useState(0);
   const [phase, setPhase] = useState<Phase>('arming');
   const [result, setResult] = useState<Result | null>(null);
@@ -157,7 +159,7 @@ export default function Loader({ onDone }: { onDone: () => void }) {
       data-phase={phase}
       role="dialog"
       aria-modal="true"
-      aria-label="Start lights. Tap when they go out."
+      aria-label={t('Start lights. Tap when they go out.')}
       onPointerDown={(e) => {
         if (e.button === 0) react();
       }}
@@ -183,12 +185,12 @@ export default function Loader({ onDone }: { onDone: () => void }) {
             </>
           ) : result ? (
             jump ? (
-              'Jump start'
+              t('Jump start')
             ) : (
               <>
                 {result.ms}
                 <small> ms</small>
-                {result.best && <span className={s.best}>Best</span>}
+                {result.best && <span className={s.best}>{t('Best')}</span>}
               </>
             )
           ) : null}
@@ -202,7 +204,7 @@ export default function Loader({ onDone }: { onDone: () => void }) {
         onPointerDown={(e) => e.stopPropagation()}
         onClick={finish}
       >
-        Skip intro
+        {t('Skip intro')}
       </button>
     </div>
   );

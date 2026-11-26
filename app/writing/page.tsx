@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { formatDate, getPosts } from '@/lib/posts';
-import SplitTitle from '@/components/ui/SplitTitle';
+import { getPosts } from '@/lib/posts';
+import { LocalDate, T } from '@/lib/i18n';
+import WritingTitle from '@/components/writing/WritingTitle';
 import s from '@/components/writing/Writing.module.css';
 
 export const metadata: Metadata = {
@@ -15,20 +16,24 @@ export default function Page() {
     <article className={s.page}>
       <header className={s.head}>
         <h1 className={s.title}>
-          <SplitTitle text="Writing" />
+          <WritingTitle />
         </h1>
-        <p className={s.lede}>Short notes on money, markets and what I learn from cases.</p>
+        <p className={s.lede}>
+          <T>Short notes on money, markets and what I learn from cases.</T>
+        </p>
       </header>
 
       {posts.length === 0 ? (
-        <p className={s.empty}>The first post is on its way.</p>
+        <p className={s.empty}>
+          <T>The first post is on its way.</T>
+        </p>
       ) : (
         <ol className={s.list}>
           {posts.map((p) => (
             <li key={p.slug}>
               <Link className={s.item} href={`/writing/${p.slug}/`}>
                 <span className={s.meta}>
-                  {formatDate(p.date)} · {p.minutes} min read
+                  <LocalDate iso={p.date} /> · <T vars={{ n: p.minutes }}>{'{n} min read'}</T>
                 </span>
                 <span className={s.itemTitle}>{p.title}</span>
                 {p.summary && <span className={s.summary}>{p.summary}</span>}

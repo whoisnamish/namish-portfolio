@@ -14,6 +14,7 @@ import {
 import { BriefcaseBusiness, House, LayoutGrid, PenLine, UserRound, type LucideIcon } from 'lucide-react';
 import { goTo, PAGES } from '@/lib/nav';
 import { useMediaQuery } from '@/lib/hooks';
+import { useLang } from '@/lib/i18n';
 import s from './Dock.module.css';
 
 interface Item {
@@ -56,6 +57,7 @@ function DockIcon({
   const target = useTransform(distance, [-130, 0, 130], [BASE, PEAK, BASE], { clamp: true });
   const size = useSpring(target, { stiffness: 380, damping: 30, mass: 0.4 });
   const Icon = item.icon;
+  const { t } = useLang();
 
   return (
     <Link
@@ -71,7 +73,7 @@ function DockIcon({
       <motion.span className={s.tile} style={magnify ? { width: size, height: size } : undefined}>
         <Icon className={s.icon} aria-hidden="true" strokeWidth={1.75} />
       </motion.span>
-      <span className={s.label}>{item.label}</span>
+      <span className={s.label}>{t(item.label)}</span>
     </Link>
   );
 }
@@ -83,6 +85,7 @@ export default function Dock({ hasWriting = false }: { hasWriting?: boolean }) {
   const fine = useMediaQuery('(hover: hover) and (pointer: fine)');
   const mouseX = useMotionValue(Infinity);
   const magnify = fine && !reduce;
+  const { t } = useLang();
 
   const isActive = (item: Item) =>
     item.section
@@ -92,7 +95,7 @@ export default function Dock({ hasWriting = false }: { hasWriting?: boolean }) {
         : pathname.startsWith(item.href.replace(/\/$/, ''));
 
   return (
-    <nav className={s.wrap} aria-label="Pages">
+    <nav className={s.wrap} aria-label={t('Pages')}>
       <motion.ul
         className={s.dock}
         onPointerMove={(e) => magnify && mouseX.set(e.clientX)}
