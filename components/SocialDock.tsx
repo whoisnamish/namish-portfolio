@@ -19,7 +19,7 @@ export default function SocialDock() {
   ];
 
   return (
-    <nav className={s.wrap} aria-label="Find me elsewhere">
+    <nav id="socials" className={s.wrap} aria-label="Find me elsewhere">
       <ul className={s.row} data-reveal>
         {items.map(({ label, href, icon: Icon }) => (
           <li key={label}>

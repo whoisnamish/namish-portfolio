@@ -270,12 +270,12 @@ export default function Hero() {
         <p className={s.intro}>{site.tagline}</p>
         <div className={s.ctas}>
           <a
-            href="#projects"
+            href="#cards"
             className="btn btn-primary"
             onClick={(e) => {
               e.preventDefault();
               sfx('shift');
-              goTo('projects');
+              goTo('cards');
             }}
           >
             See my work <ArrowDown />

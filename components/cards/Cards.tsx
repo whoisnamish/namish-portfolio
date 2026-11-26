@@ -1,0 +1,246 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useApp } from "../AppProvider";
+import { projects, RARITY, type Project } from "@/content/projects";
+import TradingCard, { RarityMark } from "./TradingCard";
+import s from "./Cards.module.css";
+
+const total = projects.length;
+const spring = { type: "spring", bounce: 0.12, duration: 0.6 } as const;
+const num = (i: number) =>
+  `${String(i + 1).padStart(3, "0")}/${String(total).padStart(3, "0")}`;
+
+function Preview({
+  index,
+  morph,
+  onClose,
+  onStep,
+}: {
+  index: number;
+  /** Only the card that was clicked morphs out of the fan; cards you flip to just fade in. */
+  morph: boolean;
+  onClose: () => void;
+  onStep: (d: 1 | -1) => void;
+}) {
+  const reduce = useReducedMotion();
+  const p: Project = projects[index];
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  // Lock the page behind and keep focus inside while the preview is open.
+  useEffect(() => {
+    const html = document.documentElement;
+    const behind = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        "#main, body > header, body > footer",
+      ),
+    );
+    html.classList.add("panel-open");
+    behind.forEach((el) => (el.inert = true));
+    closeRef.current?.focus({ preventScroll: true });
+    return () => {
+      html.classList.remove("panel-open");
+      behind.forEach((el) => (el.inert = false));
+    };
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      else if (e.key === "ArrowRight") onStep(1);
+      else if (e.key === "ArrowLeft") onStep(-1);
+      else return;
+      e.preventDefault();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose, onStep]);
+
+  return (
+    <motion.div
+      className={s.preview}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="card-preview-title"
+      data-lenis-prevent
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25 }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <button
+        ref={closeRef}
+        type="button"
+        className={s.close}
+        onClick={onClose}
+        aria-label="Close"
+      >
+        <X size={20} aria-hidden="true" />
+      </button>
+
+      <div
+        className={s.stage}
+        onClick={(e) => e.target === e.currentTarget && onClose()}
+      >
+        <button
+          type="button"
+          className={`${s.step} ${s.prev}`}
+          onClick={() => onStep(-1)}
+          aria-label="Previous card"
+        >
+          <ChevronLeft size={22} aria-hidden="true" />
+        </button>
+
+        <motion.div
+          key={p.id}
+          layoutId={reduce || !morph ? undefined : `card-${p.id}`}
+          initial={morph ? undefined : { opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={spring}
+          className={s.big}
+        >
+          <TradingCard p={p} no={index + 1} total={total} />
+        </motion.div>
+
+        <motion.div
+          key={`info-${p.id}`}
+          className={s.info}
+          initial={reduce ? { opacity: 0 } : { opacity: 0, x: 24 }}
+          animate={{
+            opacity: 1,
+            x: 0,
+            transition: { delay: reduce ? 0 : 0.18, duration: 0.35 },
+          }}
+        >
+          <p className={s.rarity} data-rarity={p.rarity}>
+            <RarityMark rarity={p.rarity} /> {RARITY[p.rarity].label} ·{" "}
+            {num(index)}
+          </p>
+          <h2 id="card-preview-title" className={s.title}>
+            {p.title}
+          </h2>
+          <p className={s.status}>
+            {p.category} · {p.statusLabel}
+          </p>
+          <p className={s.blurb}>{p.blurb}</p>
+          <ul className={s.tags}>
+            {p.tags.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+          {p.link && (
+            <a
+              className={s.open}
+              href={p.link}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open it <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          )}
+        </motion.div>
+
+        <button
+          type="button"
+          className={`${s.step} ${s.next}`}
+          onClick={() => onStep(1)}
+          aria-label="Next card"
+        >
+          <ChevronRight size={22} aria-hidden="true" />
+        </button>
+      </div>
+    </motion.div>
+  );
+}
+
+/** Every project as a big collectible card, fanned out under the hero. Click one to see it full screen. */
+export default function Cards() {
+  const { sfx } = useApp();
+  const reduce = useReducedMotion();
+  const [open, setOpen] = useState<number | null>(null);
+  const [origin, setOrigin] = useState<number | null>(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  const close = useCallback(() => {
+    const i = origin;
+    setOpen(null);
+    setOrigin(null);
+    if (i !== null) {
+      window.setTimeout(
+        () =>
+          document
+            .querySelector<HTMLElement>(
+              `[data-card="${projects[i].id}"] button`,
+            )
+            ?.focus({ preventScroll: true }),
+        60,
+      );
+    }
+  }, [origin]);
+
+  const step = useCallback(
+    (d: 1 | -1) => {
+      sfx("click");
+      setOpen((i) => (i === null ? i : (i + d + total) % total));
+    },
+    [sfx],
+  );
+
+  return (
+    <section id="cards" className={s.section} aria-label="Projects">
+      <ol className={s.fan} style={{ "--n": total } as React.CSSProperties}>
+        {projects.map((p, i) => (
+          <li
+            key={p.id}
+            className={s.slot}
+            data-card={p.id}
+            style={{ "--o": i - (total - 1) / 2 } as React.CSSProperties}
+          >
+            {origin !== i ? (
+              <motion.div
+                layoutId={reduce ? undefined : `card-${p.id}`}
+                transition={spring}
+                className={s.cardWrap}
+              >
+                <TradingCard
+                  p={p}
+                  no={i + 1}
+                  total={total}
+                  onOpen={() => {
+                    sfx("click");
+                    setOrigin(i);
+                    setOpen(i);
+                  }}
+                />
+              </motion.div>
+            ) : (
+              <span className={s.ghost} aria-hidden="true" />
+            )}
+          </li>
+        ))}
+      </ol>
+
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {open !== null && (
+              <Preview
+                index={open}
+                morph={open === origin}
+                onClose={close}
+                onStep={step}
+              />
+            )}
+          </AnimatePresence>,
+          document.body,
+        )}
+    </section>
+  );
+}

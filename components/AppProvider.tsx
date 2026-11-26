@@ -23,9 +23,6 @@ interface AppState {
   enter: () => void;
   loaderRun: number;
   replayLoader: () => void;
-  /** Bumps each time the terminal's `open pack` runs; the card binder plays the pack opening. */
-  packRun: number;
-  openPack: () => void;
 }
 
 const Ctx = createContext<AppState | null>(null);
@@ -52,7 +49,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [drs, setDrs] = useState(false);
   const [entered, setEntered] = useState(false);
   const [loaderRun, setLoaderRun] = useState(0);
-  const [packRun, setPackRun] = useState(0);
 
   useEffect(() => {
     const t = document.documentElement.dataset.theme;
@@ -85,7 +81,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const enter = useCallback(() => setEntered(true), []);
-  const openPack = useCallback(() => setPackRun((n) => n + 1), []);
   const replayLoader = useCallback(() => {
     setEntered(false);
     setLoaderRun((n) => n + 1);
@@ -108,10 +103,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       enter,
       loaderRun,
       replayLoader,
-      packRun,
-      openPack,
     }),
-    [theme, toggleTheme, soundOn, toggleSound, sfx, terminalOpen, gameOpen, drs, entered, enter, loaderRun, replayLoader, packRun, openPack],
+    [theme, toggleTheme, soundOn, toggleSound, sfx, terminalOpen, gameOpen, drs, entered, enter, loaderRun, replayLoader],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

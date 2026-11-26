@@ -18,22 +18,17 @@ interface Line {
 }
 
 const HELP: [string, string][] = [
-  ['about', 'who I am'],
-  ['cv', 'my story so far'],
   ['projects', "what I'm working on"],
-  ['now', "what I'm up to"],
   ['contact', 'get in touch'],
-  ['open pack', 'rip open a booster of my projects'],
   ['trade', 'a 30 second trading game'],
   ['lights', 'replay the start lights'],
-  ['pitstop', 'box, box'],
   ['theme', 'light or dark'],
   ['sound', 'sound effects on or off'],
   ['clear', 'clear the screen'],
   ['exit', 'close this'],
 ];
 
-const SUGGEST = ['help', 'about', 'cv', 'projects', 'contact', 'trade'];
+const SUGGEST = ['help', 'projects', 'contact', 'trade'];
 const ALL = [...HELP.map(([c]) => c), 'help', 'whoami', 'ls', 'hire namish'];
 
 let uid = 0;
@@ -166,42 +161,14 @@ export default function Terminal() {
       case '?':
         say(...HELP.map(([c, d]) => mk('help', c, d)));
         break;
-      case 'about':
-        navAndClose('about', 'Taking you to About.');
-        break;
-      case 'cv':
-      case 'career':
-      case 'experience':
-        navAndClose('career', 'Loading the race replay.');
-        break;
-      case 'open pack':
-      case 'pack':
-        say(mk('ok', 'Tearing open a booster. Rarest card comes out last.'));
-        sfx('shift');
-        later(() => {
-          close();
-          app.openPack();
-          window.setTimeout(() => goTo('projects'), 60);
-        }, THINK_MS + 700);
-        break;
       case 'projects':
-        navAndClose('projects', 'Taking you to Projects.');
-        break;
-      case 'now':
-        navAndClose('now', "Here's what I'm up to.");
+      case 'cards':
+        navAndClose('cards', 'Taking you to the cards.');
         break;
       case 'contact':
       case 'hire namish':
-        navAndClose('contact', cmd === 'hire namish' ? 'Smart move. Taking you to Contact.' : 'Taking you to Contact.');
+        navAndClose('socials', cmd === 'hire namish' ? 'Smart move. Here is how to reach me.' : 'Here is how to reach me.');
         break;
-      case 'pitstop':
-      case 'box': {
-        const steps = ['Box, box. Box this lap.', 'Car on jacks.', 'Wheels off.', 'Fresh mediums on.', 'Go, go, go.'];
-        const time = (1.9 + Math.random() * 0.8).toFixed(2);
-        say(...steps.map((t, i) => mk(i === steps.length - 1 ? 'ok' : 'out', t)), mk('sys', `Stationary for ${time}s.`));
-        sfx('shift');
-        break;
-      }
       case 'theme':
         app.toggleTheme();
         say(mk('ok', app.theme === 'dark' ? 'Switched to light.' : 'Switched to dark.'));
@@ -231,7 +198,7 @@ export default function Terminal() {
         say(mk('out', 'A guest. Probably a recruiter. Hi, welcome.'));
         break;
       case 'ls':
-        say(mk('out', 'about  career  projects  now  contact  secrets.txt'));
+        say(mk('out', 'projects  contact  secrets.txt'));
         break;
       case 'cat secrets.txt':
         say(mk('err', 'Nice try.'));

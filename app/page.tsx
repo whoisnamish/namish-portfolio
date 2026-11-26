@@ -1,15 +1,15 @@
 import AppShell from '@/components/AppShell';
 import Hero from '@/components/Hero';
 import SocialDock from '@/components/SocialDock';
-import PitWall from '@/components/pitwall/PitWall';
+import Cards from '@/components/cards/Cards';
 
-// The hero, the socials, then the pit wall. Every section opens full screen from a monitor on the wall.
+// The hero, the socials, then every project as a big card.
 export default function Page() {
   return (
     <AppShell>
       <Hero />
       <SocialDock />
-      <PitWall />
+      <Cards />
     </AppShell>
   );
 }
