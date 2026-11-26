@@ -10,7 +10,9 @@ import TradingCard, { RarityMark } from "./TradingCard";
 import s from "./Cards.module.css";
 
 const total = projects.length;
-const spring = { type: "spring", bounce: 0.12, duration: 0.6 } as const;
+// Critically damped: the pick, the return and the hover all settle without wobble.
+const spring = { type: "spring", bounce: 0, duration: 0.55 } as const;
+const lift = { type: "spring", bounce: 0, duration: 0.35 } as const;
 const num = (i: number) =>
   `${String(i + 1).padStart(3, "0")}/${String(total).padStart(3, "0")}`;
 
@@ -165,8 +167,18 @@ export default function Cards() {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState<number | null>(null);
   const [origin, setOrigin] = useState<number | null>(null);
+  const [lifted, setLifted] = useState<number | null>(null);
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // Wide screens fan the cards out; narrow ones get a flat swipe row (matches the CSS breakpoint).
+  const [fanned, setFanned] = useState(true);
+  useEffect(() => {
+    setMounted(true);
+    const mq = window.matchMedia("(min-width: 901px)");
+    const sync = () => setFanned(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   const close = useCallback(() => {
     const i = origin;
@@ -195,18 +207,38 @@ export default function Cards() {
 
   return (
     <section id="cards" className={s.section} aria-label="Projects">
-      <ol className={s.fan} style={{ "--n": total } as React.CSSProperties}>
-        {projects.map((p, i) => (
+      <ol
+        className={s.fan}
+        data-lifted={lifted !== null || undefined}
+        style={{ "--n": total } as React.CSSProperties}
+        onPointerLeave={() => setLifted(null)}
+      >
+        {projects.map((p, i) => {
+          const o = i - (total - 1) / 2;
+          const up = lifted === i;
+          // The tilt lives on the motion layer, so picking a card animates it upright instead of snapping.
+          const pose = !fanned
+            ? { rotate: 0, y: 0, scale: 1 }
+            : up
+              ? { rotate: 0, y: -36, scale: 1.06 }
+              : { rotate: o * 6, y: o * o * 14, scale: 1 };
+          return (
           <li
             key={p.id}
             className={s.slot}
             data-card={p.id}
-            style={{ "--o": i - (total - 1) / 2 } as React.CSSProperties}
+            data-up={up || undefined}
+            style={{ "--o": o } as React.CSSProperties}
+            onPointerEnter={(e) => e.pointerType === "mouse" && setLifted(i)}
+            onFocus={() => setLifted(i)}
+            onBlur={() => setLifted((l) => (l === i ? null : l))}
           >
             {origin !== i ? (
               <motion.div
                 layoutId={reduce ? undefined : `card-${p.id}`}
-                transition={spring}
+                initial={false}
+                animate={pose}
+                transition={reduce ? { duration: 0 } : up ? lift : spring}
                 className={s.cardWrap}
               >
                 <TradingCard
@@ -215,16 +247,23 @@ export default function Cards() {
                   total={total}
                   onOpen={() => {
                     sfx("click");
+                    setLifted(null);
                     setOrigin(i);
                     setOpen(i);
                   }}
                 />
+                <span className={s.dim} aria-hidden="true" />
               </motion.div>
             ) : (
-              <span className={s.ghost} aria-hidden="true" />
+              <span
+                className={s.ghost}
+                aria-hidden="true"
+                style={fanned ? { rotate: `${o * 6}deg`, translate: `0 ${o * o * 14}px` } : undefined}
+              />
             )}
           </li>
-        ))}
+          );
+        })}
       </ol>
 
       {mounted &&

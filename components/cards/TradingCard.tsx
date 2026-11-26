@@ -235,20 +235,27 @@ export default function TradingCard({
   const num = `${String(no).padStart(3, "0")}/${String(total).padStart(3, "0")}`;
   const canTilt = tilt && !reduce;
 
+  // One style write per frame, however fast the pointer events arrive.
+  const frame = useRef(0);
   const move = (e: React.PointerEvent) => {
     const el = ref.current;
     if (!el || !canTilt || e.pointerType === "touch") return;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width;
-    const y = (e.clientY - r.top) / r.height;
-    el.style.setProperty("--rx", `${((0.5 - y) * 16).toFixed(2)}deg`);
-    el.style.setProperty("--ry", `${((x - 0.5) * 20).toFixed(2)}deg`);
-    el.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
-    el.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
-    el.dataset.hover = "true";
+    const { clientX, clientY } = e;
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() => {
+      const r = el.getBoundingClientRect();
+      const x = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+      const y = Math.min(1, Math.max(0, (clientY - r.top) / r.height));
+      el.style.setProperty("--rx", `${((0.5 - y) * 14).toFixed(2)}deg`);
+      el.style.setProperty("--ry", `${((x - 0.5) * 18).toFixed(2)}deg`);
+      el.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+      el.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+      el.dataset.hover = "true";
+    });
   };
   const leave = () => {
     const el = ref.current;
+    cancelAnimationFrame(frame.current);
     if (!el) return;
     el.style.removeProperty("--rx");
     el.style.removeProperty("--ry");
