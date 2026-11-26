@@ -2,7 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useApp } from "../AppProvider";
 import { projects, RARITY, type Project } from "@/content/projects";
@@ -168,6 +174,15 @@ export default function Cards() {
   const [open, setOpen] = useState<number | null>(null);
   const [origin, setOrigin] = useState<number | null>(null);
   const [lifted, setLifted] = useState<number | null>(null);
+  // As the section scrolls up, the heading sinks and the cards slide over it.
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const headY = useTransform(scrollYProgress, [0.25, 0.65], [0, 260], { clamp: true });
+  const headScale = useTransform(scrollYProgress, [0.25, 0.65], [1, 0.9], { clamp: true });
+  const headFade = useTransform(scrollYProgress, [0.3, 0.7], [1, 0.4], { clamp: true });
   const [mounted, setMounted] = useState(false);
   // Wide screens fan the cards out; narrow ones get a flat swipe row (matches the CSS breakpoint).
   const [fanned, setFanned] = useState(true);
@@ -206,7 +221,36 @@ export default function Cards() {
   );
 
   return (
-    <section id="cards" className={s.section} aria-label="Projects">
+    <section
+      ref={sectionRef}
+      id="cards"
+      className={s.section}
+      aria-labelledby="projects-title"
+    >
+      <motion.h2
+        id="projects-title"
+        className={s.heading}
+        aria-label="Projects"
+        style={reduce ? undefined : { y: headY, scale: headScale, opacity: headFade }}
+      >
+        {"Projects".split("").map((ch, i) => (
+          <motion.span
+            key={i}
+            aria-hidden="true"
+            className={s.letter}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: "0.6em", filter: "blur(10px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={
+              reduce
+                ? { duration: 0.3 }
+                : { type: "spring", bounce: 0, duration: 0.8, delay: i * 0.045 }
+            }
+          >
+            {ch}
+          </motion.span>
+        ))}
+      </motion.h2>
       <ol
         className={s.fan}
         data-lifted={lifted !== null || undefined}
