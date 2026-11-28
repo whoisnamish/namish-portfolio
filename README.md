@@ -1,23 +1,126 @@
-# $NAMISH.T
+<div align="center">
 
-Namish Oberoi's portfolio: a CV turned into an F1 pit wall crossed with a trading terminal.
+<img src="docs/readme/banner.jpg" alt="Namish Oberoi portfolio: the projects section on desktop with the home screen on a phone" width="100%">
 
-Next.js (App Router) + TypeScript, plain CSS Modules with custom properties for theming, no UI or animation libraries. It's a fully static export, so it runs on Vercel, GitHub Pages, or any static host.
+<h1>Namish Oberoi · Portfolio</h1>
 
-## What's inside
+<p>A personal site built like a product. Projects are trading cards, there is a terminal behind the <kbd>/</kbd> key, and the whole thing reads in English or 日本語.</p>
 
-- **Start lights loader.** Five red lights, then lights out. Hit LAUNCH (or Space) and get your reaction time. Jump the start and you get a 5s penalty. Returning visitors can skip with Esc.
-- **$NAMISH.T hero.** A fake live stock price, sparkline and ticker tape.
-- **Career candlestick chart.** One candle per milestone. Hover, tap or use the arrow keys to see details.
-- **Projects** with race-status chips, a **Now** page and a **Pit wall** contact section.
-- **Terminal.** Press `/` or `` ` ``. Try `help`, `buy namish`, `pitstop`, `drs`, `trade`, `lights`. On touch devices you get command buttons.
-- **Sound.** Off by default. The sounds are made in the browser with WebAudio, so there are no audio files to download.
-- **Hidden game.** A 30-second buy-low-sell-high game. Open it with the `trade` command, or click the hero chart three times quickly. Your best score is saved in the browser.
-- Light and dark themes (it follows your system setting first), reduced-motion support, keyboard navigation everywhere.
+<p>
+  <a href="https://namish-portfolio-lake.vercel.app"><b>Visit the live site →</b></a>
+</p>
 
-## Run it locally
+<p>
+  <img alt="Next.js 15" src="https://img.shields.io/badge/Next.js-15-000000?style=flat-square&logo=nextdotjs&logoColor=white">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-149eca?style=flat-square&logo=react&logoColor=white">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="Motion" src="https://img.shields.io/badge/Motion-animations-ff0088?style=flat-square">
+  <img alt="Static export" src="https://img.shields.io/badge/output-static%20export-0f766e?style=flat-square">
+  <img alt="Deployed on Vercel" src="https://img.shields.io/badge/deployed%20on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white">
+</p>
 
-You need [Node.js](https://nodejs.org) 20 or newer.
+</div>
+
+---
+
+## Contents
+
+- [At a glance](#at-a-glance)
+- [Screens](#screens)
+- [Features](#features)
+- [Terminal commands](#terminal-commands)
+- [Tech stack](#tech-stack)
+- [Getting started](#getting-started)
+- [Editing the content](#editing-the-content)
+- [Writing a post](#writing-a-post)
+- [Japanese](#japanese)
+- [Project structure](#project-structure)
+- [Deploying](#deploying)
+
+## At a glance
+
+| | |
+| --- | --- |
+| **Who** | Namish Oberoi, Global BBA in Finance at NUCB, Nagoya |
+| **What** | A portfolio of research, builds and writing, plus experience and an About page |
+| **How** | Next.js 15 app router, exported to plain static files, hosted on Vercel |
+| **Languages** | English and Japanese, switched live with a soft crossfade |
+| **Themes** | Light and dark, with optional sound effects |
+
+## Screens
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/readme/hero.jpg" alt="Home hero in dark mode"><br><sub><b>Home.</b> Full-bleed hero with floating skill cursors.</sub></td>
+    <td width="50%"><img src="docs/readme/projects.jpg" alt="Projects shown as a fan of trading cards"><br><sub><b>Projects.</b> Each project is a card with its own rarity and art.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/readme/preview.jpg" alt="A project card opened full screen with the guide cursor"><br><sub><b>Card preview.</b> Flip through with the arrows or <kbd>←</kbd> <kbd>→</kbd>.</sub></td>
+    <td><img src="docs/readme/terminal.jpg" alt="The terminal open in light mode showing the help list"><br><sub><b>Terminal.</b> Press <kbd>/</kbd> anywhere to get around by typing.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/readme/experience.jpg" alt="Experience page in light mode"><br><sub><b>Experience.</b> A timeline, newest first.</sub></td>
+    <td><img src="docs/readme/about.jpg" alt="About page in light mode"><br><sub><b>About.</b> The story, plus a live “Right now” board.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/readme/japanese.jpg" alt="About page in Japanese"><br><sub><b>日本語.</b> Every page, the dock and the terminal translate.</sub></td>
+    <td><img src="docs/readme/loader.jpg" alt="Start-lights loader"><br><sub><b>Start lights.</b> A short intro you can skip with <kbd>Esc</kbd>.</sub></td>
+  </tr>
+</table>
+
+### On a phone
+
+<img src="docs/readme/mobile.jpg" alt="Home, Projects, Experience and About on a phone" width="100%">
+
+## Features
+
+**Projects as trading cards.** Six projects fanned out like a hand of cards. Hover tilts them, click opens a full-screen preview, and every project also has its own page at `/projects/<id>/`.
+
+**A terminal for getting around.** Press <kbd>/</kbd> (or the terminal button) to jump to any page, change the theme, turn sound on, switch language or play the trading game.
+
+**English and 日本語.** The language switch blurs the old page out and the new one in using the View Transitions API, with a plain fade for browsers without it. A first-time visitor whose browser is set to Japanese gets Japanese straight away.
+
+**A guide cursor.** A small hand that points at the next useful thing: the projects if you stay on the hero, the arrows the first time you open a card, the contact link when you reach the bottom. Each hint shows once per visit.
+
+**Writing.** Posts are Markdown files in `content/writing`. Drop a file in, push, and it has its own page.
+
+**Small details.** Start-lights loader with your best reaction time saved, a 30 second trading game, a floating dock, light and dark themes, sound effects that are off by default, and reduced-motion support throughout.
+
+**Fast and simple to host.** The site is exported to static HTML, so there is no server to run.
+
+## Terminal commands
+
+| Command | What it does |
+| --- | --- |
+| `help` | Lists every command |
+| `projects` | Opens the projects |
+| `experience` | Where I have been so far |
+| `about` | Who I am |
+| `writing` | My posts |
+| `contact` | Ways to get in touch |
+| `trade` | A 30 second trading game |
+| `lights` | Replays the start lights |
+| `theme` | Light or dark |
+| `sound` | Sound effects on or off |
+| `language` | English or 日本語 (`language ja`, `language en`, `/language`) |
+| `clear` | Clears the screen |
+| `exit` | Closes the terminal |
+
+## Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Framework | [Next.js 15](https://nextjs.org) (app router, `output: 'export'`), [React 19](https://react.dev) |
+| Language | TypeScript |
+| Styling | CSS Modules with design tokens, Tailwind CSS v4, `clsx`, `tailwind-merge` |
+| Motion | [Motion](https://motion.dev), GSAP, Lenis smooth scrolling, View Transitions API |
+| Icons | [Lucide](https://lucide.dev) |
+| Type | SF Pro for text, SF Mono for data, Hiragino Sans and Noto Sans JP for Japanese |
+| Hosting | [Vercel](https://vercel.com) |
+
+## Getting started
+
+You need Node.js 20 or newer.
 
 ```bash
 npm install
@@ -27,81 +130,79 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Then open http://localhost:3000.
 
-To build the static site and preview it:
-
-```bash
-npm run build
-```
-
-```bash
-npm run preview
-```
-
-The build output goes into `out/`.
-
-## Edit content (no component code needed)
-
-Everything lives in `content/`:
-
-| File | What it controls |
+| Script | What it does |
 | --- | --- |
-| `content/site.ts` | Name, hero intro, fake stock numbers, avatar, **email and socials**, optional Formspree id |
-| `content/about.ts` | About paragraphs, spec sheet, count-up stats |
-| `content/timeline.ts` | Candlestick chart milestones (`kind: 'win' \| 'lesson'`, size, volume, bullets) |
-| `content/projects.ts` | Project cards and their status |
-| `content/now.ts` | Now page items and the "last updated" date |
-| `content/ticker.ts` | Ticker tape items |
+| `npm run dev` | Development server with hot reload |
+| `npm run build` | Builds the static site into `out/` |
+| `npm run preview` | Serves `out/` locally, the same files Vercel serves |
+| `npm run typecheck` | Type checks the whole project |
 
-Placeholders to fill in:
+## Editing the content
 
-- `site.ts`: `contact.email` and the `socials` hrefs. Socials with an empty `href` show as "coming soon".
-- `timeline.ts`: the dashed candles marked `placeholder: true` (certifications, an honest red "lesson" candle, internships or competitions). When you have real content, remove `placeholder: true` and fill in the text. Set `SHOW_PLACEHOLDERS = false` to hide all of them.
-- **Avatar:** put an image in `public/` (e.g. `public/avatar.png`) and set `avatar: '/avatar.png'` in `site.ts`. If it's left `null`, the built-in illustrated SVG is used.
-- **Contact form (optional):** make a free form at [formspree.io](https://formspree.io) and paste its id into `contact.formspreeId`. If it's empty, the site only uses mailto links.
+Everything you see on the site comes from plain TypeScript files in `content/`. Change a file, save, and the site updates.
 
-House style: chill, honest copy and no em dashes.
+| File | What it holds |
+| --- | --- |
+| `content/site.ts` | Name, role, tagline, email, social links, CV link |
+| `content/projects.ts` | The project cards and their detail pages |
+| `content/experience.ts` | The experience timeline |
+| `content/about.ts` | The About page story and facts |
+| `content/now.ts` | The “Right now” board on the About page |
+| `content/ticker.ts` | The ticker tape under the hero |
+| `content/ja.ts` | Japanese translations |
+| `content/writing/` | Blog posts in Markdown |
+
+## Writing a post
+
+1. Copy `content/writing/_template.md`.
+2. Rename the copy. The file name becomes the address, so `emi-costs.md` lives at `/writing/emi-costs/`.
+3. Fill in the title, date and one-line summary at the top, write the post, and delete the `draft: true` line when it is ready.
+
+Files that start with an underscore never show on the site.
+
+## Japanese
+
+The site is written in English. `content/ja.ts` maps each English sentence to its Japanese version, and components wrap their text in `t('...')`. Anything without a Japanese line simply stays in English, so adding a new sentence never breaks the page.
+
+```ts
+// content/ja.ts
+export const ja: Record<string, string> = {
+  'See my work': '作品を見る',
+  // ...
+};
+```
+
+The visitor's choice is saved in their browser. They can switch with the button in the footer or by typing `language` in the terminal.
 
 ## Project structure
 
-```
-app/            layout (fonts, theme boot script), page, global styles + tokens
-components/     one component per section, each with its own .module.css
-  game/         lazy-loaded trading mini-game
-content/        all editable data (typed)
-lib/            storage (safe localStorage), sound (lazy WebAudio synth), market store, hooks, nav
-.github/        GitHub Pages deploy workflow
-```
-
-Theme colours are CSS custom properties at the top of `app/globals.css` (`:root` for dark, `[data-theme='light']` for light).
-
-## Deploy
-
-### Vercel (easiest)
-
-1. Push the repo to GitHub.
-2. On vercel.com, click **Add New Project** and import the repo. The defaults work as they are.
-3. Leave `NEXT_PUBLIC_BASE_PATH` unset.
-
-Vercel builds the static export automatically. You don't need the GitHub workflow for this.
-
-### GitHub Pages
-
-1. Run `npm install` once locally and commit the generated `package-lock.json` (the workflow uses `npm ci`, which needs it). Push to GitHub on the `main` branch.
-2. Go to **Settings > Pages > Build and deployment** and set Source to **GitHub Actions**.
-3. Push again, or run the "Deploy to GitHub Pages" workflow by hand from the Actions tab.
-
-The workflow (`.github/workflows/deploy.yml`) sets `NEXT_PUBLIC_BASE_PATH` for you, so a project site at `https://<user>.github.io/<repo>/` gets its asset paths right. For a `<user>.github.io` repo or a custom domain, the base path is empty and that works too.
-
-To build for a subpath by hand:
-
-```bash
-NEXT_PUBLIC_BASE_PATH=/my-repo npm run build
+```text
+app/                 Pages: home, projects, experience, about, writing
+components/
+  cards/             Trading cards and the full-screen preview
+  experience/        Timeline and the home page strip
+  projects/          Project index and detail pages
+  about/             About page and the “Right now” board
+  writing/           Post list and post layout
+  game/              The 30 second trading game
+  Terminal.tsx       The / terminal
+  GuideCursor.tsx    The pointing guide
+  Dock.tsx           The floating navigation dock
+  Loader.tsx         The start lights
+content/             Everything you can edit (see above)
+lib/                 Language, storage, sound, navigation and helpers
+public/              Images and icons
+docs/readme/         Screenshots used in this README
 ```
 
-## Notes
+## Deploying
 
-- Static export only: no API routes, no server actions. Images are unoptimized (`next.config.ts`).
-- The game and the sound synth are code-split and only load when they're used.
-- Visitor data (theme, sound, visited flag, best reaction, best game score) stays in `localStorage`, and every access is wrapped in try/catch.
+Vercel builds the site on every push to `main` and serves the static files in `out/`. To host it anywhere else, run `npm run build` and upload the `out/` folder to any static host.
+
+---
+
+<div align="center">
+<sub>Built in Nagoya, fuelled by ramen. © 2026 Namish Oberoi.</sub>
+</div>
