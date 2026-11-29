@@ -47,6 +47,7 @@ export const chapters: Chapter[] = [
       },
       {
         id: 'interact',
+        project: 'interact',
         title: 'Director',
         org: 'Interact District 3012 · Hybrid',
         when: 'Jun 2024 to Jun 2025',
@@ -58,6 +59,7 @@ export const chapters: Chapter[] = [
       },
       {
         id: 'airavat-head',
+        project: 'airavat',
         title: 'Economics & Design Head, AIRAVAT',
         org: "NSS Gerard K. O'Neill Space Settlement Contest",
         when: 'Nov 2024 to Apr 2025',
@@ -68,6 +70,7 @@ export const chapters: Chapter[] = [
       },
       {
         id: 'byte-president',
+        project: 'byte-club',
         title: 'President',
         org: 'Byte Club',
         when: 'Jan 2025 to Apr 2026',
@@ -80,6 +83,7 @@ export const chapters: Chapter[] = [
       },
       {
         id: 'airavat',
+        project: 'airavat',
         title: 'Team AIRAVAT: 3rd place worldwide',
         org: 'National Space Society',
         when: 'Apr 2025 to Apr 2026',
@@ -90,6 +94,7 @@ export const chapters: Chapter[] = [
       },
       {
         id: 'ylac',
+        project: 'ylac',
         title: 'Research Student',
         org: 'Young Leaders for Active Citizenship (YLAC) · Remote internship',
         when: 'Jun 2025 to Jul 2025',
@@ -100,6 +105,7 @@ export const chapters: Chapter[] = [
       },
       {
         id: 'tiv',
+        project: 'tiv',
         title: 'Summer School Fellow',
         org: 'The Indian Vidyarthi · Remote internship',
         when: 'Jun 2025 to Jul 2025',
