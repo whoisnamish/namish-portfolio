@@ -188,6 +188,16 @@ function Preview({
               {t("Open it")} <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           )}
+            {p.repo && (
+            <a
+              className={s.open}
+              href={p.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t("See the code")} <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          )}
           </div>
         </motion.div>
 
@@ -303,13 +313,17 @@ export default function Cards() {
       >
         {projects.map((p, i) => {
           const o = i - (total - 1) / 2;
+          // Same overall fan however many cards: the outer ones tilt 15deg and drop about 88px.
+          const edge = Math.max(1, (total - 1) / 2);
+          const tilt = (o / edge) * 15;
+          const drop = (o / edge) ** 2 * 87.5;
           const up = lifted === i;
           // The tilt lives on the motion layer, so picking a card animates it upright instead of snapping.
           const pose = !fanned
             ? { rotate: 0, y: 0, scale: 1 }
             : up
               ? { rotate: 0, y: -36, scale: 1.06 }
-              : { rotate: o * 6, y: o * o * 14, scale: 1 };
+              : { rotate: tilt, y: drop, scale: 1 };
           return (
           <li
             key={p.id}
@@ -353,7 +367,7 @@ export default function Cards() {
               <span
                 className={s.ghost}
                 aria-hidden="true"
-                style={fanned ? { rotate: `${o * 6}deg`, translate: `0 ${o * o * 14}px` } : undefined}
+                style={fanned ? { rotate: `${tilt}deg`, translate: `0 ${drop}px` } : undefined}
               />
             )}
           </li>

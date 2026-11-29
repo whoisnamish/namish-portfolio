@@ -8,12 +8,12 @@ export interface NowItem {
 
 export const now = {
   /** YYYY-MM-DD */
-  updated: '2026-11-26',
+  updated: '2026-11-29',
   location: 'Nisshin, Japan',
   items: [
     { label: 'Working on', text: 'The AI capex paper and the consulting conflicts paper.' },
     { label: 'Settling in', text: "Life in Nagoya and NUCB's case-method classes." },
-    { label: 'Building', text: 'This portfolio, and the finance analytics project.' },
+    { label: 'Building', text: 'Rewind, Folio and the MA crossover backtester.' },
     { label: 'Listening to', text: 'Channel Orange, Frank Ocean.' },
     { label: 'Eating', text: 'Way too much ramen. Missing dal makhani.' },
     { label: 'Watching', text: 'F1, obviously.' },

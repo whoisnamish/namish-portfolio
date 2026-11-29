@@ -16,13 +16,13 @@ export const site = {
   location: 'Nisshin, Japan',
   origin: 'India',
   description:
-    'Finance student at NUCB in Japan. Ex-competitive tennis player, F1 nerd, learning by building. A CV turned into a pit wall.',
+    'JASSO MEXT Scholar on the Global BBA at NUCB in Japan. Finance and business analytics, quantitative research, AI and data analysis.',
   /** Quick facts under your name in the hero. Keep each one short. */
-  facts: ['Global BBA, Finance @ NUCB', 'From India, living in Nisshin', 'Heading for consulting + data'],
+  facts: ['Global BBA, Finance @ NUCB', 'JASSO MEXT Scholar', 'From India, living in Nisshin'],
   /** Small line above the name in the hero. */
-  role: 'Finance student · NUCB, Japan',
+  role: 'JASSO MEXT Scholar · NUCB, Japan',
   /** One sentence under the name in the hero. */
-  tagline: 'Global BBA in Finance. Heading for consulting and data, building small tools along the way.',
+  tagline: 'Global BBA in Finance. Quantitative research, business analytics and AI-driven data work, shipped as real tools.',
   intro:
     'Ex-competitive tennis player and full-time F1 nerd. I like figuring out how people make decisions, then building stuff to test my theories.',
 

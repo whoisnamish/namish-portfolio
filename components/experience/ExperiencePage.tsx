@@ -8,7 +8,7 @@ import SplitTitle from '@/components/ui/SplitTitle';
 import { useLang } from '@/lib/i18n';
 import s from './Experience.module.css';
 
-/** The full experience page: one chapter per place, a rail of entries, newest first. */
+/** The full experience page: one chapter per place, a rail of entries, from India to Japan. */
 export default function ExperiencePage() {
   const reduce = useReducedMotion();
   const { t } = useLang();
@@ -20,7 +20,7 @@ export default function ExperiencePage() {
           <SplitTitle text={t('Experience')} />
         </h1>
         <p className={s.lede}>
-          {t('Finance student at NUCB in Japan. Everything I have done so far, newest first.')}
+          {t('Finance student at NUCB in Japan. Everything I have done so far, from India to Japan.')}
         </p>
         {site.cv && (
           <a className={s.cv} href={site.cv} download>

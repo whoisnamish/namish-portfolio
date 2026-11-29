@@ -13,7 +13,7 @@ import s from './Experience.module.css';
 export default function ExperienceStrip() {
   const reduce = useReducedMotion();
   const { t } = useLang();
-  const latest = allEntries.slice(0, 3);
+  const latest = [...allEntries].reverse().slice(0, 3);
 
   return (
     <section id="experience" className={s.strip} aria-labelledby="experience-title">

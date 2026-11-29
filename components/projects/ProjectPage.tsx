@@ -62,6 +62,11 @@ export default function ProjectPage({ id }: { id: string }) {
               {t('Open it')} <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           )}
+          {p.repo && (
+            <a className={s.open} href={p.repo} target="_blank" rel="noopener noreferrer">
+              {t('See the code')} <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          )}
         </motion.div>
       </div>
 

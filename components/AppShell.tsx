@@ -10,6 +10,7 @@ import RevealObserver from './RevealObserver';
 import Footer from './Footer';
 import GuideCursor from './GuideCursor';
 import Dock from './Dock';
+import NightSky from './NightSky';
 import { LangProvider, useLang } from '@/lib/i18n';
 
 // The mini-game is only downloaded when someone actually opens it.
@@ -30,6 +31,7 @@ function Inner({ children, hasWriting }: { children: React.ReactNode; hasWriting
       <a href="#main" className="skip-link">
         {t('Skip to content')}
       </a>
+      <NightSky />
       {!entered && <Loader key={loaderRun} onDone={enter} />}
       <Hud />
       <main id="main" ref={mainRef} tabIndex={-1}>
