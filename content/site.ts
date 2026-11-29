@@ -24,7 +24,7 @@ export const site = {
   /** One sentence under the name in the hero. */
   tagline: 'Global BBA in Finance. Quantitative research, business analytics and AI-driven data work, shipped as real tools.',
   intro:
-    'Ex-competitive tennis player and full-time F1 nerd. I like figuring out how people make decisions, then building stuff to test my theories.',
+    'Before all of this, I spent years playing competitive tennis.',
 
   /** Fake stock numbers for the hero. Purely for fun. */
   stock: {

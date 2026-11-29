@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, FlaskConical, GraduationCap, Hammer, Mail } from 'lucide-react';
 import { about } from '@/content/about';
 import { now } from '@/content/now';
 import { site } from '@/content/site';
@@ -17,9 +17,11 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const FACTS = [
   { label: 'Studying', value: 'Global BBA, Finance at NUCB' },
   { label: 'Based in', value: site.location },
-  { label: 'From', value: site.origin },
-  { label: 'Heading for', value: 'Consulting and data' },
+  { label: 'Scholarship', value: 'JASSO MEXT Scholar' },
+  { label: 'Focus', value: 'Quant research, AI and data' },
 ];
+
+const NOW_ICONS = { research: FlaskConical, study: GraduationCap, build: Hammer };
 
 
 /** Who I am: the summit photo, quick facts, the story, what I'm up to right now, and how to say hi. */
@@ -106,12 +108,36 @@ export default function AboutPage() {
           </p>
         </div>
         <ul className={s.nowList}>
-          {now.items.map((it, i) => (
-            <motion.li key={it.label} {...rise(reduce ? 0 : (i % 3) * 0.06)}>
-              <span className={s.nowLabel}>{t(it.label)}</span>
-              <span className={s.nowText}>{t(it.text)}</span>
-            </motion.li>
-          ))}
+          {now.items.map((it, i) => {
+            const Icon = NOW_ICONS[it.icon];
+            const links = 'links' in it ? it.links : undefined;
+            return (
+              <motion.li key={it.label} className={s.nowCard} {...rise(reduce ? 0 : i * 0.06)}>
+                <div className={s.nowTop}>
+                  <span className={s.nowIcon} aria-hidden="true">
+                    <Icon size={18} strokeWidth={1.8} />
+                  </span>
+                  <span className={s.nowLabel}>
+                    <span className={s.nowDot} aria-hidden="true" />
+                    {t(it.label)}
+                  </span>
+                </div>
+                <h3 className={s.nowTitle}>{t(it.title)}</h3>
+                <p className={s.nowText}>{t(it.text)}</p>
+                {links && (
+                  <ul className={s.nowLinks}>
+                    {links.map((l) => (
+                      <li key={l.href}>
+                        <a href={l.href} target="_blank" rel="noopener noreferrer">
+                          {l.label} <ArrowUpRight size={14} aria-hidden="true" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </motion.li>
+            );
+          })}
         </ul>
       </section>
 
