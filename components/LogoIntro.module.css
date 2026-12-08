@@ -1,0 +1,143 @@
+/* First-visit intro. Only transform, opacity and filter animate. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: #000;
+  color: #fff;
+  pointer-events: auto;
+}
+
+.stage {
+  position: relative;
+  width: min(74vw, 780px);
+  /* a black backdrop inside the group, so the light's color-dodge has nothing to brighten but the strokes */
+  background: #000;
+  isolation: isolate;
+  animation: arrive 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity, filter;
+}
+.logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* the resting mark is a soft silver, so the light has somewhere to go */
+.stage > .logo {
+  color: #9a9ca4;
+}
+
+/* The highlight: a soft band of light slides across on the compositor (transform only).
+   color-dodge brightens the silver strokes to white and leaves the black untouched,
+   so the light only ever shows on the mark. */
+.shine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: color-dodge;
+}
+.shine::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent 0%, rgb(255 255 255 / 0.55) 35%, #fff 50%, rgb(255 255 255 / 0.55) 65%, transparent 100%);
+  transform: translate3d(-110%, 0, 0) skewX(-14deg);
+  animation: sweep 1250ms cubic-bezier(0.45, 0, 0.25, 1) 450ms both;
+  will-change: transform;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+@keyframes sweep {
+  from {
+    transform: translate3d(-110%, 0, 0) skewX(-14deg);
+  }
+  to {
+    transform: translate3d(240%, 0, 0) skewX(-14deg);
+  }
+}
+
+/* The fly-in: the camera dives into the middle of the mark, blurring with speed,
+   while the black falls away and the page pans in underneath. */
+.intro[data-phase='fly'] {
+  pointer-events: none;
+  animation: clear 950ms cubic-bezier(0.55, 0, 0.2, 1) forwards;
+}
+.intro[data-phase='fly'] .stage {
+  background: transparent;
+  animation: dive 950ms cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+.intro[data-phase='fly'] .shine {
+  opacity: 0;
+}
+.intro[data-phase='fly'] .stage > .logo {
+  color: #fff;
+  transition: color 200ms linear;
+}
+
+@keyframes dive {
+  0% {
+    transform: scale(1);
+    filter: blur(0);
+    opacity: 1;
+  }
+  45% {
+    filter: blur(3px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(9);
+    filter: blur(12px);
+    opacity: 0;
+  }
+}
+@keyframes clear {
+  0%,
+  30% {
+    background-color: rgb(0 0 0 / 1);
+  }
+  100% {
+    background-color: rgb(0 0 0 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    animation: fadeIn 300ms ease both;
+  }
+  .shine {
+    display: none;
+  }
+  .intro[data-phase='fly'] {
+    animation: fadeOut 350ms ease forwards;
+  }
+  .intro[data-phase='fly'] .stage {
+    animation: none;
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+  }
+}

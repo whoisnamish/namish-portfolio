@@ -134,3 +134,14 @@
     display: none;
   }
 }
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mark {
+  width: 1.4em;
+  height: auto;
+  flex-shrink: 0;
+}

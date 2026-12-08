@@ -48,7 +48,7 @@ export const projects: Project[] = [
     category: 'Build',
     status: 'live',
     statusLabel: 'Live',
-    rarity: 'legendary',
+    rarity: 'rare',
     move: { name: 'No Lookahead', text: 'Tests a trend rule the honest way, costs and all.' },
     stats: { difficulty: 9, impact: 8, progress: 9 },
     blurb:
@@ -63,7 +63,7 @@ export const projects: Project[] = [
     category: 'Build',
     status: 'live',
     statusLabel: 'Live',
-    rarity: 'legendary',
+    rarity: 'rare',
     move: { name: 'No Hindsight', text: 'Make the call they made, then rewind the tape.' },
     stats: { difficulty: 8, impact: 7, progress: 8 },
     blurb:
@@ -78,7 +78,7 @@ export const projects: Project[] = [
     category: 'Build',
     status: 'live',
     statusLabel: 'Live',
-    rarity: 'legendary',
+    rarity: 'rare',
     move: { name: 'Only Real Numbers', text: 'Every figure on screen comes from your own records.' },
     stats: { difficulty: 9, impact: 7, progress: 8 },
     blurb:
@@ -112,6 +112,7 @@ export const projects: Project[] = [
     blurb:
       "Our team of eight placed 3rd out of 4,900 entries from 25+ countries in the National Space Society's Gerard K. O'Neill Space Settlement Contest, and earned an invitation to the International Space Development Conference (ISDC) 2025 in Florida. As Economics & Design Head I built the settlement's economic framework: resource allocation, trade systems and long-term financial viability.",
     tags: ['NSS', 'Economics', 'Team of 8', 'ISDC 2025'],
+    link: 'https://www.linkedin.com/posts/namishoberoi_airavat-spacesettlementdesign-nationalspacesociety-ugcPost-7332426738188070912-ru-C/',
   },
   {
     id: 'byte-club',
@@ -119,7 +120,7 @@ export const projects: Project[] = [
     category: 'Initiative',
     status: 'done',
     statusLabel: 'President, 2025 to 2026',
-    rarity: 'legendary',
+    rarity: 'rare',
     move: { name: 'Scale Up', text: 'Took a school symposium past 1,300 participants.' },
     stats: { difficulty: 8, impact: 9, progress: 10 },
     blurb:

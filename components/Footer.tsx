@@ -8,6 +8,7 @@ import { goTo } from '@/lib/nav';
 import { showGuide } from '@/lib/guide';
 import { useLang } from '@/lib/i18n';
 import { useApp } from './AppProvider';
+import Logo from './Logo';
 import s from './Footer.module.css';
 
 // Once per visit (survives moving between pages, resets on reload).
@@ -73,7 +74,10 @@ export default function Footer() {
       <div className={`container ${s.inner}`}>
         <div className={s.top}>
           <div className={s.who}>
-            <p className={s.name}>{site.name}</p>
+            <p className={s.name}>
+              <Logo className={s.mark} />
+              {site.name}
+            </p>
             <p className={s.line}>{t(site.role)}</p>
           </div>
 

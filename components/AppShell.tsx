@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { useEffect, useRef } from 'react';
 import { AppProvider, useApp } from './AppProvider';
 import Loader from './Loader';
+import LogoIntro from './LogoIntro';
 import Hud from './Hud';
 import Terminal from './Terminal';
 import RevealObserver from './RevealObserver';
@@ -32,7 +33,8 @@ function Inner({ children, hasWriting }: { children: React.ReactNode; hasWriting
         {t('Skip to content')}
       </a>
       <NightSky />
-      {!entered && <Loader key={loaderRun} onDone={enter} />}
+      {!entered &&
+        (loaderRun === 0 ? <LogoIntro onDone={enter} /> : <Loader key={loaderRun} onDone={enter} />)}
       <Hud />
       <main id="main" ref={mainRef} tabIndex={-1}>
         {children}

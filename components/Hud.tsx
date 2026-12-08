@@ -1,5 +1,6 @@
 'use client';
 
+import Logo from './Logo';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -63,6 +64,7 @@ export default function Hud() {
           }}
           aria-label={t(onHome ? 'Back to top' : 'Home')}
         >
+          <Logo className={s.brandMark} />
           <span className={s.sym}>{site.name}</span>
         </Link>
 
