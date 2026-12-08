@@ -12,7 +12,7 @@
      The system font switches to the Display cut by itself at large sizes. */
   --font-b: -apple-system, BlinkMacSystemFont, 'SF Pro Text', var(--font-body), 'Segoe UI', sans-serif;
   --font-d: -apple-system, BlinkMacSystemFont, 'SF Pro Display', var(--font-body), 'Segoe UI', sans-serif;
-  --font-m: ui-monospace, 'SF Mono', SFMono-Regular, var(--font-mono), Menlo, Consolas, monospace;
+  --font-m: var(--font-b);
 
   /* Motion, Apple style: critically damped springs approximated as curves.
      --spring: settles with no overshoot (default). --spring-bounce: a touch of overshoot, only after momentum. */
@@ -476,6 +476,7 @@ dialog.modal[open]::backdrop {
 /* ---------- Japanese ---------- */
 /* SF Pro has no Japanese, so name the Japanese system fonts right after it. */
 html:lang(ja) {
+  --font-m: var(--font-b);
   --font-b: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
     'Noto Sans JP', 'Yu Gothic UI', Meiryo, var(--font-body), sans-serif;
   --font-d: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',

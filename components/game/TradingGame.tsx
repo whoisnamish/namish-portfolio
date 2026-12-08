@@ -165,7 +165,7 @@ export default function TradingGame({ onClose }: { onClose: () => void }) {
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = muted;
-      ctx.font = '11px ui-monospace, monospace';
+      ctx.font = '11px -apple-system, BlinkMacSystemFont, sans-serif';
       ctx.fillText('ENTRY', 6, Y(entryRef.current) - 6);
     }
 
@@ -184,7 +184,7 @@ export default function TradingGame({ onClose }: { onClose: () => void }) {
     ctx.fill();
     ctx.fillRect(width - 52, ly - 10, 52, 20);
     ctx.fillStyle = '#05140c';
-    ctx.font = 'bold 11px ui-monospace, monospace';
+    ctx.font = 'bold 11px -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.fillText(last.toFixed(2), width - 48, ly + 4);
   }, [price, entry]);
 

@@ -77,7 +77,7 @@ export default function Avatar({ className }: { className?: string }) {
         <circle cx="216" cy="351" r="6" fill="#1a1d22" />
 
         {/* name tag */}
-        <g fontFamily="var(--font-m), monospace" fontSize="13" letterSpacing="2">
+        <g fontFamily="var(--font-m)" fontSize="13" letterSpacing="2">
           <rect x="24" y="500" width="136" height="34" rx="6" fill="var(--bg)" stroke="var(--line-strong)" />
           <text x="40" y="522" fill="var(--text)">
             NO · P1

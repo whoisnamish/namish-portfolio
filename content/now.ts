@@ -27,12 +27,6 @@ export const now = {
       text: 'AI capex vs consumer demand, co-authored with my brothers in the US, and self-certified conflicts of interest in consulting.',
     },
     {
-      label: 'Settling in',
-      icon: 'study',
-      title: 'Global BBA at NUCB',
-      text: "First year in Japan as a JASSO MEXT Scholar, learning through NUCB's case-method classes.",
-    },
-    {
       label: 'Building',
       icon: 'build',
       title: 'Three live finance products',
