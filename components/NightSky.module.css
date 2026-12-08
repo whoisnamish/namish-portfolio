@@ -19,7 +19,6 @@
   right: clamp(24px, 9vw, 160px);
   width: clamp(44px, 5vw, 76px);
   aspect-ratio: 1;
-  animation: drift 14s ease-in-out infinite alternate;
 }
 
 /* the lit disc with a few soft craters */
@@ -33,47 +32,18 @@
     radial-gradient(circle at 58% 28%, rgba(0, 0, 0, 0.07) 0 6%, transparent 7%),
     radial-gradient(circle at 35% 30%, #fffdf5, #e9e4d6 55%, #cfc8b6);
   box-shadow:
-    inset -10px -6px 18px rgba(0, 0, 0, 0.28),
-    0 0 24px rgba(255, 248, 225, 0.35);
+    inset -10px -6px 18px rgba(0, 0, 0, 0.28);
 }
 
-.glow {
-  position: absolute;
-  inset: -120%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 246, 220, 0.14), transparent 62%);
-  animation: breathe 7s ease-in-out infinite alternate;
-}
 
-@keyframes drift {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-6px, 8px, 0);
-  }
-}
-
-@keyframes breathe {
-  from {
-    opacity: 0.7;
-  }
-  to {
-    opacity: 1;
-  }
-}
 
 /* by day the moon is a pale ghost and the stars are faint */
 :global([data-theme='light']) .moon {
   opacity: 0.55;
 }
-:global([data-theme='light']) .glow {
-  display: none;
-}
 
 @media (prefers-reduced-motion: reduce) {
-  .moon,
-  .glow {
+  .moon {
     animation: none;
   }
 }

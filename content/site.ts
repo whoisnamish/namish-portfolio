@@ -22,7 +22,7 @@ export const site = {
   /** Small line above the name in the hero. */
   role: 'JASSO MEXT Scholar · NUCB, Japan',
   /** One sentence under the name in the hero. */
-  tagline: 'Global BBA in Finance. Quantitative research, business analytics and AI-driven data work, shipped as real tools.',
+  tagline: 'Global BBA in Finance. Quantitative research, business analytics and data analysis, shipped as real tools.',
   intro:
     'Before all of this, I spent years playing competitive tennis.',
 

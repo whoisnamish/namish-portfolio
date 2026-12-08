@@ -1,8 +1,7 @@
 'use client';
 
-import { useRef } from 'react';
 import Link from 'next/link';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, ArrowUpRight, FlaskConical, GraduationCap, Hammer, Mail } from 'lucide-react';
 import { about } from '@/content/about';
 import { now } from '@/content/now';
@@ -28,12 +27,6 @@ const NOW_ICONS = { research: FlaskConical, study: GraduationCap, build: Hammer 
 export default function AboutPage() {
   const reduce = useReducedMotion();
   const { lang, t } = useLang();
-  const photoRef = useRef<HTMLDivElement>(null);
-  // The photo has depth: the mountains drift slower than me as you scroll.
-  const { scrollYProgress } = useScroll({ target: photoRef, offset: ['start end', 'end start'] });
-  const backY = useTransform(scrollYProgress, [0, 1], ['-4%', '4%']);
-  const backScale = useTransform(scrollYProgress, [0, 1], [1.12, 1.04]);
-  const frontY = useTransform(scrollYProgress, [0, 1], ['3%', '-3%']);
 
   const { email, socials } = site.contact;
   const linkedin = socials.find((x) => x.label === 'LinkedIn' && x.href);
@@ -56,18 +49,16 @@ export default function AboutPage() {
           </motion.p>
         </div>
 
-        <motion.div ref={photoRef} className={s.photo} {...rise(0.1)}>
-          <motion.img
+        <motion.div className={s.photo} {...rise(0.1)}>
+          <img
             className={s.back}
             src={`${basePath}/hero/summit.webp`}
             alt=""
-            style={reduce ? undefined : { y: backY, scale: backScale }}
           />
-          <motion.img
+          <img
             className={s.front}
             src={`${basePath}/hero/summit-person.png`}
             alt={t('Namish standing on a mountain summit in a down jacket and ski goggles')}
-            style={reduce ? undefined : { y: frontY }}
           />
         </motion.div>
       </div>
@@ -118,8 +109,7 @@ export default function AboutPage() {
                     <Icon size={18} strokeWidth={1.8} />
                   </span>
                   <span className={s.nowLabel}>
-                    <span className={s.nowDot} aria-hidden="true" />
-                    {t(it.label)}
+                                        {t(it.label)}
                   </span>
                 </div>
                 <h3 className={s.nowTitle}>{t(it.title)}</h3>
@@ -146,7 +136,7 @@ export default function AboutPage() {
           {t('Say hi')}
         </h2>
         <p className={s.helloText}>
-          {t("Peers, founders, recruiters. If you want to collaborate, talk about a case or just compare ramen spots, I'm in.")}
+          {t("Peers, founders, recruiters. If you want to collaborate, or talk about a case, I'm in.")}
         </p>
         <div className={s.helloLinks}>
           {email && (

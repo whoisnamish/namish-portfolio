@@ -5,7 +5,8 @@ import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion } fr
 import { GUIDE_EVENTS, type GuideRequest } from '@/lib/guide';
 import s from './GuideCursor.module.css';
 
-const BLUE = '#2563eb';
+/** The site's one accent. */
+const BLUE = 'var(--accent)';
 /** Time per typed character. */
 const TYPE_MS = 26;
 /** How long the glide over to the target takes, in seconds. */

@@ -27,10 +27,10 @@ const SCRIPTS = [
  * frame (fractions of the hero) so they stay spread out. Chip colours pass 4.5:1 with white text.
  */
 const CURSORS = [
-  { label: 'Finance', color: '#7c3aed', home: [0.05, 0.3, 0.16, 0.34] },
-  { label: 'Consulting', color: '#c2410c', home: [0.68, 0.9, 0.14, 0.32] },
-  { label: 'Data', color: '#1d4ed8', home: [0.06, 0.28, 0.5, 0.66] },
-  { label: 'Strategy', color: '#15803d', home: [0.7, 0.9, 0.52, 0.7] },
+  { label: 'Finance', color: 'var(--accent)', home: [0.05, 0.3, 0.16, 0.34] },
+  { label: 'Consulting', color: 'var(--accent)', home: [0.68, 0.9, 0.14, 0.32] },
+  { label: 'Data', color: 'var(--accent)', home: [0.06, 0.28, 0.5, 0.66] },
+  { label: 'Strategy', color: 'var(--accent)', home: [0.7, 0.9, 0.52, 0.7] },
 ] as const;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -54,7 +54,7 @@ function Cursor({
       <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true">
         <path d="M1.5 1.5 16 9.2l-6.6 1.7-3.1 6.6z" fill={color} stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" />
       </svg>
-      <span className={s.chip} style={{ background: color }}>
+      <span className={s.chip} style={{ background: color, color: 'var(--on-accent)' }}>
         {label}
       </span>
     </motion.div>

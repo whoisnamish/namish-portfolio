@@ -70,7 +70,7 @@ export default function NightSky() {
           y: Math.random() * h,
           r: big ? rand(1.1, 1.6) : rand(0.35, 0.95),
           base: big ? rand(0.6, 0.9) : rand(0.25, 0.6),
-          speed: rand(0.4, 1.6),
+          speed: rand(0.2, 0.7),
           phase: Math.random() * Math.PI * 2,
         };
       });
@@ -97,7 +97,7 @@ export default function NightSky() {
       const still = reduce.matches;
 
       for (const st of stars) {
-        const tw = still ? 1 : 0.65 + 0.35 * Math.sin(t * st.speed + st.phase);
+        const tw = still ? 1 : 0.85 + 0.15 * Math.sin(t * st.speed + st.phase);
         ctx.globalAlpha = st.base * tw * strength;
         ctx.fillStyle = `rgb(${rgb})`;
         ctx.beginPath();
@@ -186,7 +186,6 @@ export default function NightSky() {
     <div className={s.sky} aria-hidden="true">
       <canvas ref={canvasRef} className={s.stars} />
       <div className={s.moon}>
-        <span className={s.glow} />
         <span className={s.disc} />
       </div>
     </div>

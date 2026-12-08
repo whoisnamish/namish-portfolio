@@ -41,8 +41,7 @@
   margin: 0;
   font-family: var(--font-m);
   font-size: 0.875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 .rarity[data-rarity='legendary'] {
   color: #d39a24;

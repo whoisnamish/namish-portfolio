@@ -144,14 +144,8 @@ html.is-loading {
 body {
   margin: 0;
   min-height: 100vh;
-  background:
-    radial-gradient(1100px 620px at 85% -8%, var(--atmo-1), transparent 62%),
-    radial-gradient(900px 560px at -5% 30%, var(--atmo-2), transparent 60%),
-    /* carbon weave: two fine diagonal hatches */
-    repeating-linear-gradient(45deg, var(--carbon) 0 2px, transparent 2px 5px),
-    repeating-linear-gradient(-45deg, var(--carbon) 0 2px, transparent 2px 5px),
-    var(--bg);
-  background-attachment: fixed;
+  /* one quiet surface; the night sky (components/NightSky) is the only thing behind the content */
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font-b);
   font-size: 1.0625rem; /* 17px, Apple's body size */
@@ -164,20 +158,6 @@ body {
   overflow-x: clip;
 }
 
-/* faint telemetry grid */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 75%);
-}
 
 main,
 footer {
@@ -234,8 +214,8 @@ svg {
 }
 
 ::selection {
-  background: var(--red-fill);
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 :focus-visible {
@@ -414,13 +394,13 @@ kbd {
   transition-timing-function: var(--ease-out);
 }
 .btn-primary {
-  background: var(--red-fill);
-  border-color: var(--red-fill);
-  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 @media (hover: hover) {
   .btn-primary:hover {
-    border-color: var(--red-fill);
+    border-color: var(--accent);
     filter: brightness(1.08);
   }
 }

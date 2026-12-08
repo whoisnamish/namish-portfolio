@@ -311,8 +311,8 @@ export const ja: Record<string, string> = {
   'Way too much ramen. Missing dal makhani.': 'ラーメンを食べすぎ。ダール・マッカニが恋しいです。',
   'F1, obviously.': 'もちろん F1。',
   'Say hi': '気軽にどうぞ',
-  "Peers, founders, recruiters. If you want to collaborate, talk about a case or just compare ramen spots, I'm in.":
-    '学生仲間、起業家、採用担当の方。一緒に何かやりたい、ケースについて話したい、おすすめのラーメン屋を教え合いたい。どれも大歓迎です。',
+  "Peers, founders, recruiters. If you want to collaborate or talk about a case, I'm in.":
+    '学生仲間、起業家、採用担当の方。一緒に何かやりたい、ケースについて話したい。どちらも大歓迎です。',
   'Email me': 'メールする',
 
   // ---------- writing ----------
@@ -323,7 +323,7 @@ export const ja: Record<string, string> = {
 
   // ---------- November 2026 update ----------
   "JASSO MEXT Scholar · NUCB, Japan": "JASSO・文部科学省奨学生 · NUCB（日本）",
-  "Global BBA in Finance. Quantitative research, business analytics and AI-driven data work, shipped as real tools.": "ファイナンス専攻のグローバルBBA。定量リサーチ、ビジネスアナリティクス、AIを使ったデータ分析を、実際に使えるツールとして形にしています。",
+  "Global BBA in Finance. Quantitative research, business analytics and data analysis, shipped as real tools.": "ファイナンス専攻のグローバルBBA。定量リサーチ、ビジネスアナリティクス、データ分析を、実際に使えるツールとして形にしています。",
   "JASSO MEXT Scholar": "JASSO・文部科学省奨学生",
   "Rewind, Folio and the MA crossover backtester.": "Rewind、Folio、そして移動平均クロスのバックテスター。",
   "Live": "公開中",
