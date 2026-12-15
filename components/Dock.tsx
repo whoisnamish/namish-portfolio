@@ -1,20 +1,11 @@
 'use client';
 
-import { useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-  type MotionValue,
-} from 'motion/react';
 import { BriefcaseBusiness, House, LayoutGrid, PenLine, UserRound, type LucideIcon } from 'lucide-react';
 import { goTo, PAGES } from '@/lib/nav';
-import { useMediaQuery } from '@/lib/hooks';
 import { useLang } from '@/lib/i18n';
+import { GlassButtonGroup, GlassButtonGroupItem } from './liquid-glass/glass-button-group';
 import s from './Dock.module.css';
 
 interface Item {
@@ -34,57 +25,9 @@ const ITEMS: Item[] = [
   { label: 'Writing', href: PAGES.writing, icon: PenLine },
 ];
 
-const BASE = 44;
-const PEAK = 62;
-
-function DockIcon({
-  item,
-  active,
-  mouseX,
-  magnify,
-}: {
-  item: Item;
-  active: boolean;
-  mouseX: MotionValue<number>;
-  magnify: boolean;
-}) {
-  const ref = useRef<HTMLAnchorElement>(null);
-  // Icons swell as the pointer gets close, like the macOS Dock.
-  const distance = useTransform(mouseX, (x) => {
-    const r = ref.current?.getBoundingClientRect();
-    return r ? x - (r.left + r.width / 2) : Infinity;
-  });
-  const target = useTransform(distance, [-130, 0, 130], [BASE, PEAK, BASE], { clamp: true });
-  const size = useSpring(target, { stiffness: 380, damping: 30, mass: 0.4 });
-  const Icon = item.icon;
-  const { t } = useLang();
-
-  return (
-    <Link
-      ref={ref}
-      href={item.href}
-      className={s.item}
-      aria-current={active ? 'page' : undefined}
-      onClick={(e) => {
-        // already on the home page: just glide down to the section
-        if (item.section && goTo(item.section)) e.preventDefault();
-      }}
-    >
-      <motion.span className={s.tile} style={magnify ? { width: size, height: size } : undefined}>
-        <Icon className={s.icon} aria-hidden="true" strokeWidth={1.75} />
-      </motion.span>
-      <span className={s.label}>{t(item.label)}</span>
-    </Link>
-  );
-}
-
-/** A small glass dock floating at the bottom of every page, one icon per page. */
+/** A glass dock floating at the bottom of every page, one icon per page. */
 export default function Dock({ hasWriting = false }: { hasWriting?: boolean }) {
   const pathname = usePathname();
-  const reduce = useReducedMotion();
-  const fine = useMediaQuery('(hover: hover) and (pointer: fine)');
-  const mouseX = useMotionValue(Infinity);
-  const magnify = fine && !reduce;
   const { t } = useLang();
 
   const isActive = (item: Item) =>
@@ -96,17 +39,27 @@ export default function Dock({ hasWriting = false }: { hasWriting?: boolean }) {
 
   return (
     <nav className={s.wrap} aria-label={t('Pages')}>
-      <motion.ul
-        className={s.dock}
-        onPointerMove={(e) => magnify && mouseX.set(e.clientX)}
-        onPointerLeave={() => mouseX.set(Infinity)}
-      >
-        {ITEMS.filter((item) => hasWriting || item.href !== PAGES.writing).map((item) => (
-          <li key={item.label}>
-            <DockIcon item={item} active={isActive(item)} mouseX={mouseX} magnify={magnify} />
-          </li>
-        ))}
-      </motion.ul>
+      <GlassButtonGroup aria-label={t('Pages')} size="lg">
+        {ITEMS.filter((item) => hasWriting || item.href !== PAGES.writing).map((item) => {
+          const Icon = item.icon;
+          const active = isActive(item);
+          return (
+            <GlassButtonGroupItem key={item.label} asChild className={`px-0 [&_svg]:size-5 ${s.item}`}>
+              <Link
+                href={item.href}
+                aria-label={t(item.label)}
+                title={t(item.label)}
+                aria-current={active ? 'page' : undefined}
+                onClick={(e) => {
+                  if (item.section && goTo(item.section)) e.preventDefault();
+                }}
+              >
+                <Icon aria-hidden="true" strokeWidth={1.9} />
+              </Link>
+            </GlassButtonGroupItem>
+          );
+        })}
+      </GlassButtonGroup>
     </nav>
   );
 }

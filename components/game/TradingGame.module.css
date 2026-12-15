@@ -25,16 +25,6 @@ dialog.game[open] {
   margin-top: 6px;
   font-size: 2.375rem;
 }
-.close {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: transparent;
-  cursor: pointer;
-}
 
 .hud {
   display: grid;
@@ -119,40 +109,21 @@ dialog.game[open] {
 }
 
 .controls {
-  display: grid;
+  display: grid !important;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   padding: 12px 16px 16px;
   border-top: 1px solid var(--line);
 }
-.controls button {
-  height: 60px;
-  border-radius: 12px;
-  border: 0;
+.side {
+  width: 100%;
+}
+.trade {
+  flex: 1;
   font-family: var(--font-d);
   font-weight: 800;
-  font-size: 1.625rem;
-  letter-spacing: -0.02em;
-  cursor: pointer;
+  font-size: 1.375rem;
   touch-action: manipulation;
-  transition:
-    transform 0.12s,
-    opacity 0.2s;
-}
-.controls button:active {
-  transform: scale(0.97);  transition: transform var(--dur-press) var(--ease-out);
-}
-.controls button:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-.buy {
-  background: var(--green);
-  color: #04130b;
-}
-.sell {
-  background: var(--red-fill);
-  color: #fff;
 }
 
 @media (max-width: 520px) {

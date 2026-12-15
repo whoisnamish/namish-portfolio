@@ -9,6 +9,7 @@ import { goTo, PAGES, type SectionId } from '@/lib/nav';
 import { useCoarsePointer } from '@/lib/hooks';
 import { useLang, type Lang } from '@/lib/i18n';
 import { HandoffBeam, createSimulatedVoice, type BeamPhase } from './ui/handoff-beam';
+import { GlassButtonGroup, GlassButtonGroupItem } from './liquid-glass/glass-button-group';
 import s from './Terminal.module.css';
 
 type Kind = 'in' | 'out' | 'ok' | 'err' | 'sys' | 'help';
@@ -348,9 +349,11 @@ export default function Terminal() {
         if (e.target === e.currentTarget || e.target === logRef.current) close();
       }}
     >
-      <button type="button" className={s.close} onClick={close} aria-label={t('Close')}>
-        <X size={18} aria-hidden="true" />
-      </button>
+      <GlassButtonGroup className={s.close} aria-label={t('Close')}>
+        <GlassButtonGroupItem className="px-0" onClick={close} aria-label={t('Close')}>
+          <X aria-hidden="true" />
+        </GlassButtonGroupItem>
+      </GlassButtonGroup>
 
       <div ref={logRef} className={s.log} role="log" aria-live="polite">
         <div className={s.lines}>
@@ -374,13 +377,13 @@ export default function Terminal() {
       </div>
 
       <div className={s.dock}>
-        <div className={s.suggest} aria-label={t('Suggestions')}>
+        <GlassButtonGroup className={s.suggest} aria-label={t('Suggestions')} size="sm">
           {SUGGEST.map((c) => (
-            <button key={c} type="button" onClick={() => run(c)}>
+            <GlassButtonGroupItem key={c} onClick={() => run(c)}>
               {c}
-            </button>
+            </GlassButtonGroupItem>
           ))}
-        </div>
+        </GlassButtonGroup>
 
         <HandoffBeam
           phase={phase}
@@ -418,9 +421,11 @@ export default function Terminal() {
               enterKeyHint="go"
               placeholder={t('Type a command')}
             />
-            <button type="submit" className={s.send} aria-label={t('Run')} disabled={!value.trim()}>
-              <ArrowUp size={18} aria-hidden="true" />
-            </button>
+            <GlassButtonGroup className="bg-[var(--accent)] text-[var(--on-accent)]" aria-label={t('Run')}>
+              <GlassButtonGroupItem type="submit" className="px-0" aria-label={t('Run')} disabled={!value.trim()}>
+                <ArrowUp aria-hidden="true" />
+              </GlassButtonGroupItem>
+            </GlassButtonGroup>
           </form>
         </HandoffBeam>
       </div>

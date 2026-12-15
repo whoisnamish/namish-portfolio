@@ -33,39 +33,6 @@
 
 .links {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 8px;
-  margin-inline: -12px;
-}
-.links a,
-.links button {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--text);
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-out);
-}
-.links a:hover,
-.links button:hover {
-  background: var(--line);
-}
-.links a:focus-visible,
-.links button:focus-visible,
-.term:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
 }
 
 .bottom {
@@ -87,50 +54,22 @@
   flex-wrap: wrap;
   gap: 18px;
 }
-.term {
-  appearance: none;
-  min-height: 32px;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-}
-.term:hover {
+.switches {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 18px;
   color: var(--text);
 }
-/* the language switch: a small pill, always shown (touch screens have no terminal) */
-.lang {
-  appearance: none;
-  min-height: 32px;
-  padding: 0 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: none;
-  font: inherit;
-  font-weight: 600;
-  color: var(--text);
-  cursor: pointer;
-  transition: border-color var(--dur-fast) var(--ease-out);
-}
-.lang:hover {
-  border-color: var(--accent);
-}
-.lang:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.term kbd {
-  font-family: var(--font-m);
-  padding: 1px 6px;
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
+.meta kbd {
+  padding: 0 5px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  opacity: 0.7;
 }
 
 /* no keyboard on touch screens, so no shortcut hint */
 @media (hover: none) {
-  .term {
+  .termOnly {
     display: none;
   }
 }

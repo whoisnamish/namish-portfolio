@@ -6,6 +6,8 @@ import { chapters } from '@/content/experience';
 import { site } from '@/content/site';
 import SplitTitle from '@/components/ui/SplitTitle';
 import { useLang } from '@/lib/i18n';
+import { GlassButtonGroup, GlassButtonGroupItem } from '@/components/liquid-glass/glass-button-group';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 import s from './Experience.module.css';
 
 /** The full experience page: one chapter per place, a rail of entries, from India to Japan. */
@@ -23,9 +25,13 @@ export default function ExperiencePage() {
           {t('Finance student at NUCB in Japan. Everything I have done so far, from India to Japan.')}
         </p>
         {site.cv && (
-          <a className={s.cv} href={site.cv} download>
-            <ArrowDownToLine size={18} aria-hidden="true" /> {t('Download CV')}
-          </a>
+          <GlassButtonGroup className="bg-[var(--accent)] text-[var(--on-accent)]" aria-label={t('Download CV')} size="lg">
+            <GlassButtonGroupItem asChild>
+              <a href={site.cv} download>
+                <ArrowDownToLine aria-hidden="true" /> {t('Download CV')}
+              </a>
+            </GlassButtonGroupItem>
+          </GlassButtonGroup>
         )}
       </header>
 
@@ -50,17 +56,19 @@ export default function ExperiencePage() {
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ type: 'spring', bounce: 0, duration: 0.6 }}
               >
-                <p className={s.when}>
-                  {t(e.when)}
-                  {e.current && <span className={s.now}>{t('Now')}</span>}
-                </p>
-                <h3 className={s.entryTitle}>{t(e.title)}</h3>
-                <p className={s.org}>{t(e.org)}</p>
-                <ul className={s.points}>
-                  {e.points.map((pt) => (
-                    <li key={pt}>{t(pt)}</li>
-                  ))}
-                </ul>
+                <GlassCard className={`${s.entryCard} rounded-[20px]`}>
+                  <p className={s.when}>
+                    {t(e.when)}
+                    {e.current && <span className={s.now}>{t('Now')}</span>}
+                  </p>
+                  <h3 className={s.entryTitle}>{t(e.title)}</h3>
+                  <p className={s.org}>{t(e.org)}</p>
+                  <ul className={s.points}>
+                    {e.points.map((pt) => (
+                      <li key={pt}>{t(pt)}</li>
+                    ))}
+                  </ul>
+                </GlassCard>
               </motion.li>
             ))}
           </ol>

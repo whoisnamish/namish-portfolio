@@ -9,13 +9,15 @@ import { showGuide } from '@/lib/guide';
 import { useLang } from '@/lib/i18n';
 import { useApp } from './AppProvider';
 import Logo from './Logo';
+import Switch from './liquid-glass/controls/Switch';
+import { GlassButtonGroup, GlassButtonGroupItem, GlassButtonGroupSeparator } from './liquid-glass/glass-button-group';
 import s from './Footer.module.css';
 
 // Once per visit (survives moving between pages, resets on reload).
 let pointedAtContact = false;
 
 export default function Footer() {
-  const { entered, terminalOpen, setTerminalOpen } = useApp();
+  const { entered, terminalOpen, setTerminalOpen, soundOn, toggleSound, theme, toggleTheme } = useApp();
   const { lang, setLang, t } = useLang();
   const [best, setBest] = useState<string | null>(null);
   const footerRef = useRef<HTMLElement>(null);
@@ -82,19 +84,26 @@ export default function Footer() {
           </div>
 
           <nav className={s.links} aria-label={t('Footer')}>
-            {links.map((l) => (
-              <a
-                key={l.label}
-                ref={l.label === contactLabel ? contactRef : undefined}
-                href={l.href}
-                {...(l.href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-              >
-                {t(l.label)}
-              </a>
-            ))}
-            <button type="button" onClick={() => goTo('top')}>
-              {t('Back to top')} <ArrowUp size={15} aria-hidden="true" />
-            </button>
+            <GlassButtonGroup aria-label={t('Footer')} size="md">
+              <GlassButtonGroup>
+                {links.map((l) => (
+                  <GlassButtonGroupItem key={l.label} asChild>
+                    <a
+                      ref={l.label === contactLabel ? contactRef : undefined}
+                      href={l.href}
+                      {...(l.href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+                    >
+                      {t(l.label)}
+                    </a>
+                  </GlassButtonGroupItem>
+                ))}
+              </GlassButtonGroup>
+              <GlassButtonGroup>
+                <GlassButtonGroupItem reveal={t('Back to top')} onClick={() => goTo('top')}>
+                  <ArrowUp aria-hidden="true" />
+                </GlassButtonGroupItem>
+              </GlassButtonGroup>
+            </GlassButtonGroup>
           </nav>
         </div>
 
@@ -102,28 +111,36 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} {site.name}. {t('Built in Nagoya, fuelled by ramen.')}
           </p>
-          <p className={s.meta}>
+          <div className={s.meta}>
             {best && <span>{t('Your best launch: {ms}ms', { ms: best })}</span>}
-            <button
-              type="button"
-              className={s.lang}
-              onClick={() => setLang(lang === 'ja' ? 'en' : 'ja')}
-              lang={lang === 'ja' ? 'en' : 'ja'}
-            >
-              {lang === 'ja' ? 'English' : '日本語'}
-            </button>
-            <button type="button" className={s.term} onClick={() => setTerminalOpen(true)}>
-              {lang === 'ja' ? (
-                <>
-                  <kbd>/</kbd> キーでターミナル
-                </>
-              ) : (
-                <>
-                  Press <kbd>/</kbd> for the terminal
-                </>
-              )}
-            </button>
-          </p>
+            <span className={s.switches}>
+              <Switch size="sm" label={t('Sound effects')} checked={soundOn} onChange={toggleSound} color="#3ee8f0" />
+              <Switch
+                size="sm"
+                label={t('Dark theme')}
+                checked={theme === 'dark'}
+                onChange={toggleTheme}
+                color="#3ee8f0"
+              />
+            </span>
+            <GlassButtonGroup aria-label={t('Language and terminal')} size="sm">
+              <GlassButtonGroupItem onClick={() => setLang(lang === 'ja' ? 'en' : 'ja')} lang={lang === 'ja' ? 'en' : 'ja'}>
+                {lang === 'ja' ? 'English' : '日本語'}
+              </GlassButtonGroupItem>
+              <GlassButtonGroupSeparator className={s.termOnly} />
+              <GlassButtonGroupItem className={s.termOnly} onClick={() => setTerminalOpen(true)}>
+                {lang === 'ja' ? (
+                  <>
+                    <kbd>/</kbd> キーでターミナル
+                  </>
+                ) : (
+                  <>
+                    Press <kbd>/</kbd> for the terminal
+                  </>
+                )}
+              </GlassButtonGroupItem>
+            </GlassButtonGroup>
+          </div>
         </div>
       </div>
     </footer>

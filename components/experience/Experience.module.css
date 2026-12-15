@@ -26,22 +26,6 @@
   line-height: 1.5;
   color: var(--muted);
 }
-.cv {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 46px;
-  padding: 0 20px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
-  text-decoration: none;
-}
-.cv:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
 
 /* one chapter: the place on the left, its entries on a rail to the right */
 .chapter {
@@ -91,6 +75,9 @@
 }
 .entry {
   position: relative;
+}
+.entryCard {
+  padding: 18px 22px;
 }
 .entry::before {
   content: '';
@@ -184,23 +171,6 @@
   line-height: 1;
   letter-spacing: -0.04em;
 }
-.all {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  color: var(--text);
-  font-weight: 600;
-  text-decoration: none;
-  transition: border-color var(--dur-fast) var(--ease-out);
-}
-.all:hover {
-  border-color: var(--accent);
-}
-.all:focus-visible,
 .tile:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -220,8 +190,6 @@
   height: 100%;
   padding: 22px;
   border-radius: 20px;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
   color: var(--text);
   text-decoration: none;
   transition:

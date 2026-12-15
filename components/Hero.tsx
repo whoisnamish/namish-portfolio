@@ -10,6 +10,7 @@ import { useLang } from '@/lib/i18n';
 import { EncryptedText } from './ui/encrypted-text';
 import { useParallax } from './ui/parallax-scrolling';
 import { ArrowDown } from './icons';
+import { GlassButtonGroup, GlassButtonGroupItem } from './liquid-glass/glass-button-group';
 import s from './Hero.module.css';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -271,17 +272,20 @@ export default function Hero() {
         <p className={s.kicker}>{t(site.role)}</p>
         <p className={s.intro}>{t(site.tagline)}</p>
         <div className={s.ctas}>
-          <a
-            href="#cards"
-            className="btn btn-primary"
-            onClick={(e) => {
-              e.preventDefault();
-              sfx('shift');
-              goTo('cards');
-            }}
-          >
-            {t('See my work')} <ArrowDown />
-          </a>
+          <GlassButtonGroup aria-label={t('See my work')} size="lg" className="bg-[var(--accent)] text-[var(--on-accent)]">
+            <GlassButtonGroupItem asChild>
+              <a
+                href="#cards"
+                onClick={(e) => {
+                  e.preventDefault();
+                  sfx('shift');
+                  goTo('cards');
+                }}
+              >
+                {t('See my work')} <ArrowDown />
+              </a>
+            </GlassButtonGroupItem>
+          </GlassButtonGroup>
           <p className={s.hint}>
             {lang === 'ja' ? (
               <>

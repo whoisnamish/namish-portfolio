@@ -19,6 +19,7 @@ import { projectHref } from "@/lib/nav";
 import SplitTitle from "@/components/ui/SplitTitle";
 import { useLang } from "@/lib/i18n";
 import { useCoarsePointer } from "@/lib/hooks";
+import { GlassButtonGroup, GlassButtonGroupItem, GlassButtonGroupSeparator } from '../liquid-glass/glass-button-group';
 import s from "./Cards.module.css";
 
 const total = projects.length;
@@ -114,28 +115,23 @@ function Preview({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <button
-        ref={closeRef}
-        type="button"
-        className={s.close}
-        onClick={onClose}
-        aria-label={t("Close")}
-      >
-        <X size={20} aria-hidden="true" />
-      </button>
+      <GlassButtonGroup className={s.close} aria-label={t("Close")} size="lg">
+        <GlassButtonGroupItem asChild className="px-0">
+          <button ref={closeRef} type="button" onClick={onClose} aria-label={t("Close")}>
+            <X aria-hidden="true" />
+          </button>
+        </GlassButtonGroupItem>
+      </GlassButtonGroup>
 
       <div
         className={s.stage}
         onClick={(e) => e.target === e.currentTarget && onClose()}
       >
-        <button
-          type="button"
-          className={`${s.step} ${s.prev}`}
-          onClick={() => onStep(-1)}
-          aria-label={t("Previous card")}
-        >
-          <ChevronLeft size={22} aria-hidden="true" />
-        </button>
+        <GlassButtonGroup className={`${s.step} ${s.prev}`} aria-label={t("Previous card")} size="lg">
+          <GlassButtonGroupItem className="px-0" onClick={() => onStep(-1)} aria-label={t("Previous card")}>
+            <ChevronLeft aria-hidden="true" />
+          </GlassButtonGroupItem>
+        </GlassButtonGroup>
 
         <motion.div
           key={p.id}
@@ -174,42 +170,43 @@ function Preview({
               <li key={tag}>{t(tag)}</li>
             ))}
           </ul>
-          <div className={s.actions}>
-            <Link className={s.story} href={projectHref(p.id)}>
-              {t("Read the full story")} <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          {p.link && (
-            <a
-              className={s.open}
-              href={p.link}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t("Open it")} <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          )}
-            {p.repo && (
-            <a
-              className={s.open}
-              href={p.repo}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t("See the code")} <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          )}
-          </div>
+          <GlassButtonGroup className={s.actions} aria-label={t("Project links")} size="lg">
+            <GlassButtonGroup className="bg-[var(--accent)] text-[var(--on-accent)]">
+              <GlassButtonGroupItem asChild>
+                <Link href={projectHref(p.id)}>
+                  {t("Read the full story")} <ArrowRight aria-hidden="true" />
+                </Link>
+              </GlassButtonGroupItem>
+            </GlassButtonGroup>
+            {(p.link || p.repo) && (
+              <GlassButtonGroup>
+                {p.link && (
+                  <GlassButtonGroupItem asChild>
+                    <a href={p.link} target="_blank" rel="noopener noreferrer">
+                      {t("Open it")} <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  </GlassButtonGroupItem>
+                )}
+                {p.link && p.repo && <GlassButtonGroupSeparator />}
+                {p.repo && (
+                  <GlassButtonGroupItem asChild>
+                    <a href={p.repo} target="_blank" rel="noopener noreferrer">
+                      {t("See the code")} <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  </GlassButtonGroupItem>
+                )}
+              </GlassButtonGroup>
+            )}
+          </GlassButtonGroup>
         </motion.div>
 
-        <button
-          ref={nextRef}
-          type="button"
-          className={`${s.step} ${s.next}`}
-          onClick={() => onStep(1)}
-          aria-label={t("Next card")}
-        >
-          <ChevronRight size={22} aria-hidden="true" />
-        </button>
+        <GlassButtonGroup className={`${s.step} ${s.next}`} aria-label={t("Next card")} size="lg">
+          <GlassButtonGroupItem asChild className="px-0">
+            <button ref={nextRef} type="button" onClick={() => onStep(1)} aria-label={t("Next card")}>
+              <ChevronRight aria-hidden="true" />
+            </button>
+          </GlassButtonGroupItem>
+        </GlassButtonGroup>
       </div>
     </motion.div>
   );

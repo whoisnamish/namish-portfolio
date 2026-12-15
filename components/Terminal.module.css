@@ -49,24 +49,6 @@
   top: calc(env(safe-area-inset-top) + 16px);
   right: 16px;
   z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  color: var(--muted);
-  background: transparent;
-  transition:
-    color var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out),
-    transform var(--dur-press) var(--ease-out);
-}
-.close:hover {
-  color: var(--text);
-  background: color-mix(in srgb, var(--text) 8%, transparent);
-}
-.close:active {
-  transform: scale(0.94);
 }
 
 /* ---------- the conversation, straight on the page ---------- */
@@ -122,9 +104,7 @@
   align-items: baseline;
   gap: 16px;
 }
-.cmd,
-.suggest button,
-.close {
+.cmd {
   appearance: none;
   border: 0;
   padding: 0;
@@ -163,20 +143,8 @@
 }
 
 .suggest {
-  display: flex;
   flex-wrap: wrap;
-  gap: 4px 18px;
-  margin: 0 0 14px 6px;
-}
-.suggest button {
-  background: transparent;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--muted);
-  transition: color var(--dur-fast) var(--ease-out);
-}
-.suggest button:hover {
-  color: var(--text);
+  margin: 0 0 14px;
 }
 
 .beam {
@@ -215,25 +183,6 @@
 }
 .composer input::placeholder {
   color: var(--faint);
-}
-.send {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  color: var(--bg);
-  background: var(--text);
-  transition:
-    opacity var(--dur-fast) var(--ease-out),
-    transform var(--dur-press) var(--ease-out);
-}
-.send:disabled {
-  opacity: 0.25;
-}
-.send:not(:disabled):active {
-  transform: scale(0.94);
 }
 
 :global([data-theme='light']) .beam {

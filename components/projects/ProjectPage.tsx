@@ -8,6 +8,8 @@ import { allEntries } from '@/content/experience';
 import { PAGES, projectHref } from '@/lib/nav';
 import TradingCard, { RarityMark } from '@/components/cards/TradingCard';
 import { useLang } from '@/lib/i18n';
+import { GlassButtonGroup, GlassButtonGroupItem, GlassButtonGroupSeparator } from '@/components/liquid-glass/glass-button-group';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 import s from './Project.module.css';
 
 const STATS = [
@@ -34,9 +36,13 @@ export default function ProjectPage({ id }: { id: string }) {
 
   return (
     <article className={s.page}>
-      <Link className={s.back} href="/#cards">
-        <ArrowLeft size={16} aria-hidden="true" /> {t('All projects')}
-      </Link>
+      <GlassButtonGroup className={s.back} aria-label={t('All projects')}>
+        <GlassButtonGroupItem asChild>
+          <Link href="/#cards">
+            <ArrowLeft aria-hidden="true" /> {t('All projects')}
+          </Link>
+        </GlassButtonGroupItem>
+      </GlassButtonGroup>
 
       <div className={s.hero}>
         <motion.div className={s.card} {...rise(0)}>
@@ -57,22 +63,35 @@ export default function ProjectPage({ id }: { id: string }) {
               <li key={tag}>{t(tag)}</li>
             ))}
           </ul>
-          {p.link && (
-            <a className={s.open} href={p.link} target="_blank" rel="noopener noreferrer">
-              {t('Open it')} <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          )}
-          {p.repo && (
-            <a className={s.open} href={p.repo} target="_blank" rel="noopener noreferrer">
-              {t('See the code')} <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+          {(p.link || p.repo) && (
+            <GlassButtonGroup
+              className={`${s.open} bg-[var(--accent)] text-[var(--on-accent)]`}
+              aria-label={t('Project links')}
+              size="lg"
+            >
+              {p.link && (
+                <GlassButtonGroupItem asChild>
+                  <a href={p.link} target="_blank" rel="noopener noreferrer">
+                    {t('Open it')} <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </GlassButtonGroupItem>
+              )}
+              {p.link && p.repo && <GlassButtonGroupSeparator />}
+              {p.repo && (
+                <GlassButtonGroupItem asChild>
+                  <a href={p.repo} target="_blank" rel="noopener noreferrer">
+                    {t('See the code')} <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </GlassButtonGroupItem>
+              )}
+            </GlassButtonGroup>
           )}
         </motion.div>
       </div>
 
       <div className={s.details}>
         {entry && (
-          <section className={s.block} aria-labelledby="did">
+          <GlassCard className={`${s.block} rounded-[22px]`} role="region" aria-labelledby="did">
             <h2 id="did" className={s.blockTitle}>
               {t("What I'm doing")}
             </h2>
@@ -84,13 +103,17 @@ export default function ProjectPage({ id }: { id: string }) {
                 <li key={pt}>{t(pt)}</li>
               ))}
             </ul>
-            <Link className={s.inline} href={`${PAGES.experience}#${entry.id}`}>
-              {t('See it on my experience')} <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-          </section>
+            <GlassButtonGroup className={s.inline} aria-label={t('See it on my experience')} size="sm">
+              <GlassButtonGroupItem asChild>
+                <Link href={`${PAGES.experience}#${entry.id}`}>
+                  {t('See it on my experience')} <ArrowRight aria-hidden="true" />
+                </Link>
+              </GlassButtonGroupItem>
+            </GlassButtonGroup>
+          </GlassCard>
         )}
 
-        <section className={s.block} aria-labelledby="stats">
+        <GlassCard className={`${s.block} rounded-[22px]`} role="region" aria-labelledby="stats">
           <h2 id="stats" className={s.blockTitle}>
             {t('On the card')}
           </h2>
@@ -110,22 +133,26 @@ export default function ProjectPage({ id }: { id: string }) {
               </div>
             ))}
           </dl>
-        </section>
+        </GlassCard>
       </div>
 
       <nav className={s.pager} aria-label={t('More projects')}>
-        <Link className={s.pagerLink} href={projectHref(prev.id)}>
-          <span className={s.pagerHint}>
-            <ArrowLeft size={15} aria-hidden="true" /> {t('Previous')}
-          </span>
-          <span className={s.pagerTitle}>{t(prev.title)}</span>
-        </Link>
-        <Link className={`${s.pagerLink} ${s.pagerNext}`} href={projectHref(next.id)}>
-          <span className={s.pagerHint}>
-            {t('Next')} <ArrowRight size={15} aria-hidden="true" />
-          </span>
-          <span className={s.pagerTitle}>{t(next.title)}</span>
-        </Link>
+        <GlassCard className="rounded-[20px]">
+          <Link className={s.pagerLink} href={projectHref(prev.id)}>
+            <span className={s.pagerHint}>
+              <ArrowLeft size={15} aria-hidden="true" /> {t('Previous')}
+            </span>
+            <span className={s.pagerTitle}>{t(prev.title)}</span>
+          </Link>
+        </GlassCard>
+        <GlassCard className="rounded-[20px]">
+          <Link className={`${s.pagerLink} ${s.pagerNext}`} href={projectHref(next.id)}>
+            <span className={s.pagerHint}>
+              {t('Next')} <ArrowRight size={15} aria-hidden="true" />
+            </span>
+            <span className={s.pagerTitle}>{t(next.title)}</span>
+          </Link>
+        </GlassCard>
       </nav>
     </article>
   );

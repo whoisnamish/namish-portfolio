@@ -9,12 +9,21 @@ import { goTo } from '@/lib/nav';
 import { MoonIcon, SoundOffIcon, SoundOnIcon, SunIcon, TerminalIcon } from './icons';
 import { site } from '@/content/site';
 import { useLang } from '@/lib/i18n';
+import { ChartCandlestick, Ellipsis, Languages } from 'lucide-react';
+import { GlassButtonGroup, GlassButtonGroupItem, GlassButtonGroupSeparator } from './liquid-glass/glass-button-group';
+import {
+  GlassDropdownMenu,
+  GlassDropdownMenuContent,
+  GlassDropdownMenuItem,
+  GlassDropdownMenuSeparator,
+  GlassDropdownMenuTrigger,
+} from './liquid-glass/glass-dropdown-menu';
 import s from './Hud.module.css';
 
 /** Top bar: your name on the left, sound, theme and the terminal on the right. */
 export default function Hud() {
-  const { theme, toggleTheme, soundOn, toggleSound, setTerminalOpen } = useApp();
-  const { t } = useLang();
+  const { theme, toggleTheme, soundOn, toggleSound, setTerminalOpen, setGameOpen } = useApp();
+  const { t, lang, setLang } = useLang();
   const onHome = usePathname() === '/';
   const [scrolled, setScrolled] = useState(false);
   // On small screens the header tucks away while you scroll down and comes back the moment you scroll up.
@@ -69,35 +78,41 @@ export default function Hud() {
         </Link>
 
         <div className={s.tools}>
-          <button
-            type="button"
-            className={s.icon}
-            onClick={toggleSound}
-            aria-pressed={soundOn}
-            aria-label={t(soundOn ? 'Mute sound effects' : 'Turn on sound effects')}
-            title={t(soundOn ? 'Sound on' : 'Sound off')}
-          >
-            {soundOn ? <SoundOnIcon /> : <SoundOffIcon />}
-          </button>
-          <button
-            type="button"
-            className={s.icon}
-            onClick={toggleTheme}
-            aria-label={t(theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme')}
-            title={t(theme === 'dark' ? 'Light theme' : 'Dark theme')}
-          >
-            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
-          </button>
-          <button
-            type="button"
-            className={`${s.icon} ${s.term}`}
-            onClick={() => setTerminalOpen(true)}
-            aria-label={t('Open terminal')}
-            title={t('Terminal ( / )')}
-          >
-            <TerminalIcon />
-            <kbd aria-hidden="true">/</kbd>
-          </button>
+          <GlassDropdownMenu>
+            <GlassButtonGroup aria-label={t('Site controls')} size="md">
+              <GlassButtonGroupItem
+                onClick={toggleSound}
+                aria-pressed={soundOn}
+                reveal={t(soundOn ? 'Sound on' : 'Sound off')}
+              >
+                {soundOn ? <SoundOnIcon /> : <SoundOffIcon />}
+              </GlassButtonGroupItem>
+              <GlassButtonGroupItem
+                onClick={toggleTheme}
+                reveal={t(theme === 'dark' ? 'Light theme' : 'Dark theme')}
+              >
+                {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+              </GlassButtonGroupItem>
+              <GlassButtonGroupSeparator />
+              <GlassDropdownMenuTrigger asChild>
+                <GlassButtonGroupItem aria-label={t('More')} className="px-0">
+                  <Ellipsis size={18} aria-hidden="true" />
+                </GlassButtonGroupItem>
+              </GlassDropdownMenuTrigger>
+            </GlassButtonGroup>
+            <GlassDropdownMenuContent align="end">
+              <GlassDropdownMenuItem onSelect={() => setTerminalOpen(true)}>
+                <TerminalIcon /> {t('Open terminal')}
+              </GlassDropdownMenuItem>
+              <GlassDropdownMenuItem onSelect={() => setGameOpen(true)}>
+                <ChartCandlestick size={16} aria-hidden="true" /> {t('Play the trading game')}
+              </GlassDropdownMenuItem>
+              <GlassDropdownMenuSeparator />
+              <GlassDropdownMenuItem onSelect={() => setLang(lang === 'ja' ? 'en' : 'ja')}>
+                <Languages size={16} aria-hidden="true" /> {lang === 'ja' ? 'English' : '日本語'}
+              </GlassDropdownMenuItem>
+            </GlassDropdownMenuContent>
+          </GlassDropdownMenu>
         </div>
       </div>
     </header>

@@ -56,7 +56,6 @@ export const ja: Record<string, string> = {
   // ---------- terminal ----------
   'Command line': 'コマンドライン',
   Command: 'コマンド',
-  Run: '実行',
   Suggestions: '候補',
   'Type a command': 'コマンドを入力',
   'Type a command, or try help. Esc closes.': 'コマンドを入力するか、help を試してください。Esc で閉じます。',
@@ -311,7 +310,7 @@ export const ja: Record<string, string> = {
   'Way too much ramen. Missing dal makhani.': 'ラーメンを食べすぎ。ダール・マッカニが恋しいです。',
   'F1, obviously.': 'もちろん F1。',
   'Say hi': '気軽にどうぞ',
-  "Peers, founders, recruiters. If you want to collaborate or talk about a case, I'm in.":
+  "Peers, founders, recruiters. If you want to collaborate, or talk about a case, I'm in.":
     '学生仲間、起業家、採用担当の方。一緒に何かやりたい、ケースについて話したい。どちらも大歓迎です。',
   'Email me': 'メールする',
 
@@ -453,4 +452,19 @@ export const ja: Record<string, string> = {
   "Summer School Fellow: interactive sessions and collaborative work on business, entrepreneurship and international affairs, with people from different backgrounds, practising thinking past the obvious answer.": "サマースクール・フェローとして、ビジネス、起業、国際情勢についての対話型セッションと共同作業に参加。さまざまな背景を持つ人たちと、ありきたりな答えの先を考える練習をしました。",
   "Business": "ビジネス",
   "Entrepreneurship": "起業",
+  'Site controls': 'サイトの操作',
+  More: 'その他',
+  'Play the trading game': 'トレードゲームで遊ぶ',
+  'Sound effects': '効果音',
+  'Language and terminal': '言語とターミナル',
+  'More about me': 'もっと知る',
+  'Live products': '公開中のプロダクト',
+  Contact: '連絡先',
+  Copying: 'コピー中',
+  Copied: 'コピーしました',
+  'Could not copy. Press to try again': 'コピーできませんでした。もう一度押してください',
+  'Copy my email': 'メールアドレスをコピー',
+  'Project links': 'プロジェクトのリンク',
+  Trade: '売買',
+  Start: 'スタート',
 };

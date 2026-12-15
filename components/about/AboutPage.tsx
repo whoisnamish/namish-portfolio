@@ -2,7 +2,10 @@
 
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, FlaskConical, GraduationCap, Hammer, Mail } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Copy, FlaskConical, GraduationCap, Hammer, Mail } from 'lucide-react';
+import { GlassActionButton } from '@/components/liquid-glass/glass-action-button';
+import { GlassButtonGroup, GlassButtonGroupItem, GlassButtonGroupSeparator } from '@/components/liquid-glass/glass-button-group';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 import { about } from '@/content/about';
 import { now } from '@/content/now';
 import { site } from '@/content/site';
@@ -24,6 +27,24 @@ const NOW_ICONS = { research: FlaskConical, study: GraduationCap, build: Hammer 
 
 
 /** Who I am: the summit photo, quick facts, the story, what I'm up to right now, and how to say hi. */
+/** Copies text, with the old selection trick for browsers that refuse the clipboard API. */
+async function copyText(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return;
+  } catch {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    if (!ok) throw new Error('copy failed');
+  }
+}
+
 export default function AboutPage() {
   const reduce = useReducedMotion();
   const { lang, t } = useLang();
@@ -65,10 +86,10 @@ export default function AboutPage() {
 
       <motion.dl className={s.facts} {...rise()}>
         {FACTS.map((f) => (
-          <div key={f.label} className={s.fact}>
+          <GlassCard key={f.label} className={`${s.fact} rounded-[18px]`}>
             <dt>{t(f.label)}</dt>
             <dd>{t(f.value)}</dd>
-          </div>
+          </GlassCard>
         ))}
       </motion.dl>
 
@@ -80,12 +101,19 @@ export default function AboutPage() {
         ))}
         <motion.p {...rise()}>{t(site.intro)}</motion.p>
         <motion.div className={s.storyLinks} {...rise()}>
-          <Link className={s.pill} href={PAGES.experience}>
-            {t('My experience')} <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-          <Link className={s.pill} href={PAGES.projects}>
-            {t('My projects')} <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+          <GlassButtonGroup aria-label={t('More about me')} size="lg">
+            <GlassButtonGroupItem asChild>
+              <Link href={PAGES.experience}>
+                {t('My experience')} <ArrowRight aria-hidden="true" />
+              </Link>
+            </GlassButtonGroupItem>
+            <GlassButtonGroupSeparator />
+            <GlassButtonGroupItem asChild>
+              <Link href={PAGES.projects}>
+                {t('My projects')} <ArrowRight aria-hidden="true" />
+              </Link>
+            </GlassButtonGroupItem>
+          </GlassButtonGroup>
         </motion.div>
       </section>
 
@@ -103,7 +131,8 @@ export default function AboutPage() {
             const Icon = NOW_ICONS[it.icon];
             const links = 'links' in it ? it.links : undefined;
             return (
-              <motion.li key={it.label} className={s.nowCard} {...rise(reduce ? 0 : i * 0.06)}>
+              <motion.li key={it.label} className={s.nowItem} {...rise(reduce ? 0 : i * 0.06)}>
+                <GlassCard className={`${s.nowCard} rounded-[22px]`}>
                 <div className={s.nowTop}>
                   <span className={s.nowIcon} aria-hidden="true">
                     <Icon size={18} strokeWidth={1.8} />
@@ -115,16 +144,17 @@ export default function AboutPage() {
                 <h3 className={s.nowTitle}>{t(it.title)}</h3>
                 <p className={s.nowText}>{t(it.text)}</p>
                 {links && (
-                  <ul className={s.nowLinks}>
+                  <GlassButtonGroup className={s.nowLinks} aria-label={t('Live products')} size="sm">
                     {links.map((l) => (
-                      <li key={l.href}>
+                      <GlassButtonGroupItem key={l.href} asChild>
                         <a href={l.href} target="_blank" rel="noopener noreferrer">
-                          {l.label} <ArrowUpRight size={14} aria-hidden="true" />
+                          {l.label} <ArrowUpRight aria-hidden="true" />
                         </a>
-                      </li>
+                      </GlassButtonGroupItem>
                     ))}
-                  </ul>
+                  </GlassButtonGroup>
                 )}
+                </GlassCard>
               </motion.li>
             );
           })}
@@ -139,15 +169,40 @@ export default function AboutPage() {
           {t("Peers, founders, recruiters. If you want to collaborate, or talk about a case, I'm in.")}
         </p>
         <div className={s.helloLinks}>
+          <GlassButtonGroup aria-label={t('Contact')} size="lg">
+            {email && (
+              <GlassButtonGroup className="bg-[var(--accent)] text-[var(--on-accent)]">
+                <GlassButtonGroupItem asChild>
+                  <a href={`mailto:${email}`}>
+                    <Mail aria-hidden="true" /> {t('Email me')}
+                  </a>
+                </GlassButtonGroupItem>
+              </GlassButtonGroup>
+            )}
+            {linkedin && (
+              <GlassButtonGroup>
+                <GlassButtonGroupItem asChild>
+                  <a href={linkedin.href} target="_blank" rel="noopener noreferrer">
+                    LinkedIn <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </GlassButtonGroupItem>
+              </GlassButtonGroup>
+            )}
+          </GlassButtonGroup>
           {email && (
-            <a className={s.primary} href={`mailto:${email}`}>
-              <Mail size={18} aria-hidden="true" /> {t('Email me')}
-            </a>
-          )}
-          {linkedin && (
-            <a className={s.pill} href={linkedin.href} target="_blank" rel="noopener noreferrer">
-              LinkedIn <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+            <GlassActionButton
+              material="tinted"
+              className="bg-white !text-neutral-900"
+              size="lg"
+              icon={<Copy aria-hidden="true" />}
+              pendingLabel={t('Copying')}
+              successLabel={t('Copied')}
+              errorLabel={t('Could not copy. Press to try again')}
+              resetAfter={2400}
+              onAction={() => copyText(email)}
+            >
+              {t('Copy my email')}
+            </GlassActionButton>
           )}
         </div>
       </motion.section>

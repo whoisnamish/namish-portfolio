@@ -8,6 +8,7 @@ import { useApp } from '../AppProvider';
 import { KEYS, load, save } from '@/lib/storage';
 import { CloseIcon } from '../icons';
 import { useLang } from '@/lib/i18n';
+import { GlassButtonGroup, GlassButtonGroupItem } from '../liquid-glass/glass-button-group';
 import s from './TradingGame.module.css';
 
 const DURATION = 30;
@@ -257,9 +258,11 @@ export default function TradingGame({ onClose }: { onClose: () => void }) {
             {t('Buy low, sell high')}
           </h2>
         </div>
-        <button type="button" className={s.close} onClick={() => dialogRef.current?.close()} aria-label={t('Close game')}>
-          <CloseIcon />
-        </button>
+        <GlassButtonGroup aria-label={t('Close game')}>
+          <GlassButtonGroupItem className="px-0" onClick={() => dialogRef.current?.close()} aria-label={t('Close game')}>
+            <CloseIcon />
+          </GlassButtonGroupItem>
+        </GlassButtonGroup>
       </div>
 
       <dl className={s.hud}>
@@ -317,21 +320,29 @@ export default function TradingGame({ onClose }: { onClose: () => void }) {
                 {newBest && <p className={s.pb}>{t('New personal best, saved.')}</p>}
               </div>
             )}
-            <button type="button" className="btn btn-primary" onClick={start} data-start>
-              {t(status === 'ready' ? 'Ring the bell' : 'Run it back')}
-            </button>
+            <GlassButtonGroup className="bg-[var(--accent)] text-[var(--on-accent)]" aria-label={t('Start')} size="lg">
+              <GlassButtonGroupItem asChild>
+                <button type="button" onClick={start} data-start>
+                  {t(status === 'ready' ? 'Ring the bell' : 'Run it back')}
+                </button>
+              </GlassButtonGroupItem>
+            </GlassButtonGroup>
           </div>
         )}
       </div>
 
-      <div className={s.controls}>
-        <button type="button" className={s.buy} onClick={buy} disabled={status !== 'running' || entry !== null}>
-          {t('Buy')}
-        </button>
-        <button type="button" className={s.sell} onClick={sell} disabled={status !== 'running' || entry === null}>
-          {t('Sell')}
-        </button>
-      </div>
+      <GlassButtonGroup className={s.controls} aria-label={t('Trade')} size="lg">
+        <GlassButtonGroup className={`${s.side} bg-[#22c55e] text-[#04130b]`}>
+          <GlassButtonGroupItem className={s.trade} onClick={buy} disabled={status !== 'running' || entry !== null}>
+            {t('Buy')}
+          </GlassButtonGroupItem>
+        </GlassButtonGroup>
+        <GlassButtonGroup className={`${s.side} bg-[#dc2626] text-white`}>
+          <GlassButtonGroupItem className={s.trade} onClick={sell} disabled={status !== 'running' || entry === null}>
+            {t('Sell')}
+          </GlassButtonGroupItem>
+        </GlassButtonGroup>
+      </GlassButtonGroup>
     </dialog>
   );
 }
